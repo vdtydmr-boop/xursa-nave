@@ -1,5 +1,6 @@
 // Cizim hatti: sis, golge yumusatma, ortam golgesi (AO), zamansal kenar yumusatma ve buyutme (TAAU), isilti, goz uyumu, renk
 import * as T from 'three';
+import {KEM} from './kemik.js';
 // parcalarin ortak golgelendirici degiskenleri
 export const ortak={zm:{value:0},rs:{value:new T.Vector2()},tDp:{value:null},tKr:{value:null},tY:{value:null},mY:{value:new T.Matrix4()},nf:{value:new T.Vector2()},tN:{value:null},ynV:{value:0},ys:{value:3},
  // gunun saati (zaman.js): gok carpani, kendi rengi olan seylerin carpani, pozlama, (yildiz, bulut), (pencere isigi, yanan pay)
@@ -58,10 +59,11 @@ const aoM=[null,ort(9),ort(16)];
 const kop=qm('uniform sampler2D t;void main(){gl_FragColor=texture2D(t,u);}',{t:{value:rt1.texture}});
 const kopA=qm(LU+DR+`uniform sampler2D t,tA;uniform vec2 pa;void main(){vec4 c=texture2D(t,u);float z=zd(u),s=0.,w=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 q=texture2D(tA,u+vec2(float(i),float(j))*pa).xy;float k=exp(-abs(q.y-z)*18./(z+.3))*(i==0&&j==0?1.6:1.)+1e-4;s+=q.x*k;w+=k;}float A=s/w,l=lu(c.rgb);A=mix(A,1.,smoothstep(.35,1.6,l)*.45);gl_FragColor=vec4(c.rgb*pow(vec3(A),vec3(.84,.98,1.10)),c.a);}`,{t:{value:rt1.texture},tA:{value:ao.texture},tD:{value:rt1.depthTexture},nf,px,pj,kare,pa:v2()});
 // hareket gecisi: ekrandaki yer degistirme (9: hareketli bir sey yok). Derinligi sahneninkiyle tutmayan noktalar atilir
-const hizM=new T.ShaderMaterial({side:T.DoubleSide,depthTest:false,depthWrite:false,uniforms:{tD:{value:rt1.depthTexture},nf,px,pj,kare,oK:{value:null},oW:{value:new T.Matrix4()},nV:{value:new T.Matrix4()},oV:{value:new T.Matrix4()}},vertexShader:`#include <common>
+const hizM=new T.ShaderMaterial({side:T.DoubleSide,depthTest:false,depthWrite:false,uniforms:{tD:{value:rt1.depthTexture},nf,px,pj,kare,oK:{value:KEM.acik?new Float32Array(16):null},oW:{value:new T.Matrix4()},nV:{value:new T.Matrix4()},oV:{value:new T.Matrix4()}},vertexShader:`#include <common>
 #include <skinning_pars_vertex>
-uniform highp sampler2D oK;uniform mat4 oW,nV,oV;varying vec4 a_,b_;
-mat4 oB(float i){int s=textureSize(oK,0).x,j=int(i+.5)*4,x=j%s,y=j/s;return mat4(texelFetch(oK,ivec2(x,y),0),texelFetch(oK,ivec2(x+1,y),0),texelFetch(oK,ivec2(x+2,y),0),texelFetch(oK,ivec2(x+3,y),0));}
+uniform mat4 oW,nV,oV;varying vec4 a_,b_;
+${KEM.acik?`uniform mat4 oK[${KEM.N}];mat4 oB(float i){return oK[int(i+.5)];}`:`uniform highp sampler2D oK;
+mat4 oB(float i){int s=textureSize(oK,0).x,j=int(i+.5)*4,x=j%s,y=j/s;return mat4(texelFetch(oK,ivec2(x,y),0),texelFetch(oK,ivec2(x+1,y),0),texelFetch(oK,ivec2(x+2,y),0),texelFetch(oK,ivec2(x+3,y),0));}`}
 void main(){vec3 transformed=position;vec4 o=vec4(position,1.);
 #include <skinbase_vertex>
 #include <skinning_vertex>
@@ -72,8 +74,8 @@ o=oW*o;
 #endif
 gl_Position=projectionMatrix*modelViewMatrix*vec4(transformed,1.);a_=nV*modelMatrix*vec4(transformed,1.);b_=oV*o;}`,fragmentShader:DR+`varying vec4 a_,b_;void main(){float a=zl(gl_FragCoord.z);if(abs(a-zd(gl_FragCoord.xy*px))>.03+a*.004)discard;gl_FragColor=vec4(b_.w>.01?(a_.xy/a_.w-b_.xy/b_.w)*.5:vec2(0.),0.,1.);}`}),hizS=new T.Scene(),hizO=new WeakMap(),hizL=[],hizR=new T.Color(9,9,9),hizE=new T.Color();hizS.matrixWorldAutoUpdate=false;hizS.overrideMaterial=hizM;
 // o: kemikli parcanin iskeleti ya da duz parcanin kendisi; onceki karesi yoksa simdiki poz onceki sayilir
-hizM.onBeforeRender=(r,s,c,g,m)=>{const o=m.isSkinnedMesh?m.skeleton:m,sk=o!==m,su=hizM.uniforms;let k=hizO.get(o);if(!k){if(sk){if(!o.boneTexture)o.computeBoneTexture();const n=o.boneTexture.image.width,d=new Float32Array(o.boneMatrices.length);k={d,t:new T.DataTexture(d,n,n,T.RGBAFormat,T.FloatType),k:-1}}else k={m:new T.Matrix4(),k:-1};hizO.set(o,k)}if(k.k!==ki&&k.k!==ki-1)yazO(o,k);if(k.s!==ki){k.s=ki;hizL.push(o)}if(sk)su.oK.value=k.t;else su.oW.value.copy(k.m);hizM.uniformsNeedUpdate=true};
-const yazO=(o,k)=>{if(k.d){k.d.set(o.boneMatrices);k.t.needsUpdate=true}else k.m.copy(o.matrixWorld);k.k=ki},hizCiz=()=>{const L=hizS.children=[];for(const g of hareketli){const e=g.matrixWorld.elements;if(g.visible&&g.parent&&g.parent.visible&&(e[12]-cp.x)**2+(e[13]-cp.y)**2+(e[14]-cp.z)**2<800)L.push(g)}ren.getClearColor(hizE);const a=ren.getClearAlpha();ren.setClearColor(hizR,1);ren.setRenderTarget(hizT);ren.clear();ren.setClearColor(hizE,a);if(L.length)ren.render(hizS,cam);for(const o of hizL)yazO(o,hizO.get(o));hizL.length=0};
+hizM.onBeforeRender=(r,s,c,g,m)=>{const o=m.isSkinnedMesh?m.skeleton:m,sk=o!==m,su=hizM.uniforms;let k=hizO.get(o);if(!k){if(sk&&KEM.acik)k={d:new Float32Array(o.boneMatrices.length),k:-1};else if(sk){if(!o.boneTexture)o.computeBoneTexture();const n=o.boneTexture.image.width,d=new Float32Array(o.boneMatrices.length);k={d,t:new T.DataTexture(d,n,n,T.RGBAFormat,T.FloatType),k:-1}}else k={m:new T.Matrix4(),k:-1};hizO.set(o,k)}if(k.k!==ki&&k.k!==ki-1)yazO(o,k);if(k.s!==ki){k.s=ki;hizL.push(o)}if(sk)su.oK.value=k.t||k.d;else su.oW.value.copy(k.m);hizM.uniformsNeedUpdate=true};
+const yazO=(o,k)=>{if(k.d){k.d.set(o.boneMatrices);if(k.t)k.t.needsUpdate=true}else k.m.copy(o.matrixWorld);k.k=ki},hizCiz=()=>{const L=hizS.children=[];for(const g of hareketli){const e=g.matrixWorld.elements;if(g.visible&&g.parent&&g.parent.visible&&(e[12]-cp.x)**2+(e[13]-cp.y)**2+(e[14]-cp.z)**2<800)L.push(g)}ren.getClearColor(hizE);const a=ren.getClearAlpha();ren.setClearColor(hizR,1);ren.setRenderTarget(hizT);ren.clear();ren.setClearColor(hizE,a);if(L.length)ren.render(hizS,cam);for(const o of hizL)yazO(o,hizO.get(o));hizL.length=0};
 // zamansal birlestirme: dusuk cozunurluklu titresik kareler tam cozunurlukte birikir. Saydamlik kanali: birikme sayisi / 32, hareketli noktada + 1
 const U={tC:{value:rt2.texture},tH:{value:null},tD:{value:rt1.depthTexture},ic:v2(),ji:v2(),oc:v2(),R1:{value:new T.Matrix4()},tV:{value:hizT.texture},nf,px,pj,kare,sf:{value:1}};
 const taa=qm(DR+`uniform sampler2D tC,tH,tV;uniform vec2 ic,ji,oc;uniform mat4 R1;uniform float sf;

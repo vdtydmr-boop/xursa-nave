@@ -3,6 +3,8 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  // ---------------- 1. kayip keci
  const zil=(k,s,dt)=>{if((s.zT=(s.zT??.4)-dt)>0)return;const [u,p]=Y.pan(k.x,k.z),q=ses();s.zT=u<30?1.2+Math.random()*.9:1.7+Math.random()*1.3;if(!q||u>150)return;q.zil(1.5/(1+(u/16)**1.5),p);if(Math.random()<.22)q.mee(1.1/(1+(u/18)**1.6),true,p)};
  const keciKoy=()=>{const q=YR.keci[0];KE.oz=()=>0;KE.x=q[0];KE.z=q[1];KE.hiz=0},keciBirak=()=>{KE.oz=null;KE.dur=1};
+ // keci cok geride kalirsa (yeniden acilis, isinlanma) oyuncunun arkasina gelir
+ const keciYanina=()=>{if(uz(KE.x,KE.z)<25)return;for(let i=0;i<16;i++){const a=P.yon+Math.PI+(i%2?1:-1)*Math.ceil(i/2)*.35,x=P.x+Math.sin(a)*3,z=P.z+Math.cos(a)*3;if(gecer(x,z)){KE.oz=()=>0;KE.x=x;KE.z=z;KE.hiz=0;break}}};
  const B1={kod:'c1',ad:'Bizina winda',xp:60,saat:[9,12],vakit:'Roja din',adim:[
   {kisi:'sivan',yazi:'Here cem Şivan Keleş',soz:[[1,'Silav, Şivano! Te bang li min kiriye?'],[0,'Belê, kuro. Bizineke min winda bûye.'],[0,'Zengilek di stûyê wê de ye. Guh bide zengil!'],[0,'Ber bi gund ve, li pala çiyê bigere.']]},
   {yazi:'Guh bide zengil, bizinê bibîne',gir(s){keciKoy();s.y=0;s.kac=0},
@@ -10,8 +12,8 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
    el(){return uz(KE.x,KE.z)<2.3&&!P.bin?['Bizinê bigire',()=>Y.yap(KE.x,KE.z,()=>{const q=ses();q&&(q.zil(1,0),q.mee(1,true,0));Y.ileri()})]:null},
    gun(dt,s){zil(KE,s,dt);const u=uz(KE.x,KE.z);if(!s.g&&u<9&&!P.bin&&(P.gh||P.hiz)>2.6&&s.kac<2){/* kosarak gelirsen urker, oteki kayanin yanina kacar */s.g=1;s.kac++;const q=ses();q&&q.mee(1,true,0);soyle(P,'Hêdî, hêdî! Bizin ditirse.',2.4)}
     KE.oz=(k,d)=>{if(!s.g)return 0;const h=YR.keci[s.kac],v=Y.hayvan(k,h[0],h[1],4.6,d);if(!v)s.g=0;return v}},cik(){}},
-  {yazi:'Bizinê bîne cem kerî',don:1,hedef:()=>basi(kisi('sivan')),
-   gun(dt,s){zil(KE,s,dt);const u=uz(KE.x,KE.z);KE.oz=(k,d)=>{const r=Math.hypot(P.x-k.x,P.z-k.z);if(r>30)return 0;return r>2.6?Y.hayvan(k,P.x,P.z,kis(r*.75,1.2,P.bin?7.5:5),d,2):0};if(u>30&&(s.uT=(s.uT||0)-dt)<0){s.uT=14;uyari('Bizin li paş ma')}return Math.hypot(KE.x-SR[0].x,KE.z-SR[0].z)<13||Math.hypot(KE.x-kisi('sivan').x,KE.z-kisi('sivan').z)<8},cik(){keciBirak()}},
+  /* yarida kalinca keci kaybolmaz: oyuncunun arkasinda bekler */{yazi:'Bizinê bîne cem kerî',gir(){keciYanina()},hedef:()=>basi(kisi('sivan')),
+   gun(dt,s){zil(KE,s,dt);const u=uz(KE.x,KE.z);KE.oz=(k,d)=>{const r=Math.hypot(P.x-k.x,P.z-k.z);if(r>30)return 0;return r>2.6?Y.hayvan(k,P.x,P.z,kis(r*.75,1.2,P.bin?7.5:5),d,2):0};if(u>70)keciYanina();else if(u>30&&(s.uT=(s.uT||0)-dt)<0){s.uT=14;uyari('Bizin li paş ma')}return Math.hypot(KE.x-SR[0].x,KE.z-SR[0].z)<13||Math.hypot(KE.x-kisi('sivan').x,KE.z-kisi('sivan').z)<8},cik(){keciBirak()}},
   {kisi:'sivan',yazi:'Bi Şivan re biaxive',soz:[[0,'Destxweş, kuro! Te bizina min anî.'],[0,'Lê li vir binêre… Ev şopên gur in.'],[1,'Gur? Ewqas nêzîkî gund?'],[0,'Apo Silêman ji şopan fêm dike. Here cem wî.']]}]};
  // ---------------- 2. kurt izleri: Apo Sileman'la birlikte, dort durak
  const apo=()=>kisi('kal'),IY=YR.izYol,apoGun=(dt,s,h)=>{const n=apo();if(n.el>0){n.yv=0;return}const r=Math.hypot(P.x-n.x,P.z-n.z),q=Math.hypot(h[0]-n.x,h[1]-n.z);/* Apo onden gider, cok uzaklasirsan bekler */if(q>2.2&&(r<13||Math.hypot(P.x-h[0],P.z-h[1])<q))Y.yuru(n,h[0]+1.1,h[1]+.8,r<4?2.3:1.7,dt,1.4);else{n.yv=0;n.a0=Math.atan2(h[0]-n.x,h[1]-n.z)}};

@@ -42,7 +42,7 @@ export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&F
  const bak=()=>{if(!basladi||AC&&!ot)return;const k=O.gorevKod();if(k&&(!kayit||kayit.k!==k)){kayit={k,t:Date.now()};yaz(yerK(ot&&ot.uid),kayit);if(ot){kirli=true;yolla()}}};setInterval(bak,1500);setInterval(()=>{yolla();ilY()},15000);addEventListener('pagehide',()=>{bak();yolla();ilY()});document.addEventListener('visibilitychange',()=>{if(document.hidden){bak();yolla()}});
  const H={AC,bak,kayit:()=>kayit,yonetici:()=>yetkili,notcu:()=>notcu,
   // menuden baslama: kayit varsa oradan
-  basla(){if(basladi)return false;basladi=true;const k=!yeni()&&kayit.k;if(!k||!O.gorevGit(k))O.uyan();goster();return true},
+  basla(){if(basladi)return false;basladi=true;const k=!yeni()&&kayit.k;if(!k||!O.gorevGit(k))O.uyan();else if(O.kopYer)O.kopYer(k);goster();return true},
   git(k){basladi=true;O.gorevGit(k);bak();goster()},sil(){kayit={k:'a0',t:Date.now()};yaz(yerK(ot&&ot.uid),kayit);if(ot){kirli=true;return yolla()}}};
  jn.onclick=()=>{if(jn.dataset.e){H.sil();O.ILR&&O.ILR.sifirla();delete jn.dataset.e;jn.textContent='Ji nû ve dest pê bike';goster();$('bas').click()}else{jn.dataset.e=1;jn.textContent='Tomar tê jêbirin. Dîsa bitikîne'}};
  if(AC){const e=oku('xursa-hesap');if(e&&e.uid&&e.yen){ot={...e};goster();await Promise.race([girdi(),new Promise(r=>setTimeout(r,6000))])}}else kayit=gecer(oku(yerK()));
