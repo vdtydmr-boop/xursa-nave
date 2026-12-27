@@ -49,7 +49,7 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  const B8={kod:'c8',ad:'Çîroka te',xp:120,saat:[20.6,22.5],vakit:'Şev',adim:[
   {yazi:'Êvarê here ber êgir',gir(){},hedef:()=>nok(AGL.ates[0].x,AGL.ates[0].z,1.4),gun:()=>uz(AGL.ates[0].x,AGL.ates[0].z)<12},
   {yazi:'Li ber êgir rûne',don:0,saat:[20.6,21.8],gir(){if(P.bin)o.inDir();Y.meclis();const [x,z]=Y.otYer,f=AGL.ates[0],a=Math.atan2(f.x-x,f.z-z);o.koyB(x-Math.sin(a)*2.6,z-Math.cos(a)*2.6,a)},hedef:()=>nok(...Y.otYer,1),el:()=>uz(...Y.otYer)<1.9?['Li ber êgir rûne',()=>{Y.oturt();Y.ileri()}]:null},
-  {yazi:'Guh bide çîroka xwe',don:0,saat:[20.6,23],gir(s){if(!P.otur)Y.oturt();s.b=Y.konus([[0,'kal','Îşev ez çîroka Tacdîn nabêjim.',3],[0,'kal','Îşev çîroka te ye, kuro.',3]],.6)},hedef:()=>null,
+  {yazi:'Guh bide çîroka xwe',don:0,saat:[20.6,23],gir(s){Y.meclis();if(!P.otur)Y.oturt();s.b=Y.konus([[0,'kal','Îşev ez çîroka Tacdîn nabêjim.',3],[0,'kal','Îşev çîroka te ye, kuro.',3]],.6)},hedef:()=>null,
    gun(dt,s){if(s.t<s.b)return false;const m=ses()&&ses().muzik;if(!s.c){s.c=1;s.g=0;m&&m.vur('a1')}s.g+=dt;if(s.g>9.4&&!s.c2){s.c2=1;m&&m.vur('g1')}if(s.g>22.7&&!s.c3){s.c3=1;m&&m.vur('a2')}if(s.g>32.2&&!s.c4){s.c4=1;m&&m.vur('g1')}if(s.g>45.500&&!s.c5){s.c5=1;m&&m.vur('a1')}let i=-1;while(i+1<TU.length&&TU[i+1][0]<=s.g)i++;Y.sozY(i>=0?TU[i].slice(1):null);if(s.g>61&&!s.c6){s.c6=1;s.bt=Y.konus([[0,'sivan','Bijî, kuro!',2],[0,'g1','Bijî parêzvanê gund!',2.4],[0,'bibi','Xwedê te ji me re bihêle, berxê min.',3.2]],.2);s.g0=s.g}return s.c6&&s.g>s.g0+s.bt},cik(){Y.sozY(null);if(P.otur&&P.otur.kev)o.kalk()}}],
   son(){ILR.esyaKoy('parez',1);Y.geriHepsi();AGL.atesKoy(0,1);uyari('Êdî tu parêzvanê Xursa Navê yî!')}};
  return [B5,B6,B7,B8]};
