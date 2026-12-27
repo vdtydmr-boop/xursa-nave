@@ -41,7 +41,7 @@ export const dikanKur=({sc,KT,P,O,nor,golgede,gun,soyle,cam,ses,kisi,acik,erk,ya
   enY=()=>{let m=1e9,s=null;const y=bak();for(const e of E){if(e.al||!ek(e.t))continue;const d=uz(e.x,e.z),q=d-.45*Math.cos(acf(Math.atan2(e.x-P.x,e.z-P.z)-y))-(e.z>zr?.004:0)-e.y*.001;if(q<m){m=q;s=e}}return s},
   yazma=(k,t)=>{poz.dur(k,t);const H=k.H,s=k.ol.s;elIK(k,0,(-.06+.018*Math.sin(t*9))*s,(-.415+.004*Math.sin(t*21))*s,.33*s);elIK(k,1,-.04*s,-.425*s,.31*s);H[4]=.30;H[2]=.27;H[32]=.55;H[33]=.25};
  icG();
- return {n,G,B,E,S,al:()=>cnt,kapi,/* yeni gun */sifirla(){for(const t in S)S[t]=0;for(const e of E){e.al=0;e.g.visible=true}cnt=0;icG();B.visible=false;n.selam=false;n.yaz=0},
+ return {n,G,B,E,S,al:()=>cnt,icer,kapi,/* yeni gun */sifirla(){for(const t in S)S[t]=0;for(const e of E){e.al=0;e.g.visible=true}cnt=0;icG();B.visible=false;n.selam=false;n.yaz=0},
   // deneme: adima gore durum
   kur(e){this.sifirla();if(e>7){cnt=1;n.selam=true}if(e>8){for(const t in IST){S[t]=IST[t][1];let c=0;for(const q of E)if(q.t===t&&c<IST[t][1]){q.al=1;q.g.visible=false;c++}}icG()}},
   gorev:()=>erk()===7?'Here dikana Mahsunî':erk()===8?`Ji refikan hilgire <i>${Object.keys(IST).map(t=>`${IST[t][0]} ${S[t]}/${IST[t][1]}`).join(' · ')}</i>`:erk()===9?'Hesabê bi Mahsunî re bibîne':'Tiştan bibe Imo',
@@ -58,5 +58,5 @@ export const dikanKur=({sc,KT,P,O,nor,golgede,gun,soyle,cam,ses,kisi,acik,erk,ya
    if(cnt&&!P.yuzer&&!goz){const h=O().K[20];h.updateWorldMatrix(true,false);v1.set(0,-.085,.018).applyMatrix4(h.matrixWorld);const g=P.gh||0;salv+=((g-gh0)*-1.1+(g>.3?Math.sin(O().faz*2)*.5*Math.min(1,g/3)*dt*60*.05:0)-sal*46*dt-salv*3.2*dt);gh0=g;sal=kis(sal+salv*dt,-.5,.5);B.visible=true;B.position.copy(v1);B.rotation.set(sal*.35,P.yon+PI/2,sal*.6,'YXZ');B.updateMatrixWorld(true)}else B.visible=false;
    // bakkal
    const c=cam.position,uk=Math.hypot(c.x-n.x,c.z-n.z);if(uk>45)return sakla();gz=0;n.t+=dt;n.el=Math.max(0,n.el-dt);n.yaz=Math.max(0,n.yaz-dt);const d=uz(n.x,n.z),A=acik(),bk=A&&(d<4.6||n.el>0),yz=n.yaz>0,yon=yz?Math.atan2(-156.19-n.x,-283.94-n.z):bk?Math.atan2(P.x-n.x,P.z-n.z):n.a0;
-   if(A&&!n.dedi&&icer()&&!(n.el>0)&&erk()!==9){n.dedi=1;n.el=2.4;soyle(n,'Bi xêr hatî!',2)}else if(d>12)n.dedi=0;
+   if(A&&!n.dedi&&icer()&&!(n.el>0)&&erk()!==9){n.dedi=1;n.el=2.4;soyle(n,'Bi xêr hatî!',2,0,1)}else if(d>12)n.dedi=0;
    n.a+=kis(acf(yon-n.a),-2.8*dt,2.8*dt);k.kok.rotation.y=n.a;k.goster(uk>.5,uk);k.bakis=bk&&!yz&&Math.abs(acf(yon-n.a))<1.6?n.bk.set(P.x,P.y+1.58,P.z):null;if(yz)yazma(k,n.t);else if(n.el>1.2&&n.el%4<1.6)poz.selam(k,n.t);else poz.dur(k,n.t);k.uygula(dt,6);if(d<14)k.golge(yv.set(n.x,n.y+.02,n.z),n.nor,gun,.25);else k.golge(yv,YK,gun,0)}}};

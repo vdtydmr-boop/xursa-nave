@@ -127,6 +127,7 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
   al(n){const D=S[n];if(DAR||!D)return;DAR=D;dU=0;dA=[D.p,D.X,D.Y];kay=null;B.yaz()},
   koy(n){if(!DAR)return;kay=[MYR[n].clone(),EU.clone(),UP.clone()];dU=0;dA=[DAR.p,DAR.X,DAR.Y]},
   gun(dt){if(yO!==yH){const f_=yH-yO;yO=Math.abs(f_)<.004?yH:yO+f_*Math.min(1,dt*2.4)}const n=Math.round(YN*yO);if(n!==yS){yS=n;say(YG,n*YV);YG.scale.set(.80+.20*yO,.62+.38*yO,.80+.20*yO);YG.updateMatrix()}if(!S_.aktif()&&Y&&d<3&&dT<=0){/* oyuncu ayaktayken Imo yavasca surer */imo(dt*.35)}},
+  asili(n){for(let i=0;i<n;i++)S[i].koy(MYR[i].clone(),EU.clone(),UP.clone())},
   // test
   kur(dd){for(let i=0;i<3;i++){S[i].dol(i<dd?PRC:0);S[i].visible=i<dd;if(i<dd)S[i].koy(...YAN[i])}d=dd;Y=dd>0?1:null;s=0;if(dd>0&&dd<3)yeniSopa();yH=yO=dd>=3?0:1-.95*dd/3;DAR=null;dT=0},bitir:()=>{while(s<PRC)sisDol(1)}};
  const rI=V(.03,.0,.36),lI=V(-.08,.0,.38);

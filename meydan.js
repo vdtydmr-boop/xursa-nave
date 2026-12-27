@@ -91,7 +91,7 @@ export const meydanKur=({sc,H,KT,P,E,gun,nor,golgede,soyle,ses,cam,acik})=>{
   for(const o of ar)if(o!==n)kac(o.x,o.z,.52);if(pd<30)kac(P.x,P.z,P.bin?1.2:.62);if(Math.hypot(E.x-n.x,E.z-n.z)<4)kac(E.x,E.z,1.15);
   const e=acf(Math.atan2(hx,hz)-n.a);let hd=0;if(d>yk){n.a+=kis(e,-7.5*dt,7.5*dt);hd=Math.min(vm,d*2.4+.25)*Math.max(0,Math.cos(e))}n.v+=kis(hd-n.v,-9*dt,5.5*dt);if(n.v<.02&&hd===0)n.v=0;n.x+=Math.sin(n.a)*n.v*dt;n.z+=Math.cos(n.a)*n.v*dt;return d},
   dur=(n,dt)=>{n.v=Math.max(0,n.v-9*dt)},don=(n,a,dt,h=5)=>{n.a+=kis(acf(a-n.a),-h*dt,h*dt)},donB=(n,b,dt,h)=>don(n,Math.atan2(b.x-n.x,b.z-n.z),dt,h);
- const bagir=(n,s,sn=1.7)=>{if(pd<15&&acik()&&n)soyle(n,s,sn)};
+ const bagir=(n,s,sn=1.7)=>{if(pd<15&&acik()&&n)soyle(n,s,sn,0,1)};
  // ---------------- futbol
  let golT=0,golY=0,lafT=5;const skor=[0,0],hed=a=>[SA.cx,a?SA.z0:SA.z1],vurus=(n,ax,az,g,yk,guc)=>{n.vp=0;n.vg=guc;n.kc=.55;n.vh=[ax,az,g,yk]};
  // topun hedefe gore arkasina gecip vurur

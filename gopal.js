@@ -1,7 +1,7 @@
 // Gopal: magarada bulunan sopa. Elde baston gibi tasinir, sirta asilir, sallanir. Envanter de burada
 import * as T from 'three';
 import {ortak,GUN} from 'grafik';import {poz} from 'kisi';
-const kis=(v,a,b)=>v<a?a:v>b?b:v,yum=(a,b,x)=>{x=kis((x-a)/(b-a),0,1);return x*x*(3-2*x)},kar=(a,b,t)=>a+(b-a)*t,BOY=1.36,TA=Math.PI*2,V=(...a)=>new T.Vector3(...a);
+const kis=(v,a,b)=>v<a?a:v>b?b:v,yum=(a,b,x)=>{x=kis((x-a)/(b-a),0,1);return x*x*(3-2*x)},kar=(a,b,t)=>a+(b-a)*t,BOY=1.36,OLC=.76/* oyundaki boy 1.03 m */,TA=Math.PI*2,V=(...a)=>new T.Vector3(...a);
 const tohum=s=>()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
 // budaklar: [boyda yeri, aci, kabarti, genislik]
 const BU=[[.17,.6,.0042,.020],[.31,3.4,.0050,.024],[.46,1.9,.0040,.018],[.60,5.1,.0058,.026],[.735,2.9,.0040,.018],[1.115,4.4,.0046,.020]],
@@ -56,28 +56,29 @@ const G1=[.30,-.30,.50,-.16,.86,.42],G1S=[[[0,...G1],[.15,.36,-.16,.34,.42,.86,-
 const IK={gopal:'<path d="M7.5 25.5 21.2 9.8" stroke-width="3.1"/><path d="M19.6 7.6c.2-2.6 2.5-4.4 4.9-3.7 2.3.7 3.1 3.4 1.7 5.4-1.1 1.6-3.2 2-4.9 1.2" stroke-width="2.6" fill="currentColor" fill-opacity=".35"/><path d="m13.4 16.4 2.5 2.2m-1-3.9 2.5 2.2" stroke-width="1.5"/>'};
 export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,dalga,KT,E,SR,KPK,MGS,soyle,durum,ilerle}=o,$=i=>document.getElementById(i),ZE=V(0,0,1),YE=V(0,1,0);
  const G=sopaYap(),GG=golgeYap(sc,[G],G);sc.add(G);P.gopal=false;P.env=[];P.kov=P.kov||false;
- const q1=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),v1=V(),v2=V(),v3=V(),v4=V(),m1=new T.Matrix4(),m2=new T.Matrix4(),D=V(0,1,0),D0=V(0,1,0),el=V(),B1=V(1,1,1),tip=V();
+ const q1=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),v1=V(),v2=V(),v3=V(),v4=V(),m1=new T.Matrix4(),m2=new T.Matrix4(),D=V(0,1,0),D0=V(0,1,0),el=V(),B1=V(OLC,OLC,OLC),tip=V();
  // D: sopanin yonu (kisinin icinde), kv: elin sopadaki yeri (uctan), gec: iki tutus arasindaki gecis. ist: oyuncunun istegi, elde: gorunen durum
- let kv=1,kv0=1,gec=0,gecS=.3,mod='',elde=false,ist=false,vt=-1,vi=0,vn=0,vk=false,vy=0,son=-9,sr=0,sT=9,alt=-1,yT=0,yh=false,tipX=0,tipZ=0,tipA=-1,adT=1,kx=0,kz=0,hx=0,hz=0,soyT=-9,ip=0,ipv=0,fpY=0,zm=0,ilkV=0,oT=0,oX=0,oZ=0,fp=null,kovO=false;const g1=G1.slice();
+ let kv=1,kv0=1,gec=0,gecS=.3,mod='',elde=false,ist=false,vt=-1,vi=0,vn=0,vk=false,vy=0,son=-9,sr=0,sT=9,alt=-1,yT=0,yh=false,tipX=0,tipZ=0,tipA=-1,adT=1,kx=0,kz=0,hx=0,hz=0,soyT=-9,ip=0,ipv=0,fpY=0,zm=0,ilkV=0,oT=0,oX=0,oZ=0,fp=null,kovO=false,kovC=false;const g1=G1.slice();
  const S={G,vurN:[],canli:[],get elde(){return elde},get var(){return P.gopal},get v(){return vt>=0},get yon(){return vt>=0&&vt<.5?vy:null},get mesgul(){return alt>=0},hiz:()=>vt>=0?45:alt>=0?13:0,
   // koddan cekmek ve birakmak
   cek(){if(!P.gopal)return false;ist=true;cizE();return true},birak(){ist=false;cizE()}};
  const gecAl=s=>{D0.copy(D);kv0=kv;gec=1;gecS=s};
  // ---------------- magaradaki yeri: kayaya yasli
- const M=MGS.sopa,YSL=(()=>{const [ux,uz]=MGS.yon(.42,-.92);let a=.06;for(;a<.62;a+=.01){let d=9;for(let s=.45;s<BOY;s+=.05)d=Math.min(d,MGS.f(M.x+ux*Math.sin(a)*s,M.y+Math.cos(a)*s,M.z+uz*Math.sin(a)*s)-yar(s));if(d<.004)break}return V(ux*Math.sin(a),Math.cos(a),uz*Math.sin(a)).normalize()})();
+ const M=MGS.sopa,YSL=(()=>{const [ux,uz]=MGS.yon(.42,-.92);let a=.06;for(;a<.62;a+=.01){let d=9;for(let s=.45;s<BOY;s+=.05)d=Math.min(d,MGS.f(M.x+ux*Math.sin(a)*s*OLC,M.y+Math.cos(a)*s*OLC,M.z+uz*Math.sin(a)*s*OLC)-yar(s)*OLC);if(d<.004)break}return V(ux*Math.sin(a),Math.cos(a),uz*Math.sin(a)).normalize()})();
  // sopanin s noktasi dunyada (x,y,z)ye gelsin, d yonunde dursun, kendi cevresinde b kadar donsun
- const koyD=(x,y,z,d,s,b=0)=>{q1.setFromUnitVectors(YE,d);q1.multiply(q2.setFromAxisAngle(YE,b));v4.set(0,s,0).applyQuaternion(q1);m1.compose(v3.set(x,y,z).sub(v4),q1,B1);if(G.parent===sc)G.matrix.copy(m1);else G.matrix.multiplyMatrices(m2.copy(G.parent.matrixWorld).invert(),m1);G.updateMatrixWorld(true)};
+ const koyD=(x,y,z,d,s,b=0)=>{q1.setFromUnitVectors(YE,d);q1.multiply(q2.setFromAxisAngle(YE,b));v4.set(0,Math.min(s,BOY*OLC-.05),0).applyQuaternion(q1);m1.compose(v3.set(x,y,z).sub(v4),q1,B1);if(G.parent===sc)G.matrix.copy(m1);else G.matrix.multiplyMatrices(m2.copy(G.parent.matrixWorld).invert(),m1);G.updateMatrixWorld(true)};
  // puskul: hep asagi sarkar, hareketle hafif savrulur
  const pusK=dt=>{const h=kis((P.gh||0)*.05*Math.sin(kisiO().faz*2)+(vt>=0?.5*Math.sin(vt*14):0),-.7,.7);ipv+=((h-ip)*90-ipv*7)*dt;ip+=ipv*dt;const e=G.puskul,[ex,ez]=egri(.905),a=yar(.91)+.002;q1.setFromRotationMatrix(G.matrixWorld).invert();v1.set(0,-1,0).applyQuaternion(q1);const l=Math.hypot(v1.x,v1.z);v2.set(ex+(l>.02?v1.x/l:1)*a,SAR[0]+.004,ez+(l>.02?v1.z/l:0)*a);q1.setFromUnitVectors(v3.set(0,-1,0),v1);q1.multiply(q2.setFromAxisAngle(ZE,ip));e.matrix.compose(v2,q1,B1);e.updateMatrixWorld(true)};
- koyD(M.x,M.y,M.z,YSL,0,2.2);pusK(0);const TP=S.tepe=[M.x+YSL.x*1.28,M.y+YSL.y*1.28,M.z+YSL.z*1.28];
+ koyD(M.x,M.y,M.z,YSL,0,2.2);pusK(0);const TP=S.tepe=[M.x+YSL.x*.97,M.y+YSL.y*.97,M.z+YSL.z*.97];
  // yumusak parilti
  const PR=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{zm:ortak.zm},vertexShader:'varying vec2 u;void main(){u=position.xy;vec4 c=viewMatrix*vec4(modelMatrix[3].xyz,1.);c.xy+=position.xy*.24;c.z+=.06;gl_Position=projectionMatrix*c;}',fragmentShader:'varying vec2 u;uniform float zm;void main(){float d=length(u),n=.55+.45*sin(zm*1.7),y=exp(-abs(u.x)*26.)*exp(-abs(u.y)*4.2)+exp(-abs(u.y)*26.)*exp(-abs(u.x)*4.2);float a=(y*.75*n+exp(-d*d*16.)*.16)*smoothstep(1.,.5,d);gl_FragColor=vec4(vec3(1.,.86,.58)*a*.75,1.);}'}));PR.position.set(...TP);PR.frustumCulled=false;PR.renderOrder=9;sc.add(PR);
  // ---------------- envanter: P.env sirasindaki esyalar; ilk esyayla gorunur
- const EL={gopal:()=>ist?S.birak():S.cek()};
+ const EL={gopal:()=>ist?S.birak():bosEl()&&S.cek()};
  const cizE=()=>{const e=$('env');if(!e)return;const L=P.env.map((q,i)=>`<button type="button" tabindex="-1" data-i="${i}" class="${q.ad==='gopal'&&ist?'v':''}" aria-label="${q.yazi}"><svg viewBox="0 0 32 30">${IK[q.ad]||''}</svg><b>${i+1}</b></button>`).join('');if(e.dataset.h!==L){e.dataset.h=L;e.innerHTML=L}e.hidden=!P.env.length;gz()};
  const kul=i=>{const q=P.env[i];if(q&&durum().oyun&&EL[q.ad])EL[q.ad]()};
  S.ekle=(ad,yazi)=>{if(!P.env.some(q=>q.ad===ad))P.env.push({ad,yazi});cizE()};
  // aramadan verir (deneme ya da hikaye atlaninca)
+ S.geri=()=>{ist=elde=false;vt=-1;alt=-1;yT=0;P.gopal=false;P.env=P.env.filter(q=>q.ad!=='gopal');sc.add(G);koyD(M.x,M.y,M.z,YSL,0,2.2);pusK(0);cizE()};
  S.ver=()=>{if(P.gopal)return;P.gopal=true;PR.visible=false;S.ekle('gopal','Gopal');kisiO().kok.add(G)};
  // salla dugmesi ve ipucu
  const gz=()=>{const d=!!(window.GEC&&GEC.dokun),a=elde&&!P.bin,g=$('gpV'),y=$('gpI');if(g){g.hidden=!(d&&a);g.classList.toggle('kov',!!P.kov)}if(y){y.hidden=!(!d&&a&&(ilkV<3||P.kov));y.classList.toggle('kov',!!P.kov)}};
@@ -92,13 +93,13 @@ export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,d
   if(g(AL.uzan)){P.gopal=true;PR.visible=false;ist=elde=true;S.ekle('gopal','Gopal');gecAl(.38);const s=ses();s&&s.tok(.28);kisiO().kok.add(G)}
   if(g(1.55)){soyle(P,'Çi gopalekî xweş e!',2.8);const s=ses();s&&s.tamam()}
   if(g(AL.ind+.12)){const s=ses();s&&s.tok(.5)}
-  if(t>AL.bit){alt=-1;gecAl(.3);mod='';ilerle();gz()}};
+  if(t>AL.bit){alt=-1;ist=false;/* bakar, sonra sirtina takar */cizE();gecAl(.3);mod='';ilerle();gz()}};
  // ---------------- sallama. Yakindaki insana, cocuga ve hayvana dogru baslamaz; kovalayan kopekler yalniz urkutulur
  const can=()=>{const b=durum().bakY,yak=(x,z,r)=>{const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz);return d<r&&(d<1.05||(dx*Math.sin(b)+dz*Math.cos(b))/d>-.25)};
   for(const f of S.canli)for(const n of f())if(yak(n.x,n.z,n.r||2.1))return n;for(const n of KT)if(Math.abs((n.y??P.y)-P.y)<2.5&&n.k&&n.k.kok.visible&&yak(n.x,n.z,2.1))return n;
   if(yak(E.x,E.z,2.0))return 'h';for(const k of SR)if(yak(k.x,k.z,1.8))return 'h';if(!P.kov)for(const k of KPK.K)if(yak(k.x,k.z,2.0))return 'h';return null};
  // iki el gerektiren islerde sopa sirttadir
- const bosEl=()=>{const m=kisiO().mod,d=durum();if(P.bin||P.yuzer||P.tir||P.dal||P.otur||P.as>0||P.bk>0||P.topla>0||P.selam>0||d.uy||d.mesgul)return false;if((P.tasi||P.rist>0)&&!(P.kov||d.ve>=11&&d.ilk===3))return false;return m==='dur'||m==='yuru'||m==='havada'};
+ const bosEl=()=>{const m=kisiO().mod,d=durum();if(P.bin||P.yuzer||P.tir||P.dal||P.otur||P.as>0||P.bk>0||P.topla>0||P.selam>0||d.uy||d.mesgul||(d.ev||d.dolu)&&!P.kov)return false;if((P.tasi||P.rist>0)&&!(P.kov||d.ve>=11&&d.ilk===3))return false;return m==='dur'||m==='yuru'||m==='havada'};
  S.vur=()=>{const d=durum();if(!P.gopal||!d.oyun||alt>=0||P.bin)return false;if(!ist||!elde){if(P.kov)S.cek();return false}if(!bosEl())return false;if(vt>=0){if(vt>.16)vk=true;return true}const c=can();if(c){if(zm-soyT>4){soyT=zm;if(c==='h')soyle(P,'Na, guneh e!',1.6);else if(c.k)soyle(c,'Hêdî, kuro!',2)}return false}
   if(zm-son>1.1){vn=0;vi=0}else vi=vn>=2?2:vi===0?1:0;bas();return true};
  const bas=()=>{vn=vi===2?0:vn+1;vt=0;vk=false;vy=durum().bakY;gecAl(.13);ilkV++;gz()};
@@ -110,18 +111,18 @@ export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,d
   if(hit){h&&h.tok(.95*guc,1);sr=guc;sT=0}
   oT=.28;oX=P.x+Math.sin(yn);oZ=P.z+Math.cos(yn)};
  // poz: secilen duruma eklenir (uygula'dan once cagrilir)
- S.poz=dt=>{zm+=dt;const k=kisiO();if(alt>=0){v1.set(M.x+YSL.x*.98,M.y+YSL.y*.98,M.z+YSL.z*.98);poz.gopalAl(k,alt,AL,v1.x-P.x,v1.y-P.y,v1.z-P.z,P.yon);return}if(!P.gopal)return;if(P.kov&&!ist)S.cek();if(!!P.kov!==kovO){kovO=!!P.kov;gz()}
+ S.poz=dt=>{zm+=dt;const k=kisiO();if(alt>=0){v1.set(M.x+YSL.x*.98,M.y+YSL.y*.98,M.z+YSL.z*.98);poz.gopalAl(k,alt,AL,v1.x-P.x,v1.y-P.y,v1.z-P.z,P.yon);return}if(!P.gopal)return;if(P.kov&&!ist){S.cek();kovC=true}if(!!P.kov!==kovO){kovO=!!P.kov;if(!P.kov&&kovC){kovC=false;S.birak()}gz()}/* binince, evde ya da eli doluyken sirta gecer ve orada kalir; yeniden ele almak icin envantere tiklanir */if(ist&&!P.kov){const d=durum();if(P.bin||P.tasi||d.ev||d.dolu)S.birak()}
   const b=ist&&bosEl();if(b!==elde&&yT<=0)yT=.42;
   if(yT>0){yT-=dt;const q=1-yT/.42;if(q>.5&&elde!==b){elde=b;gecAl(.22);mod='';vt=-1;const s=ses();s&&s.adim('yaprak');gz()}if(k.mod==='dur'||k.mod==='yuru')poz.gopalSirt(k,Math.sin(Math.PI*kis(q,0,1)))}
   if(!elde)return;
   if(vt>=0){const s=SAL[vi];vt+=dt;if(vt>=s.vur&&vt-dt<s.vur)temas();if(vt-dt<s.vur-.13&&vt>=s.vur-.13){const h=ses();h&&h.vin(vi===2?1.15:1)}if(vk&&vt>.45){vi=vn>=2?2:vi===0?1:0;bas()}else if(vt>(vi===2?.68:.62)){vt=-1;son=zm;gecAl(.34);mod='';tipA=-1}}
-  if(vt>=0){const R=kare(SAL[vi].K,vt);if(sT<.14&&vt<.5){/* carpinca geri teper */const g=(1-sT/.14)*.4;R[3]+=(vi===0?1:vi===1?-1:0)*g;R[4]+=(vi===2?1:.3)*g}poz.gopalLed(k,R,yum(0,.12,vt),SAL[vi].on);D.set(-R[3],R[4],R[5]).normalize();kv=.40;mod='salla';return}
-  const hv=k.mod==='havada';if(hv||(P.gh||0)>(mod==='kos'?2.6:3)){if(mod!=='kos'){gecAl(.28);mod='kos'}poz.gopalKos(k,hv);D.set(-.10,.14+.15*Math.sin(k.faz),1).normalize();kv=.74}else{if(mod!=='baston'){gecAl(.32);mod='baston';tipA=-1}poz.gopal(k,P.gh||0)}};
+  if(vt>=0){const R=kare(SAL[vi].K,vt);if(sT<.14&&vt<.5){/* carpinca geri teper */const g=(1-sT/.14)*.4;R[3]+=(vi===0?1:vi===1?-1:0)*g;R[4]+=(vi===2?1:.3)*g}poz.gopalLed(k,R,yum(0,.12,vt),SAL[vi].on);D.set(-R[3],R[4],R[5]).normalize();kv=.30;mod='salla';return}
+  const hv=k.mod==='havada';if(hv||(P.gh||0)>(mod==='kos'?2.6:3)){if(mod!=='kos'){gecAl(.28);mod='kos'}poz.gopalKos(k,hv);D.set(-.10,.14+.15*Math.sin(k.faz),1).normalize();kv=.56}else{if(mod!=='baston'){gecAl(.32);mod='baston';tipA=-1}poz.gopal(k,P.gh||0)}};
  // baston: ucu sag el sol ayakla birlikte yere basar, basiliyken yerde kilitli kalir
  const basGun=(dt,k)=>{const v=P.gh||0,s=Math.sin(P.yon),c=Math.cos(P.yon),b=k.ol.s,yer=(lx,lz)=>[P.x+lx*c+lz*s,P.z-lx*s+lz*c],yr=k.mod==='yuru'&&v>.25,pL=yr?(k.faz/TA+.5)%1:0,kon=q=>{tipX=q[0];tipZ=q[1]};if(tipA<0){kon(yer(-.33*b,.20));tipA=0;adT=1}
-  if(yr){const n=.47*Math.sqrt(kis(v/1.6,.4,1.4))*b;if(pL<.56){if(tipA!==1){if(tipA!==2||pL<.3)kon(yer(-.31*b,n-pL*2.4*n));tipA=1;const h=ses();h&&v>.6&&h.tok(.055)}const q=yer(-.28*b,.05);if(Math.hypot(tipX-q[0],tipZ-q[1])>.80)kon(yer(-.31*b,.05));tip.set(tipX,zemin(tipX,tipZ,P.y),tipZ)}
+  if(yr){const n=.47*Math.sqrt(kis(v/1.6,.4,1.4))*b;if(pL<.56){if(tipA!==1){if(tipA!==2||pL<.3)kon(yer(-.31*b,n-pL*2.4*n));tipA=1}const q=yer(-.28*b,.05);if(Math.hypot(tipX-q[0],tipZ-q[1])>.80)kon(yer(-.31*b,.05));tip.set(tipX,zemin(tipX,tipZ,P.y),tipZ)}
    else{if(tipA!==2){tipA=2;kx=(tipX-P.x)*c-(tipZ-P.z)*s;kz=(tipX-P.x)*s+(tipZ-P.z)*c}const q=(pL-.56)/.44,e=q*q*(3-2*q);kon(yer(kar(kx,-.31*b,e),kar(kz,n,e)));tip.set(tipX,zemin(tipX,tipZ,P.y)+.085*Math.sin(Math.PI*Math.pow(q,.8)),tipZ)}}
-  else{const q=yer(-.33*b,.20);if(tipA!==0){tipA=0;adT=0;kx=tipX;kz=tipZ}else if(adT>=1&&Math.hypot(tipX-q[0],tipZ-q[1])>.24){adT=0;kx=tipX;kz=tipZ}if(adT<1){adT=Math.min(1,adT+dt/.30);const e=yum(0,1,adT);tipX=kar(kx,q[0],e);tipZ=kar(kz,q[1],e);if(adT>=1){const h=ses();h&&h.tok(.05)}}tip.set(tipX,zemin(tipX,tipZ,P.y)+.05*Math.sin(Math.PI*adT),tipZ)}
+  else{const q=yer(-.33*b,.20);if(tipA!==0){tipA=0;adT=0;kx=tipX;kz=tipZ}else if(adT>=1&&Math.hypot(tipX-q[0],tipZ-q[1])>.24){adT=0;kx=tipX;kz=tipZ}if(adT<1){adT=Math.min(1,adT+dt/.30);const e=yum(0,1,adT);tipX=kar(kx,q[0],e);tipZ=kar(kz,q[1],e);}tip.set(tipX,zemin(tipX,tipZ,P.y)+.05*Math.sin(Math.PI*adT),tipZ)}
   tip.y=kis(tip.y,P.y-.30,P.y+.38)};
  // ---------------- yerlestirme: poz uygulandiktan sonra
  S.son=dt=>{const k=kisiO(),d=durum();if(!P.gopal){const u=Math.hypot(cam.position.x-M.x,cam.position.z-M.z);G.visible=u<45;PR.visible=u<26;G.pr.value=.10+.07*Math.sin(ortak.zm.value*1.7);return}
@@ -129,11 +130,11 @@ export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,d
   if(d.goz&&alt<0){goz1(dt);return}G.visible=true;q3.setFromRotationMatrix(k.kok.matrixWorld);const ters=(a,b)=>b.copy(a).applyQuaternion(q2.copy(q3).invert());
   if(alt>=0){avuc();const u=poz.gopalAlYon(alt,AL);D.set(...u.d).normalize();kv=u.s;bur=u.b;if(gec>0){D.lerp(ters(YSL,v1),ge).normalize();kv=kar(kv,.98,ge);bur=kar(bur,2.2,ge)}}
   else if(elde){avuc();if(mod==='baston'){basGun(dt,k);v2.copy(el).sub(tip);kv=kis(v2.length(),.80,1.20);ters(v2.normalize(),D)}if(gec>0){D.lerp(D0,ge).normalize();kv=kar(kv,kv0,ge)}}
-  else{const C=k.K[2].matrixWorld,s=k.ol.s;el.set(.02,.06,-.165-(P.tasi?.05:0)).multiplyScalar(s).applyMatrix4(C);ters(v2.set(-.60,.80,-.05).normalize().transformDirection(C),D);kv=.72;bur=1.2;if(gec>0){D.lerp(D0,ge).normalize();kv=kar(kv,kv0,ge);v1.copy(el);avuc();el.lerp(v1,1-ge)}}
+  else{const C=k.K[2].matrixWorld,s=k.ol.s;el.set(.02,.06,-.165-(P.tasi?.05:0)).multiplyScalar(s).applyMatrix4(C);ters(v2.set(-.60,.80,-.05).normalize().transformDirection(C),D);kv=.55;bur=1.2;if(gec>0){D.lerp(D0,ge).normalize();kv=kar(kv,kv0,ge);v1.copy(el);avuc();el.lerp(v1,1-ge)}}
   koyD(el.x,el.y,el.z,dun(D,v2),kv,bur);pusK(dt)};
  // birinci goz: elin tuttugu sopa ekranin sag altindan gorunur
  const goz1=dt=>{fpY+=((elde&&!P.yuzer?1:0)-fpY)*Math.min(1,dt*8);G.visible=fpY>.05;if(!G.visible)return;const R=vt>=0?kare(G1S[vi],vt):G1,kk=1-Math.exp(-dt*(vt>=0?40:10));for(let i=0;i<6;i++)g1[i]+=(R[i]-g1[i])*kk;const v=P.gh||0,f=kisiO().faz;fp=[g1[0]+.010*Math.sin(f)*Math.min(1,v),g1[1]-(1-fpY)*.5+.012*Math.cos(f*2)*Math.min(1,v*.7),g1[2]]};
  // kamera yerlestikten sonra: birinci gozdeki sopa ve vurus sarsintisi
- S.kam=dt=>{if(sr>.01){const a=sr*Math.sin(sT*46)*.0105;cam.rotateX(a);cam.rotateZ(a*.7*(vi===1?-1:1));sr*=Math.exp(-dt*11);cam.updateMatrixWorld()}if(durum().goz&&alt<0&&P.gopal&&fp&&G.visible){cam.updateMatrixWorld();q3.setFromRotationMatrix(cam.matrixWorld);v1.set(fp[0],fp[1],-fp[2]).applyMatrix4(cam.matrixWorld);v2.set(g1[3],g1[4],-g1[5]).normalize().applyQuaternion(q3);koyD(v1.x,v1.y,v1.z,v2,.60,.6);pusK(dt)}};
+ S.kam=dt=>{if(sr>.01){const a=sr*Math.sin(sT*46)*.0105;cam.rotateX(a);cam.rotateZ(a*.7*(vi===1?-1:1));sr*=Math.exp(-dt*11);cam.updateMatrixWorld()}if(durum().goz&&alt<0&&P.gopal&&fp&&G.visible){cam.updateMatrixWorld();q3.setFromRotationMatrix(cam.matrixWorld);v1.set(fp[0],fp[1],-fp[2]).applyMatrix4(cam.matrixWorld);v2.set(g1[3],g1[4],-g1[5]).normalize().applyQuaternion(q3);koyD(v1.x,v1.y,v1.z,v2,.46,.6);pusK(dt)}};
  S.golge=(yer,nor,gn,ko)=>GG(yer,nor,gn,P.gopal&&G.visible&&!durum().goz?ko:0);S.gz=gz;S.vt=()=>vt;
  return S};

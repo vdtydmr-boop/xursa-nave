@@ -100,7 +100,7 @@ export const halefKur=({sc,H,KT,P,nor,golgede,gun,soyle,cam,acik,hikaye,x,z,a})=
  const sakla=()=>{if(gz)return;gz=1;k.goster(false);for(const m of k.es)m.visible=false;k.golge(yv,YK,gun,0)};
  return {n,/* karsilama yeniden soylensin */sifirla(){n.karsi=0},gun(dt){const c=cam.position,uk=Math.hypot(c.x-n.x,c.z-n.z);if(uk>115)return sakla();gz=0;n.t+=dt;n.el=Math.max(0,n.el-dt);n.sl=Math.max(0,n.sl-dt);const d=Math.hypot(P.x-n.x,P.z-n.z),A=acik(),h=hikaye();
   if(!h)n.karsi=0;else if(A&&!n.karsi&&d<11.5){n.karsi=n.dedi=1;n.sl=3.3;n.el=0;sT=11.5;soyle(n,'Dostî! Çawa yî, dostî?',3.1);soyle(P,'Baş im, dostî! Tu çawa yî?',2.9,3.2);soyle(n,'Ez jî baş im. Titûnê bibe malê, Imo li benda te ye.',4.8,6.2)}
-  if(A&&!n.dedi&&d<5.5&&!(n.el>0)){n.dedi=1;n.sl=1.9;soyle(n,'Roj baş, dostî!',2.2)}else if(d>15)n.dedi=0;sT=Math.max(0,sT-dt);
+  if(A&&!n.dedi&&d<5.5&&!(n.el>0)){n.dedi=1;n.sl=1.9;soyle(n,'Roj baş, dostî!',2.2,0,1)}else if(d>15)n.dedi=0;sT=Math.max(0,sT-dt);
   const bk=A&&(d<9||sT>0||n.el>0),yon=bk?Math.atan2(P.x-n.x,P.z-n.z):n.a0;n.a+=kis(acf(yon-n.a),-2.6*dt,2.6*dt);k.kok.rotation.y=n.a;k.goster(uk>.85,uk);k.es[0].visible=uk<80&&uk>.6;k.es[1].visible=uk<40;k.es[2].visible=uk<14;
   k.bakis=bk&&Math.abs(acf(yon-n.a))<1.6?n.bk.set(P.x,P.y+(P.bin?2.2:1.58),P.z):null;if(n.sl>0)elSalla(k,n.t);else if(n.el>1.2&&n.el%4<2.2)poz.selam(k,n.t);else poz.dur(k,n.t);k.uygula(dt,n.sl>0?11:6);
   if(d<24){if((n.gt-=dt)<0){n.gt=2;n.g=golgede(n.x,n.y,n.z)}k.golge(yv.set(n.x,n.y+.03,n.z),n.nor,gun,n.g*.6)}else k.golge(yv,YK,gun,0)}}};
