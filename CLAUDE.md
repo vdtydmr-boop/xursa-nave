@@ -54,7 +54,7 @@ Yapma:
 ## Kod kuralları
 
 - Oyundaki bütün yazı ve konuşmalar Kurmancî. Kod içi açıklamalar Türkçe, kısa, özel harfsiz.
-- Yeni `.js` dosyasını kullanan dosyadan `./dosya.js` diye çağır; `index.html` içindeki importmap yalnız kısa adlar içindir. Yeni `v/` verisi `index.html` içindeki `VAR` listesine de yazılır.
+- Yeni `.js` dosyasını kullanan dosyadan `./dosya.js` diye çağır ve adını `index.html` içindeki `DOSYA` listesine ekle (yayından sonra eski dosya kalmasın). Yeni `v/` verisi `index.html` içindeki `VAR` listesine de yazılır.
 - Yeni kodu uzun bir satırın içine sıkıştırma, yeni satıra yaz: git satır satır birleştirir.
 - **Zayıf ekran kartları:** oyun ortasında yeni malzeme (material) türü ilk kez çizilirse Intel kartlarda oyun kapanabiliyor. Sahneye konan her şey yükleme sırasında sahnede olsun; `b-oyun.js` içindeki `isitHep` hepsini baştan hazırlar. Sonradan eklenecek nesneyi de baştan ekleyip `visible=false` yap.
 - Aynı şeyden çok varsa `InstancedMesh` kullan. Doku boyunu küçük tut: oyun telefonda da açılıyor.

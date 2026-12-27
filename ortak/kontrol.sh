@@ -9,6 +9,9 @@ for f in *.js; do
 done
 # cagrilan dosyalar yerinde mi
 for f in $(cat index.html *.js | grep -oE "(from ?|import ?\(?|\": ?)[\"']\./[A-Za-z0-9_./-]+\.js" | sed 's/.*\.\///' | sort -u; grep -oE '"v/[A-Za-z0-9_.-]+"' index.html | tr -d '"' | sort -u); do [ -f "$f" ] || yaz "$f cagriliyor ama yok"; done
+# index.html icindeki DOSYA listesi: eksik yazilan dosya yayindan sonra eski kalabilir
+liste=" $(sed -n '/DOSYA=`/,/`\.split/p' index.html | sed 's/.*DOSYA=`//; s/`\.split.*//' | tr '\n' ' ') "
+for f in $(cat index.html *.js | grep -oE "[\"']\./[a-z0-9-]+\.js" | sed 's/.*\.\///; s/\.js$//' | sort -u); do case "$f" in three|dosya) continue;; esac; case "$liste" in *" $f "*) ;; *) yaz "$f.js index.html icindeki DOSYA listesinde yok";; esac; done
 i=$(grep -lE '^(<<<<<<<|>>>>>>>) ' index.html CLAUDE.md README.md *.js 2>/dev/null); [ -z "$i" ] || yaz "cozulmemis cakisma: $i"
 git fetch -q origin 2>/dev/null || echo "not: sunucuya ulasilamadi, dallar eski olabilir"
 taban=$(git merge-base HEAD origin/main) || exit 1
