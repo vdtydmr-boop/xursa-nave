@@ -12,6 +12,7 @@ import {arkadasKur} from './arkadas.js';
 import {kadinB,oturB} from './bati.js';
 import {giysiYap} from './degirmen.js';
 import {meydanKur,MEYDAN_AD} from './meydan.js';
+import {bibiKur} from './bibi.js';
 import {dikanKur} from './dikan.js';
 import {halefKur} from './halef.js';
 import {rotaKur} from './rota.js';
@@ -78,7 +79,7 @@ const KY=veri.kose,EB0=[KY[0]-1.5,KY[1]-.4],ES=esekYap(sc,EB0[0],H(...EB0),EB0[1
 const s1=yer(RT[0],RT[0].L-2,4.6),s2=RT[1].P[RT[1].P.length-1],s3=RT[2].P[RT[2].P.length-1],imo=AV.W(3.37,5.31),hes=bosYer(s3[0]+1.5,s3[1]+1.5),siv=yer(RT[0],560,5.4),kal=yer(RT[0],905,-4.0),toh=yer(RT[0],1115,4.4),c1=yer(RT[1],70,4.0),c2=yer(RT[1],73,5.4),k1=yer(RT[2],330-veri.kesik,2.6),j1=yer(RT[2],470-veri.kesik,3.0);
 const KD=(etek,ust,ort,ten,serit='#b08a3c',ort2='#9a5a78')=>({kadin:1,etek,ust,ort,ten,serit,ort2}),AD=(gomlek,yelek,alt,kusak,pusi,pusi2,biyik,sakal,ten)=>({gomlek,yelek,alt,kusak,pusi,pusi2,biyik,sakal,ten});
 // [x, z, kilik, boy, sozler: [kim, yazi]..., ad]
-const KT=[
+bibiKur();const KT=[
  [KY[0]+.6,KY[1]+2.5,AD('#cfd6c4','#4d3a2c','#46513f','#8a5a2a','#7d2222','#e8e0d0','#3b2c22',null,'#b27a52'),1.03,[[1,'Ez diçim Xursa Navê.'],[0,'Oxir be, Qawreş! Kerê te rê dizane.']],'xwedi'],
  [siv.x,siv.z,AD('#b9b09a','#5a4a38','#4b463c','#6b5a3a','#efe9da','#2b2b2e','#2a211b',null,'#a9744e'),1.02,[[1,'Roj baş, şivan!'],[0,'Roj baş, Qawreş! Hêdî here, pez li ser rê ye.']],'sivan'],
  [kal.x,kal.z,AD('#e4dccb','#3f3a36','#5b564c','#7a2f2a','#efeae0','#8d2f2a','#cfc9bf','#cfc9bf','#b57f58'),.97,[[1,'Roj baş, apo!'],[0,'Roj baş, lawê min! Tu bi ku ve diçî?'],[1,'Ez diçim Xursa Navê.'],[0,'Rêya te vekirî be!']],'kal'],
@@ -90,7 +91,7 @@ const KT=[
  [hes[0],hes[1],AD('#d8cdb4','#5c3b30','#5a5346','#33465a','#c9bda6','#7a2a2a','#b9b2a8','#b9b2a8','#b88560'),1.0,[[1,'Roj baş, Apê Hesen!'],[0,'Roj baş, Qawreş!']],'hesen'],
  [k1.x,k1.z,AD('#5f8296','#2f3b44','#3a3f45','#2b3036',null,null,'#2a211b',null,'#b9825a'),1.0,[[1,'Roj baş!'],[0,'Roj baş, ser çavan!']],'g1'],
  [j1.x,j1.z,KD('#28405a','#8d2f3f','#e6ddcf','#c4916b','#c9b48a','#3f6a8c'),.98,[[1,'Roj baş!'],[0,'Bi xêr hatî!']],'g2'],
- [-95.8,-303.9,{gomlek:'#5f7388',alt:'#3d3a36',kusak:'#3d3a36',ten:'#b9825a',kisa:'#5a4336'},1.0,[[0,'Heyf, heyf!']],'bibi']
+ [-95.8,-303.9,{m:['bibi','bibi'],gomlek:'#a9b7a0',alt:'#4a4a44',kusak:'#4a4a44',ten:'#b9825a',kisa:'#4a382d'},1.0,[[0,'Heyf, heyf!']],'bibi']
 ].map(([x0,z0,o,b,soz,ad],i)=>{const [x,z]=bosYer(x0,z0),k=insanYap(sc,{...o,kim:ad}),y=H(x,z);let m=1e9,yn=0;for(const q of [...YN,...yol2]){const u=(q[0]-x)**2+(q[1]-z)**2;if(u<m&&u>.5){m=u;yn=Math.atan2(q[0]-x,q[1]-z)}}if(ad==='xwedi')yn=1.6;if(ad==='imo'){const q=AV.W(-.25,2.6);yn=Math.atan2(q[0]-x,q[1]-z)}k.kok.position.set(x,y,z);k.kok.rotation.y=yn;k.kok.scale.setScalar(b);return {k,x,z,y,a:yn,a0:yn,b:k.boy*b/1.77,olc:b,ad,soz,selam:false,t:i*1.7,el:0,nor:V(),bk:V()}}),kisi=a=>KT.find(n=>n.ad===a);
 // vadidekiler: tutun isciler, balikci, yolcular
 const CF=[{gomlek:'#8fa3b5',yelek:'#4b4239',alt:'#4a4438',kusak:'#6b5a3a',pusi:'#e9e4da',pusi2:'#2b2b2e',biyik:'#4d4640',ten:'#b57f58'},{kadin:1,etek:'#3d3350',ust:'#7a2f5e',ort:'#ece6db',ort2:'#9a5a78',serit:'#b08a3c',ten:'#c4916b'},{gomlek:'#d8cdb4',yelek:'#5c3b30',alt:'#5a5346',kusak:'#33465a',pusi:'#c9bda6',pusi2:'#7a2a2a',biyik:'#b9b2a8',sakal:'#b9b2a8',ten:'#b88560'}];[[17.0,48.6,CF[0],-2.2,1.02,1,['Qewet be!','Spas, berxê min!']],[19.8,52.2,CF[1],1.0,1,1,['Qewet be!','Weyy, rehmet li dê û bavê te!']],[16.4,55.4,CF[2],-1.3,.99,1,['Qewet be!','Spas, Xwedê ji te razî be!']],

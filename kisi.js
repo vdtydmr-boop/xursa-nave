@@ -213,4 +213,4 @@ const KIM={oyuncu:['forma','oyuncu'],yuzucu:['sort','oyuncu'],c0:['sort','adam3'
 export const insanKur=url=>{const s=new Set();for(const [g,y,o] of Object.values(KIM)){s.add('k_'+g);s.add('y_'+y);if(o)s.add('k_'+o)}return kisiKur(url,[...s])};
 // var olan parcalardan yeni parca turetir: f ortak araclari alir, {h,map,nor,g|yuz,kil,...} dondurur
 export const turet=(ad,f)=>P[ad]=P[ad]||f({P,OR,konumG,geoK,A_,oct,ekT,yuzG,kilG});
-export const insanYap=(sc,o)=>kisiYap(sc,{...o,m:KIM[o.kim]||KIM.sor,baston:o.kim==='imo'||o.kim==='sivan',zayif:o.kim==='pire',bagli:o.kim==='pire',kambur:{imo:.16,pire:.16,kal:.12,hesen:.07,v2:.08,v4:.14}[o.kim]||0});
+export const insanYap=(sc,o)=>kisiYap(sc,{...o,m:o.m||KIM[o.kim]||KIM.sor,baston:o.kim==='imo'||o.kim==='sivan',zayif:o.kim==='pire',bagli:o.kim==='pire',kambur:{imo:.16,pire:.16,kal:.12,hesen:.07,v2:.08,v4:.14}[o.kim]||0});
