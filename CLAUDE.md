@@ -35,11 +35,11 @@ Yapma:
 | Köy, evler, dükkân | `b-dunya.js` `ev.js` `bati.js` `dogu.js` `dikan.js` `baglama.js` |
 | Vadi, göl, değirmen, mağara | `a-dunya.js` `arazi.js` `degirmen.js` `selmagara.js` `buyukkaya.js` `kaya.js` |
 | Tütün işi | `tutun.js` `sis.js` |
-| Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `seyrek.js` |
+| Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` |
 | Harita ve yol tarifi | `harita.js` `rota.js` |
 | Can, eşyalar | `can.js` `gopal.js` |
 | Sesler | `a-ses.js` `b-ses.js` |
-| Birlikte oynama, giriş | `arkadas.js` `ag.js` `hesap.js` `hesap-ayar.js` |
+| Birlikte oynama, giriş | `arkadas.js` `heval.js` `ag.js` `hesap.js` `hesap-ayar.js` |
 | Telefon | `dokun.js` |
 
 `b-oyun.js` (görevler, oyuncu, ana döngü) ve `index.html` (menü, stil) ortak dosyalardır, en çok burada çakışılır. Yeni bir özelliği kendi yeni dosyasına yaz, bu ikisine yalnız bağlayan birkaç satırı ekle ve hemen gönder. `three.js` kütüphanedir, dokunma.

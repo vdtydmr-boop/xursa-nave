@@ -1,6 +1,6 @@
 // Hayvanlar: esek, koyun ve keci. Tek parca kemikli aglar; bicim, doku ve kil arac/hayvan ile elle olculmus kesitlerden uretilir.
 import * as T from 'three';
-import {ortak,hareketli} from 'grafik';
+import {ortak,hareketli,gizliDur} from 'grafik';
 const url=n=>window.VARLIK?window.VARLIK[n]:'v/'+n,HL='#define IGN(p) fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))\n';
 let K=null;
 const TIP={u1:Uint8Array,i1:Int8Array,u2:Uint16Array,i2:Int16Array};
@@ -72,7 +72,7 @@ const kademe=(kok,m,ek,A,AM,B,BM,u)=>{const o=ortak.oy.value,p=kok.position,d=Ma
 const gurz=(t,s)=>Math.sin(t*1.0+s)*.5+Math.sin(t*2.3+s*1.7)*.3+Math.sin(t*4.1+s*.6)*.2,atim=(t,p,s,w)=>{const q=(t/p+s)%1;return q<w?Math.sin(Math.PI*q/w):0};
 export const esekYap=(sc,x,y,z,a)=>{const E=K.esek,kok=new T.Group(),I=iske(E,kok),k=I.k,g=agK(E.B,E.BM,I.s,kok),ko=agK(E.K,E.KM,I.s,kok),ti=agK(E.T,E.TM,I.s,kok),ms=[g,ko],s0=(x*.37+z*.21)%6,H=hareket(E,I,0);ms.forEach(m=>m.castShadow=true);ti.castShadow=false;
  {const m=agK(E.A,E.AM,I.s,kok);m.visible=false;m.receiveShadow=true}
- kok.position.set(x,y,z);kok.rotation.y=a;kok.scale.setScalar(1.06);sc.add(kok);hareketli.add(kok);let son=null,dis=false,kay=0;
+ kok.position.set(x,y,z);kok.rotation.y=a;kok.scale.setScalar(1.06);sc.add(kok);hareketli.add(kok);kok.updateMatrixWorld=gizliDur;let son=null,dis=false,kay=0;
  // boyun, bas, kulak, kuyruk
  const S={b1:0,b2:0,ba:0,by:0,hy:0,k0:0,k1:0,q0:0,qz:0},yak=(n,h,f)=>S[n]+=(h-S[n])*f;
  const ust=(dt,t,v)=>{const q=H.g.q,gl=v?H.g.gl:0,tr=v?H.g.tr:0,p=v?H.g.p:0,f=1-Math.exp(-dt*(v?14:4)),yr=v?1-gl-tr:0;let b1=.03,b2=.02,ba=-.02,by=0,hy=0,k0,k1;
@@ -91,7 +91,7 @@ export const esekYap=(sc,x,y,z,a)=>{const E=K.esek,kok=new T.Group(),I=iske(E,ko
 // ---------------- suru: koyun ve keciler; otlar, gevis getirir, bakinir, yurur
 const BOY={koyun:{ot:[.10,.12,1.30,.46,-1.18],dik:[-.24,-.16,.30],yur:[.10,.04,-.06],gez:.10},keci:{ot:[.10,.05,1.66,.49,-1.50],dik:[-.10,-.06,.12],yur:[.12,.06,-.10],gez:.08}};
 const kucukbas=(sc,ad,ton,s,i)=>{const E=K[ad],m=E.M[ton%E.M.length],B=BOY[ad],kok=new T.Group(),I=iske(E,kok),k=I.k,KR=[0,.48,.06,.82],g=agK(E.B,m.B,I.s,kok,KR),ti=agK(E.T,m.T,I.s,kok,KR),H=hareket(Object.assign({},E,{yur:Object.assign({},E.yur,{olc:s})}),I,i*1.7),s0=i*2.13,p1=k.boy2.position.clone(),p2=k.bas.position.clone();
- kok.scale.setScalar(s);kok.rotation.order='YXZ';sc.add(kok);hareketli.add(kok);g.castShadow=ti.castShadow=false;{const o=agK(E.A,m.A,I.s,kok,KR);o.visible=false}
+ kok.scale.setScalar(s);kok.rotation.order='YXZ';sc.add(kok);hareketli.add(kok);kok.updateMatrixWorld=gizliDur;g.castShadow=ti.castShadow=false;{const o=agK(E.A,m.A,I.s,kok,KR);o.visible=false}
  const S={ot:0,g:0,b1:0,b2:0,ba:0,by:0,hy:0,kz:0,al:0},yak=(n,h,f)=>S[n]+=(h-S[n])*f;let atla=0,bir=0;
  return {kok,ms:[g],goster(v){kok.visible=v},gun(dt,t,v){const d=kademe(kok,g,[ti],E.A,m.A,E.B,m.B,19);bir+=dt;if(d>60&&(atla=(atla+1)%3))return;dt=Math.min(bir,.1);bir=0;
   const y=v>.06,q=t+s0*7,ot=y?0:yum(-.45,-.05,Math.sin(q*.21)+.45*Math.sin(q*.53+1)),f=1-Math.exp(-dt*(y?5:2.6)),p=H.g.p||0;yak('ot',ot,1-Math.exp(-dt*2.2));const o=S.ot;let b=0;
@@ -106,7 +106,7 @@ const kucukbas=(sc,ad,ton,s,i)=>{const E=K[ad],m=E.M[ton%E.M.length],B=BOY[ad],k
   const sl=y?B.gez*Math.sin(TAU*p):atim(q,ad==='keci'?3.7:7.3,.2,.16)*Math.sin(q*(ad==='keci'?17:9))*(ad==='keci'?.40:.12),zp=y?.05*Math.sin(2*TAU*p+.6):0;k.kuy1.rotation.set(zp*.4,0,sl*.5);k.kuy2.rotation.set(zp,0,sl*.6);k.kuy3.rotation.set(zp,0,sl*.5);k.kuy4.rotation.set(zp*1.5,0,sl*.6);
   kok.position.y+=(b-.004)*s}}};
 // ---------------- bekci kopek: yurur, tirisa kalkar, tele dayanip havlar, kuyruk sallar
-export const kopekYap=(sc,s,i)=>{const E=K.kopek,m=E.M[0],kok=new T.Group(),I=iske(E,kok),k=I.k,KR=[0,.42,.06,.78],g=agK(E.B,m.B,I.s,kok,KR),H=hareket(Object.assign({},E,{yur:Object.assign({},E.yur,{olc:s})}),I,i*2.1),s0=i*2.7;kok.scale.setScalar(s);kok.rotation.order='YXZ';sc.add(kok);hareketli.add(kok);g.castShadow=true;{const o=agK(E.A,m.A,I.s,kok,KR);o.visible=false}
+export const kopekYap=(sc,s,i)=>{const E=K.kopek,m=E.M[0],kok=new T.Group(),I=iske(E,kok),k=I.k,KR=[0,.42,.06,.78],g=agK(E.B,m.B,I.s,kok,KR),H=hareket(Object.assign({},E,{yur:Object.assign({},E.yur,{olc:s})}),I,i*2.1),s0=i*2.7;kok.scale.setScalar(s);kok.rotation.order='YXZ';sc.add(kok);hareketli.add(kok);kok.updateMatrixWorld=gizliDur;g.castShadow=true;{const o=agK(E.A,m.A,I.s,kok,KR);o.visible=false}
  const S={b1:0,b2:0,ba:0,by:0,q:0,ge:0},yak=(n,h,f)=>S[n]+=(h-S[n])*f;let bir=0;
  return {kok,ms:[g],goster(v){kok.visible=v},gun(dt,t,v,{bak=null,hav=0,al=0,sal=0}={}){const d=kademe(kok,g,[],E.A,m.A,E.B,m.B,17);bir+=dt;if(d>50&&bir<.066)return;dt=Math.min(bir,.1);bir=0;const y=v>.06,f=1-Math.exp(-dt*(y?7:4));let b=0;if(y)b=H.yuru(dt,v,0);else H.dur(dt,t,0,.4);
   const p=H.g.p||0,n2=y?Math.sin(2*TAU*(p-.10)):0,tr=y?H.g.tr||0:0,kok_=yum(.55,.9,Math.sin(t*.31+s0)+.35*Math.sin(t*.83))*(1-al)*(y?.55:1);// ara sira yeri koklar

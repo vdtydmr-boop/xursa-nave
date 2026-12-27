@@ -36,7 +36,7 @@ export const dikanKur=({sc,KT,P,O,nor,golgede,gun,soyle,cam,ses,kisi,acik,erk,ya
  govde();const k=kisiYap(sc,{kim:'mahsuni',m:['mahsuni','adam2'],gomlek:'#f3f1ea',alt:'#3f4046',ten:'#b9825a',biyik:'#1c1512',kisa:'#241b15'}),X0=-156.90,Z0=-284.22,A0=PI*.80,b=1.0,yv=new T.Vector3(),YK=new T.Vector3(0,1,0),v1=new T.Vector3(),
   n={k,x:X0,z:Z0,y:F+.012,a:A0,a0:A0,b:k.boy*b/1.77,olc:b,ad:'mahsuni',soz:[[1,'Roj baş, Mahsunî!'],[0,'Roj baş, Qawreş! Bi xêr hatî dikanê.']],selam:false,t:3,el:0,nor:YK.clone(),bk:new T.Vector3(),oy:1,yaz:0,gt:0,g:1};k.kok.position.set(X0,n.y,Z0);k.kok.rotation.y=A0;KT.push(n);
  let gz=0,cnt=0,sal=0,salv=0,gh0=0,sT=0;const S={nan:0,mek:0,run:0},top=()=>S.nan+S.mek+S.run,ek=t=>S[t]<IST[t][1],uz=(x,z)=>Math.hypot(P.x-x,P.z-z),icer=()=>P.x<DK.x1-.05&&P.x>DK.x0-.2&&P.z>DK.z0-.2&&P.z<DK.z1+.2,kapi=[DK.x1+.9,(DK.k0+DK.km)/2];
- const icG=()=>{const c={nan:0,mek:0,run:0};for(const i of IC)i.g.visible=c[i.t]++<S[i.t]},sakla=()=>{if(gz)return;gz=1;k.goster(false);k.golge(yv,YK,gun,0)},
+ const icG=()=>{const c={nan:0,mek:0,run:0};for(const i of IC)i.g.visible=c[i.t]++<S[i.t]},sakla=()=>{if(gz)return;gz=1;k.goster(false,-1);k.golge(yv,YK,gun,0)},
   // siradaki esya: en yakin, bakilan yone gore
   enY=()=>{let m=1e9,s=null;const y=bak();for(const e of E){if(e.al||!ek(e.t))continue;const d=uz(e.x,e.z),q=d-.45*Math.cos(acf(Math.atan2(e.x-P.x,e.z-P.z)-y))-(e.z>zr?.004:0)-e.y*.001;if(q<m){m=q;s=e}}return s},
   yazma=(k,t)=>{poz.dur(k,t);const H=k.H,s=k.ol.s;elIK(k,0,(-.06+.018*Math.sin(t*9))*s,(-.415+.004*Math.sin(t*21))*s,.33*s);elIK(k,1,-.04*s,-.425*s,.31*s);H[4]=.30;H[2]=.27;H[32]=.55;H[33]=.25};

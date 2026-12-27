@@ -7,7 +7,7 @@ Tarayıcıda açılan, Kürtçe bir köy oyunu. Hesap gerekmez; aynı linki aça
 - **Z Q S D**: yürü, **fare**: bak, **E**: yap, **T**: arkadaşının yanına git
 - Telefonda: sol parmakla yürü, sağ parmakla bak
 
-Oyuncuların yazdığı ad ve oyundaki konumu, birbirlerini görebilmeleri için herkese açık MQTT sunucularından geçer. Takma ad kullanın.
+Oyuncuların yazdığı ad, oyundaki konumu, giysisi ve taşıdığı eşya, birbirlerini görebilmeleri için herkese açık MQTT sunucularından geçer. Takma ad kullanın.
 
 ## Birlikte geliştirmek
 

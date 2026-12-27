@@ -6,7 +6,7 @@ export const agKur=()=>{const ben=[...crypto.getRandomValues(new Uint8Array(8))]
  const durum=()=>{const b=S.some(s=>s.hazir);if(b!==bag){bag=b;bagF(b)}},bildir=()=>kisiF({peers:[...A].map(([peer,a])=>({peer,kind:'viewer',sameTab:false,presence:a.d}))});
  const yolla=m=>{const p=paket(0x30,[...dizi(KONU+ben),...yz.encode(JSON.stringify(m))]);for(const s of S)if(s.hazir&&s.w.bufferedAmount<2e4)s.w.send(p)},at=()=>{if(son&&bag)yolla({s:++no,...son})};
  const geldi=(konu,g)=>{if(!konu.startsWith(KONU))return;const id=konu.slice(KONU.length);if(id===ben||!/^[0-9a-f]{16}$/.test(id)||g.length>400)return;let m;try{m=JSON.parse(ok.decode(g))}catch{return}if(!m||typeof m!=='object')return;if(m.git){if(A.delete(id))bildir();return}
-  if(!Number.isInteger(m.s))return;let a=A.get(id);if(!a){if(A.size>=COK)return;A.set(id,a={s:0});setTimeout(at,Math.random()*250)}if(m.s<=a.s)return;a.s=m.s;a.t=performance.now();a.d={p:m.p,n:m.n};bildir()};
+  if(!Number.isInteger(m.s))return;let a=A.get(id);if(!a){if(A.size>=COK)return;A.set(id,a={s:0});setTimeout(at,Math.random()*250)}if(m.s<=a.s)return;a.s=m.s;a.t=performance.now();a.d={p:m.p,n:m.n,e:m.e};bildir()};
  const baglan=s=>{if(kapali)return;clearTimeout(s.z);let w;const tekrar=()=>{if(s.w!==w)return;s.w=null;s.hazir=false;clearTimeout(s.sure);durum();s.bek=Math.min(30000,(s.bek||700)*1.8);s.z=setTimeout(()=>baglan(s),s.bek*(.7+Math.random()*.6))};
   try{w=s.w=new WebSocket(s.u,'mqtt')}catch{s.w=w=undefined;return tekrar()}w.binaryType='arraybuffer';s.sure=setTimeout(()=>{if(!s.hazir){w.onclose=null;try{w.close()}catch{}tekrar()}},15000);let B=new Uint8Array(0);
   w.onopen=()=>w.send(paket(0x10,[...dizi('MQTT'),4,2,0,60,...dizi('xn'+ben)]));w.onclose=tekrar;

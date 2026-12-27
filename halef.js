@@ -121,7 +121,7 @@ export const halefKur=({sc,H,KT,P,nor,golgede,gun,soyle,cam,acik,hikaye,x,z,a,ag
   uzaklas=()=>{// geldigi yerden baska yone
    let s=null,m=-1e9;if(A)for(let i=0;i<90;i++){const q=A.sec();if(!q)break;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<34)continue;const u=d*.2-q.m*.10-1.3*Math.cos(Math.atan2(q.x-n.x,q.z-n.z)-(n.gA??n.a))*8;if(u>m){m=u;s=q}}const w=s&&A.yol(s.w).reverse();if(w){let b=0,r=1e9;w.forEach((q,i)=>{const d=Math.hypot(q[0]-n.x,q[1]-n.z);if(d<r&&i<60){r=d;b=i}});yola('git',w.slice(b));A=null}else{A=null;mod='ev';mt=0}},
   de=()=>{const y=yerK();let s;if(!tn){tn=1;soyle(n,'Roj baş, dostî! Ez Xelef im. Ez digerim û difikirim.',3.8,0,1);n.sl=1.8;const s=al(HY);soyle(n,s,sure(s),4.1);ds=12;return}if(!gY.has(y)&&YR[y]){gY.add(y);s=YR[y]}else s=al([CH,DU,HY,CH,DU][Math.random()*5|0]);soyle(n,s,sure(s),0,1);ds=sure(s)+3};
- const sakla=()=>{if(gz)return;gz=1;k.goster(false);for(const m of k.es)m.visible=false;k.golge(yv,YK,gun,0)};
+ const sakla=()=>{if(gz)return;gz=1;k.goster(false,-1);for(const m of k.es)m.visible=false;k.golge(yv,YK,gun,0)};
  return {n,durum:()=>({mod,bek,x:n.x,z:n.z,mt}),cagir(){bek=0;tn=1},/* karsilama yeniden soylensin */sifirla(){n.karsi=0},gun(dt){const c=cam.position,A_=acik(),h=hikaye(),d=Math.hypot(P.x-n.x,P.z-n.z);mt+=dt;
   // tutunle donus: koy girisinde bekler
   if(h&&!n.karsi&&mod!=='ev'){mod='ev';A=null;n.x=x;n.z=z;n.y=y;n.a=n.a0=a}

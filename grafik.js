@@ -39,6 +39,8 @@ vec3 renkle(vec3 c){float y=lu(c);c=max(mix(vec3(y),c,1.07-.24*smoothstep(0.,.30
 `;
 // insan ve hayvanlarin kokleri: onceki karedeki pozlari saklanir, zamansal yumusatma her noktayi kendi hareketiyle izler (iz ve titreme olmaz)
 export const hareketli=new Set();
+// gorunmeyen kisinin ve hayvanin kemikleri her karede bosuna hesaplanmaz
+export const gizliDur=function(f){if(this.visible)T.Object3D.prototype.updateMatrixWorld.call(this,f)};
 export const hatKur=({ren,sc,cam,oyuncu})=>{
 const hf={type:T.HalfFloatType,depthBuffer:false},rt1=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(4,4,T.UnsignedIntType)}),rt2=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,depthBuffer:true,stencilBuffer:true}),
  [ao,hizT]=[0,1].map(()=>new T.WebGLRenderTarget(4,4,{...hf,format:T.RGFormat,minFilter:T.NearestFilter,magFilter:T.NearestFilter})),gc=[0,1].map(()=>new T.WebGLRenderTarget(4,4,hf)),pr=[0,1,2,3,4].map(()=>new T.WebGLRenderTarget(4,4,hf)),oz=[0,1].map(()=>new T.WebGLRenderTarget(1,1,hf));

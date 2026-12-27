@@ -60,7 +60,7 @@ export const golKur=({sc,D,H,KT,P,E,GW,gx,gz,suY,gun,nor,golgede,soyle,cam,acik,
   else if(n.f===1){n.c=Math.min(1,n.c+dt*4.2);if(n.ft<0){n.f=2;const d=Math.hypot(w.x-q.x,w.z-q.z);n.T=.36+.13*d;n.ft=0;n.st=0;n.vy=(w.y-q.y)/n.T+4.905*n.T;n.x0=q.x;n.z0=q.z;n.y0=q.y}}
   else if(n.f===2){n.st+=dt;const t=Math.min(n.st,n.T),u=t/n.T;n.u=kis(u,.01,.99);n.c=0;n.x=n.x0+(w.x-n.x0)*u;n.z=n.z0+(w.z-n.z0)*u;n.y=n.y0+n.vy*t-4.905*t*t;if(n.st>=n.T){n.x=w.x;n.z=w.z;n.y=w.y;n.i=j;n.f=3;n.ft=.30;n.c=.75;n.u=0;if(Math.random()<.10)bagir(n,sec(['Hop!','Min kir!','Li min binêre!']),1.4)}}
   else{n.c=Math.max(0,n.c-dt*2.6);if(n.ft<0){n.f=0;n.ft=Math.random()<.3?R(1.4,3.2):R(.15,.6)}}};
- const sakla=()=>{if(gz_)return;gz_=1;for(const n of L){n.k.goster(false);n.k.golge(yv,YK,gun,0)}};let bir=0,adT=0;
+ const sakla=()=>{if(gz_)return;gz_=1;for(const n of L){n.k.goster(false,-1);n.k.golge(yv,YK,gun,0)}};let bir=0,adT=0;
  return {L,TS,golgede,ust,yuzey,gun(dt){const c=cam.position;uk0=Math.hypot(c.x-gx,c.z-gz-6);if(uk0>95||c.y>GW+60)return sakla();gz_=0;dt=Math.min(dt,.1);bir++;pd=99;for(const n of L){n.t+=dt;n.el=Math.max(0,n.el-dt);n.sl=Math.max(0,n.sl-dt);n.pd=Math.hypot(P.x-n.x,P.z-n.z);if(Math.abs(P.y-n.y)<6)pd=Math.min(pd,n.pd)}
   if(dt>0){savas(dt);if(Y)yuzen(Y,dt);for(const n of ZL)zipla(n,dt)}
   // oyuncu gorunurse biri el sallar, cagirir
