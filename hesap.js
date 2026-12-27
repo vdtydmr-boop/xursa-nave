@@ -6,12 +6,14 @@ export const duzAd=s=>s.normalize('NFC').replace(/[\p{C}]/gu,'').replace(/\s+/g,
 const posta=async ad=>{const b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xursa:'+ad.replace(/[İIı]/g,'i').toLowerCase())));return 'x'+[...b].slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('')+'@xursa-nave.example'};
 // oyunun sahibinin hesabi: posta() ozeti, adin kendisi yazilmaz
 const YON=['x0e31c02f315ae03246054fe8762d58b494a2d3bf'];
-export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&FB.proje),yerK=u=>'xursa-kayit'+(u?'-'+u:'');let yetkili=false,ot=null,kayit=null,kirli=false,mesgul=false,basladi=false;
+// yalniz not alabilen oyuncular (ayni ozet)
+const NOTCU=['xc5d1cebce73d6ed7f84d093deaeedecb7bffa3e8','x96f7a6eca711f2f30c2f0747c5aba641eef01570','xbd8bef85af509e681fa19fea3eebe5ac8e487ce3'];
+export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&FB.proje),yerK=u=>'xursa-kayit'+(u?'-'+u:'');let yetkili=false,notcu=false,ot=null,kayit=null,kirli=false,mesgul=false,basladi=false;
  const iste=async(u,g,tur='POST',bas={})=>{const c=new AbortController(),z=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{method:tur,headers:{'Content-Type':'application/json',...bas},body:g&&JSON.stringify(g),signal:c.signal,keepalive:tur==='PATCH'}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error&&(j.error.message||j.error.status)||'HTTP'),{kod:r.status});return j}finally{clearTimeout(z)}},
   kimlik=(is,g)=>iste(`https://identitytoolkit.googleapis.com/v1/accounts:${is}?key=${FB.anahtar}`,{...g,returnSecureToken:true}),
   ayar=(j,ad)=>{ot={uid:j.localId||j.user_id,ad,jet:j.idToken||j.id_token,yen:j.refreshToken||j.refresh_token,son:Date.now()+(+(j.expiresIn||j.expires_in||3600)-120)*1000};yaz('xursa-hesap',{uid:ot.uid,ad:ot.ad,yen:ot.yen});
-   /* yonetici mi: Firebase'in verdigi kimlikteki hesap, listedeki ozetlerden biri mi */let e='';try{e=JSON.parse(atob(ot.jet.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{}yetkiKoy(YON.includes(e.split('@')[0]))},
-  yetkiKoy=v=>{if(v!==yetkili){yetkili=v;if(GEC.yetki)GEC.yetki(v)}},
+   /* yonetici mi: Firebase'in verdigi kimlikteki hesap, listedeki ozetlerden biri mi */let e='';try{e=JSON.parse(atob(ot.jet.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{}const oz=e.split('@')[0];yetkiKoy(YON.includes(oz),NOTCU.includes(oz))},
+  yetkiKoy=(v,n=false)=>{if(v!==yetkili||n!==notcu){yetkili=v;notcu=n;if(GEC.yetki)GEC.yetki(v,n)}},
   taze=async()=>{if(ot.jet&&Date.now()<ot.son)return;ayar(await iste(`https://securetoken.googleapis.com/v1/token?key=${FB.anahtar}`,{grant_type:'refresh_token',refresh_token:ot.yen}),ot.ad)},
   belge=()=>`https://firestore.googleapis.com/v1/projects/${FB.proje}/databases/(default)/documents/oyuncular/${ot.uid}`,
   cek=async()=>{await taze();try{const f=(await iste(belge(),null,'GET',{Authorization:'Bearer '+ot.jet})).fields||{};ilB=f.ilerleme?.stringValue||'';return {k:f.gorev?.stringValue||'',t:+(f.zaman?.integerValue||0)}}catch(e){if(e.kod===404)return null;throw e}},
@@ -38,7 +40,7 @@ export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&F
  $('hspO').onclick=sifre;$('hspN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sifre()}};
  // ---------------- oyun surerken: gorev degistikce yaz
  const bak=()=>{if(!basladi||AC&&!ot)return;const k=O.gorevKod();if(k&&(!kayit||kayit.k!==k)){kayit={k,t:Date.now()};yaz(yerK(ot&&ot.uid),kayit);if(ot){kirli=true;yolla()}}};setInterval(bak,1500);setInterval(()=>{yolla();ilY()},15000);addEventListener('pagehide',()=>{bak();yolla();ilY()});document.addEventListener('visibilitychange',()=>{if(document.hidden){bak();yolla()}});
- const H={AC,bak,kayit:()=>kayit,yonetici:()=>yetkili,
+ const H={AC,bak,kayit:()=>kayit,yonetici:()=>yetkili,notcu:()=>notcu,
   // menuden baslama: kayit varsa oradan
   basla(){if(basladi)return false;basladi=true;const k=!yeni()&&kayit.k;if(!k||!O.gorevGit(k))O.uyan();goster();return true},
   git(k){basladi=true;O.gorevGit(k);bak();goster()},sil(){kayit={k:'a0',t:Date.now()};yaz(yerK(ot&&ot.uid),kayit);if(ot){kirli=true;return yolla()}}};
