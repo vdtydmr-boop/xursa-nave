@@ -18,7 +18,7 @@ export const muzikKur=(C,cik)=>{const ana=C.createGain(),kis=C.createGain();ana.
   gun(dt,d){if(C.state!=='running')return;const t=C.currentTime;kis.gain.setTargetAtTime(d.konus?.40:1,t,d.konus?.18:.9);
    en=d.bin?Math.min(1,Math.max(0,en+dt*(d.hiz>5?1/26:d.hiz>1?1/70:-1/40))):Math.max(0,en-dt/8);
    const k=d.bin&&d.gece<.6?'yol':d.gece>.55?'gece':d.aksam?'aksam':'koy';
-   if(k!==kip){const e=kip;kip=k;sonr=null;/* esege binince sessizlik kisalir, inince ezgi kapanisla biter */if(k==='yol'){sira=[];su=Math.min(su,1.2)}else if(e==='yol'){sira=son&&son[0]==='y'&&son!=='y8'&&bit>t?['y8']:[];su=Math.max(su,R(14,26))}else if(sira.length>1)sira=sira.slice(0,1)}
+   if(k!==kip){const e=kip;kip=k;sonr=null;/* esege binince sessizlik kisalir, inince ezgi kapanisla biter */if(k==='yol'){sira=[];su=Math.min(su,1.2)}else if(e==='yol'){sira=son&&son[0]==='y'&&son!=='y8'&&bit>t?['y8']:[];su=Math.max(su,R(14,26))}else if(bit<=t)sira=[]/* saat birden degisti (uyku): eski saatin bolumu calmasin */;else if(sira.length>1)sira=sira.slice(0,1)}
    if(bit>t){/* calan bolum bitmeden sonrakini hazirla */if(!sonr&&bit-t<5){sonr=sira.length?sira.shift():kip==='yol'&&son!=='y8'?yolS():null;if(sonr)al(sonr);else sonr=''}if(sonr&&bit-t<.35){if(baslat(sonr,bit))sonr=null}return}
    if(sonr){/* dosya gec geldi */if(baslat(sonr,t+.05)||al(sonr).hata)sonr=null;return}
    if(sonr===''){sonr=null;if(kip==='yol')en=Math.min(en,.35);su=kip==='yol'?R(9,20):kip==='gece'?R(38,80):kip==='aksam'?R(24,50):R(26,60)}
