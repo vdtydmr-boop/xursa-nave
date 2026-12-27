@@ -127,7 +127,7 @@ const SK=m1.w/cbw,mi=(x,z)=>{const i=Math.floor((x/M+640-cbx)*SK),j=Math.floor((
 // ---------------- isik
 const gun=new T.Vector3(-.62,.80,.30).normalize();
 const L=new T.DirectionalLight('#ffe9c6',3.7),hem=new T.HemisphereLight('#bcd3ee','#85704f',1.62);L.layers.enableAll();hem.layers.enableAll();sc.add(L,L.target,hem);
-const golgeYer=(ox,oz)=>{const h=H(ox,oz);L.position.set(ox+gun.x*400,h+gun.y*400,oz+gun.z*400);L.target.position.set(ox,h,oz);L.updateMatrix();L.target.updateMatrix();L.updateMatrixWorld(true);L.target.updateMatrixWorld(true)};golgeYer(veri.kose[0],veri.kose[1]);L.castShadow=true;L.shadow.mapSize.set(...[[3072,2688],[2048,1792],[1024,896]][window.HAFIF||0]);Object.assign(L.shadow.camera,{left:-105,right:105,top:90,bottom:-90,near:150,far:680});L.shadow.bias=-.0006;L.shadow.normalBias=.07;L.shadow.radius=1.6;
+const golgeYer=(ox,oz)=>{const h=H(ox,oz);L.position.set(ox+gun.x*400,h+gun.y*400,oz+gun.z*400);L.target.position.set(ox,h,oz);L.updateMatrix();L.target.updateMatrix();L.updateMatrixWorld(true);L.target.updateMatrixWorld(true)};golgeYer(veri.kose[0],veri.kose[1]);L.castShadow=true;L.shadow.mapSize.set(...[[3072,2688],[2048,1792],[1024,896]][Math.min(2,window.HAFIF||(window.ZAYIF?1:0))]);Object.assign(L.shadow.camera,{left:-105,right:105,top:90,bottom:-90,near:150,far:680});L.shadow.bias=-.0006;L.shadow.normalBias=.07;L.shadow.radius=1.6;
 gokKur(sc);
 // ---------------- arazi
 const araziM=(tip,delik)=>{const m=new T.MeshLambertMaterial();m.onBeforeCompile=s=>{Object.assign(s.uniforms,{tN:ortak.tN,tM:{value:tip?tMk:tM},tDe:{value:tDe}});
