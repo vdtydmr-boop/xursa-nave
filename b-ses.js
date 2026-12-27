@@ -1,7 +1,11 @@
 // Ruzgar, su, selale ve kucuk sesler tarayicida uretilir. Kayitli sesler sesler.js, muzik muzik.js
 import {seslerKur} from './sesler.js';
 import {muzikKur} from './muzik.js';
-export const sesKur=()=>{const C=new (window.AudioContext||window.webkitAudioContext)(),ana=C.createGain();ana.gain.value=.9;const kom=C.createDynamicsCompressor();ana.connect(kom).connect(C.destination);
+// iPhone: sayfa sesi sessiz dugmesine bagliydi, muzik hic duyulmuyordu. Oyun kendini calar gibi tanitir; eski iOS'ta ayni isi sessiz bir kayit gorur
+const calar=()=>{try{if(navigator.audioSession){navigator.audioSession.type='playback';return null}}catch{}if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return null;
+ const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer),y=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));y(0,'RIFF');v.setUint32(4,36+n,true);y(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);y(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+ const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.setAttribute('playsinline','');return a};
+export const sesKur=()=>{const sz=calar(),TEL=matchMedia('(pointer:coarse)').matches,MZ=TEL?.8:.55/* telefonun hoparloru kucuk: muzik biraz daha yuksek */;const C=new (window.AudioContext||window.webkitAudioContext)(),ana=C.createGain();ana.gain.value=.9;const kom=C.createDynamicsCompressor();ana.connect(kom).connect(C.destination);
  const n=C.sampleRate*3,bz=C.createBuffer(1,n,C.sampleRate),d=bz.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const kh=C.createBuffer(1,n,C.sampleRate),e=kh.getChannelData(0);let s=0;for(let i=0;i<n;i++){s=(s+.02*d[i])/1.02;e[i]=s*3.2}
  const f=(t,q,Q=.7)=>{const b=C.createBiquadFilter();b.type=t;b.frequency.value=q;b.Q.value=Q;return b},dongu=(b,...z)=>{const k=C.createBufferSource();k.buffer=b;k.loop=true;let u=k;for(const x of z){u.connect(x);u=x}const g=C.createGain();g.gain.value=0;const p=C.createStereoPanner();u.connect(g).connect(p).connect(ana);k.start(0,Math.random()*2);return {g:g.gain,p:p.pan}};
  const sel=dongu(bz,f('bandpass',1050,.35),f('lowpass',4200)),sel2=dongu(kh,f('lowpass',420)),ruz=dongu(kh,f('bandpass',330,.5)),su=dongu(bz,f('bandpass',620,.9)),dere=dongu(bz,f('bandpass',780,.5),f('lowpass',2400)),dere2=dongu(kh,f('bandpass',520,.6));ruz.g.value=.05;
@@ -21,7 +25,10 @@ export const sesKur=()=>{const C=new (window.AudioContext||window.webkitAudioCon
   gun(dt,uz,pan,suda,dU=99,gece=0){const t=C.currentTime,y=1/(1+(uz/7)**2);sel.g.setTargetAtTime(.40*y+.012/(1+(uz/45)**2),t,.15);sel2.g.setTargetAtTime(.74*y,t,.15);sel.p.setTargetAtTime(pan*.8,t,.1);su.g.setTargetAtTime(suda?.05:0,t,.2);const q=1/(1+(dU/4)**2);dere.g.setTargetAtTime(q*(.050+.014*Math.sin(t*1.7)*Math.sin(t*.9)),t,.25);dere2.g.setTargetAtTime(q*.14,t,.25);ruz.g.setTargetAtTime(.045+.03*Math.sin(t*.23)*Math.sin(t*.11),t,.6);
    if((kus-=dt*(gece>.5?0:1))<0){kus=2.5+Math.random()*7;const m=2+Math.floor(Math.random()*4),a=2300+Math.random()*1900,p=Math.random()*1.6-.8,r=.7+Math.random()*.6;for(let i=0;i<m;i++)cik({t:i*.15*r,a:a*(1+.08*Math.sin(i*2)),b:a*(Math.random()<.5?1.28:.80),s:.09*r,g:.018,p})}}};
  // muzik kendi yolundan gider: buyuk vuruslarda oteki sesleri bastirmaz. Ikisi menuden ayri ayri kapanir
- const mz=C.createGain();mz.gain.value=.55;mz.connect(C.destination);S.muzik=muzikKur(C,mz);seslerKur(S,C,ana);
+ const mz=C.createGain();mz.gain.value=MZ;mz.connect(C.destination);S.muzik=muzikKur(C,mz);seslerKur(S,C,ana);
  const A=S.ayar={muzik:true,deng:true};try{Object.assign(A,JSON.parse(localStorage.getItem('xursa-ses')||'{}'))}catch{}
- let sus=false;const uy=()=>{const t=C.currentTime;ana.gain.setTargetAtTime(sus||!A.deng?0:.9,t,.06);mz.gain.setTargetAtTime(sus||!A.muzik?0:.55,t,sus?.12:.3)};uy();
- S.sus=k=>{sus=k;uy()};S.ayarla=(k,v)=>{A[k]=v;try{localStorage.setItem('xursa-ses',JSON.stringify(A))}catch{}uy()};return S};
+ let sus=false;const uy=()=>{const t=C.currentTime;ana.gain.setTargetAtTime(sus||!A.deng?0:.9,t,.06);mz.gain.setTargetAtTime(sus||!A.muzik?0:MZ,t,sus?.12:.3)};uy();
+ // arama, kilit ekrani ya da baska uygulama sesi durdurunca (iPhone 'interrupted') ilk dokunusta yeniden acilir
+ const uyandir=()=>{if(sus||document.hidden)return;if(C.state!=='running'){const p=C.resume();p&&p.catch&&p.catch(()=>{})}if(sz&&sz.paused){const p=sz.play();p&&p.catch&&p.catch(()=>{})}};
+ for(const o of ['touchend','click','keydown'])addEventListener(o,uyandir,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)sz&&sz.pause();else uyandir()});
+ S.sus=k=>{sus=k;uy();if(k)sz&&sz.pause();else uyandir()};S.ayarla=(k,v)=>{A[k]=v;try{localStorage.setItem('xursa-ses',JSON.stringify(A))}catch{}uy()};return S};

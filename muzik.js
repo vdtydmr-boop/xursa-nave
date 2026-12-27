@@ -7,7 +7,7 @@ const R=(a,b)=>a+(b-a)*Math.random(),sec=A=>A[Math.floor(Math.random()*A.length)
 export const muzikKur=(C,cik)=>{const ana=C.createGain(),kis=C.createGain();ana.gain.value=1;kis.gain.value=1;kis.connect(ana).connect(cik);
  const H=new Map(),al=ad=>{let o=H.get(ad);if(o){H.delete(ad);H.set(ad,o);return o}o={b:null,p:null};o.p=cozum(C,'mz_'+ad+'.mp3').then(b=>{o.b=b}).catch(()=>{o.hata=1;setTimeout(()=>H.delete(ad),2e4)});H.set(ad,o);/* acilmis ses cok yer kaplar: en cok 5 bolum tutulur */if(H.size>5)H.delete(H.keys().next().value);return o};
  // son: son calan; bit: calan bolumun bittigi an; sira: bu dizide kalanlar; en: esekte biriken heyecan 0-1
- let son='',bas='',bit=0,sira=[],kip='',en=0,su=4,cal=null,sonr=null,iz=[];
+ let son='',bas='',bit=0,sira=[],kip='',en=0,su=2,cal=null,sonr=null,iz=[];
  const dizi=k=>{const f=(A,n)=>{const o=[];while(o.length<n){const x=sec(A);if(x!==o[o.length-1]&&!o.includes(x))o.push(x)}return o};let L;do{L=k==='gece'?sec([['g1'],['g2'],['g1','g2'],['g2','g1']]):k==='aksam'?sec([['a1','a2'],['k9','a2','k6'],['a2','a1','k6'],['a1','k8','a2']]):[sec(['k1','k1','k9','k2']),...f(['k2','k3','k4','k5','k7','k8'],2+Math.floor(R(0,3))),'k6']}while(L[0]===bas||L[0]===son||L.some((x,i)=>i&&x===L[i-1]));bas=L[0];return L};
  // esekte sonraki bolum: heyecan yeterince birikince tirmanis, doruk, inis
  const yolS=()=>{if(son==='y5')return 'y6';if(son==='y6')return iz.filter(x=>x==='y7').length>1||Math.random()<.25?'y8':'y7';if(son==='y7')return Math.random()<.45&&en>.6?'y6':'y8';const A=en>.9?['y5']:en>.45?['y3','y4','y2']:['y1','y9','y2'];const B=A.filter(x=>x!==son&&x!==iz[iz.length-2]);return sec(B.length?B:A)};
