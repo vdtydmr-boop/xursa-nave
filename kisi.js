@@ -125,7 +125,7 @@ const elIK=(k,i,x,y,z)=>{const a=k.ol.ko,b=k.ol.di,H=k.H,d=kis(Math.hypot(x,y,z)
 // sarkan kol: az yana acilma, fl dirsek bukulmesi, ic on kolun ice egimi
 const sark=(k,i,az,fl,ic)=>{const H=k.H;H[7+i*2]=az;H[10+i]=.05-fl;H[54+i]=1;H[56+i]=ic};
 const dongu=a=>{while(a<-Math.PI)a+=2*Math.PI;while(a>Math.PI)a-=2*Math.PI;return a};
-const kolD=(k,f)=>{const s=k.ol.s;elIK(k,1,(.050+.055*f)*s,(-.285+.015*f)*s,.215*s);k.H[8]=dongu(k.H[8]);k.H[33]=.72;k.H[37]=.35;k.H[29]=-.10;k.H[35]=k.H[31]=k.H[27]=0};
+const kolD=(k,f)=>{const H=k.H,q=window.KD||[.05,.40,.17,1.50,-.27];/* deste govde ile kol arasinda: ust kol yana acilir, dirsek kirik, on kol hafif ice doner (tutun.js KOLA bu durustan) */H[8]=q[0];H[9]=q[1]+q[2]*f;H[11]=-q[3];H[55]=1;H[57]=q[4];H[33]=.72;H[37]=.35;H[29]=-.10;H[35]=H[31]=H[27]=0};
 export const poz={
  // sis basinda bagdas: R sag elin, L sol elin omuza gore yeri (kisi olcusunde). e: yigina uzanma
  sis(k,t,R,L,e=0){poz.otur(k,0);const H=k.H;k.mod='sis';H[2]=.20+e;H[4]=.22;H[3]=0;elIK(k,0,R.x,R.y,R.z);H[6]=dongu(H[6]);elIK(k,1,L.x,L.y,L.z);H[8]=dongu(H[8]);H[32]=1.0;H[33]=.80;H[34]=H[35]=.10;H[28]=-.12;H[29]=-.05;H[36]=H[37]=.2},
