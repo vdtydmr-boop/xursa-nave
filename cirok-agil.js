@@ -62,14 +62,15 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
     if(s.i===8){const m=ses()&&ses().muzik;m&&m.vur('g2')}return false},cik(){if(P.otur&&P.otur.kev)o.kalk()}},
   {kisi:'kal',don:2,yazi:'Bi Apo Silêman re biaxive',saat:[20.6,23],soz:[[1,'Ew ber bi pezê me ve tên, Apo?'],[0,'Erê, Qawreş. Lê gur ji êgir û ji dengê civatê ditirsin.'],[0,'Sibê dest bi axilê bikin. Em hemû bi te re ne.']],sonra(){Y.karart('Sibeha din',()=>{Y.geriHepsi();AGL.atesKoy(0,1);Y.ileri()},2);return true}}]};
  // ---------------- 4. agili kur: direkler ve taslar esekle, sonra bezli ip
- const DP=[1,4,8,12].map(i=>[AGL.DR[i][0],AGL.DR[i][2]]),HK=()=>kisi('hesen'),esekYak=r=>Math.hypot(E.x-P.x,E.z-P.z)<r,kapi=AGL.kapiY(),bosalt=()=>uz(AGL.x,AGL.z)<15;
+ const DP=[1,4,8,12].map(i=>[AGL.DR[i][0],AGL.DR[i][2]]),HK=()=>kisi('hesen'),esekHesen=()=>Math.hypot(E.x-HK().x,E.z-HK().z)<32,esekYak=r=>Math.hypot(E.x-P.x,E.z-P.z)<r,kapi=AGL.kapiY(),bosalt=()=>uz(AGL.x,AGL.z)<15;
  const cak=(n,yazi,el,yer,bit,ses_,as=0)=>({yazi:s=>`${yazi} <i>${s.n||0}/${n}</i>`,gir(s){AGL.kur(as,1);s.n=0;s.v=0},hedef(s){const q=yer(s.n);return q&&nok(q[0],q[1],1.4)},el(s){const q=yer(s.n);return q&&!s.v&&!P.bin&&uz(q[0],q[1])<2?[el,()=>{s.v=.01;s.q=q;s.vn=0}]:null},
   // uc vurus: her vurusta egilir, ses cikar
   gun(dt,s){if(!s.v)return s.n>=n;s.v+=dt;if(s.v>s.vn*.62){s.vn++;if(s.vn>3){s.v=0;s.n++;bit(s.n/n);o.yaz();return s.n>=n}P.topla=.55;P.hy=Math.atan2(s.q[0]-P.x,s.q[1]-P.z);const q=ses();q&&ses_(q)}return false}});
  const B4={kod:'c4',ad:'Axil',xp:80,saat:[7.6,12],vakit:'Sibeha din',adim:[
   {kisi:'sivan',yazi:'Li rojhilatê gund, here cem Şivan',soz:[[0,'Rojbaş, kuro! Erd baş e, em ê axilê li vir ava bikin.'],[0,'Pêşî stûn. Apê Hesen darên hişk hene.'],[0,'Bi kerê xwe here, giran in!']]},
   {kisi:'hesen',yazi:'Bi kerî here cem Apê Hesen',soz:[[1,'Apê Hesen, ji bo axilê stûn divên.'],[0,'Ez bihîstim. Darên min amade ne.'],[0,'Kerê xwe bîne vir û bar bike.']]},
-  {yazi:'Stûnan li kerî bar bike',don:1,hedef:()=>[E.x,E.y+1.9,E.z],gir(){if(Math.hypot(E.x-HK().x,E.z-HK().z)>30)uyari('Ker li vir tune: G bang lê dike')},el:()=>!P.bin&&esekYak(2.4)&&Math.hypot(E.x-HK().x,E.z-HK().z)<32?['Stûnan li kerî bar bike',()=>Y.yap(E.x,E.z,()=>{AGL.yukN=6;const q=ses();q&&q.tok(.7);Y.ileri()},1)]:null},
+  /* esek uzaktaysa isaret onu degil gidilecek yeri gosterir: esegin ustundeyken Hesen, yayayken esek */
+  {yazi:()=>esekHesen()?'Stûnan li kerî bar bike':P.bin?'Kerê xwe bîne cem Apê Hesen':'Kerê xwe bibîne (F bang lê dike)',don:1,hedef:()=>P.bin&&!esekHesen()?basi(HK()):[E.x,E.y+1.9,E.z],gun(dt,s){const y=(esekHesen()?1:0)+(P.bin?2:0);if(s.y!==y){s.y=y;o.yaz()}return false},el:()=>!P.bin&&esekYak(2.4)&&Math.hypot(E.x-HK().x,E.z-HK().z)<32?['Stûnan li kerî bar bike',()=>Y.yap(E.x,E.z,()=>{AGL.yukN=6;const q=ses();q&&q.tok(.7);Y.ileri()},1)]:null},
   {yazi:'Stûnan bibe cihê axilê',don:1,hedef:()=>nok(...kapi),gun:()=>Math.hypot(E.x-AGL.x,E.z-AGL.z)<15&&uz(AGL.x,AGL.z)<16},
   {yazi:'Stûnan dayne',don:1,hedef:()=>[E.x,E.y+1.9,E.z],el:()=>!P.bin&&esekYak(2.4)?['Stûnan dayne erdê',()=>Y.yap(E.x,E.z,()=>{AGL.yukN=0;const q=ses();q&&(q.tok(.9),setTimeout(()=>q.tok(.7),130));Y.ileri()},1)]:null},
   Object.assign(cak(4,'Stûnan bikute','Stûnê bikute',n=>DP[n],k=>AGL.kur(1,k),q=>q.tok(1,1)),{don:5}),

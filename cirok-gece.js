@@ -38,7 +38,7 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  // kucakta: boynun arkasinda, iki omuza yatik
  KZ.koy=()=>{const k=o.O().kok,a=P.yon;KZ.x=P.x;KZ.z=P.z;KZ.k.kok.position.set(P.x-Math.sin(a)*.10,k.position.y+1.30,P.z-Math.cos(a)*.10);KZ.k.kok.rotation.set(0,a+Math.PI/2,0)};
  const B7={kod:'c7',ad:'Berxika winda',xp:80,saat:[5.6,8],vakit:'Berbang',adim:[
-  {yazi:'Ber bi rojhilat ve, li dengê berxikê bigere',saat:[5.6,7.5],gir(){kuzuKoy(true)},hedef(s){const u=uz(...YR.kuzu);return u>70||s.t>70?nok(...YR.kuzu,1.1):null},
+  {kisa:false,yazi:'Ber bi rojhilat ve, li dengê berxikê bigere',saat:[5.6,7.5],gir(){kuzuKoy(true)},hedef(s){const u=uz(...YR.kuzu);return u>70||s.t>70?nok(...YR.kuzu,1.1):null},
    gun(dt,s){const u=uz(...YR.kuzu);if((s.m=(s.m||1)-dt)<0){s.m=u<40?2+Math.random()*1.6:3+Math.random()*2;const [r,p]=Y.pan(...YR.kuzu),q=ses();q&&q.mee(1.5/(1+(r/30)**1.5),false,p)}return u<24}},
   {yazi:s=>s.geri?'Nereve! Hêdî ber bi wî ve here':s.on?'Bisekine, li çavên wî binêre':'Reîs li ser rê ye. Ber bi wî ve here',don:0,kavga:1,saat:[5.6,7.5],
    gir(s){kuzuKoy(true);const q=YR.reis2;s.k=KRT.goz(...q);s.g=0;const [,p]=Y.pan(...q);ses()&&ses().hirla(1.2,p);if(!P.bin)o.GP.cek();Y.konus([[1,'','Reîsê guran… Ew tenê ma.',2.6]],.6)},hedef:s=>s.k?[s.k.x,s.k.y+1.5,s.k.z]:null,
