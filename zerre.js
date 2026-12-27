@@ -1,9 +1,10 @@
 // Kucuk parcaciklar: su sicramasi, sigara ve ates dumani. Tek cizim cagrisi; yalniz canli parca varken gorunur
 import * as T from 'three';
+import {ortak} from 'grafik';
 const N=260;
 export const zerreKur=sc=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);const A=new T.InstancedBufferAttribute(new Float32Array(N*4),4),B=new T.InstancedBufferAttribute(new Float32Array(N*4),4);A.setUsage(T.DynamicDrawUsage);B.setUsage(T.DynamicDrawUsage);g.setAttribute('a',A);g.setAttribute('b',B);g.instanceCount=0;
- const m=new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'attribute vec4 a,b;varying vec2 u;varying vec4 q;void main(){u=position.xy;q=b;vec4 c=viewMatrix*vec4(a.xyz,1.);vec2 e=position.xy*a.w;if(b.z>0.){vec3 v=mat3(viewMatrix)*vec3(0.,1.,0.);e=vec2(e.x,e.y*(1.+b.z));}c.xy+=e;gl_Position=projectionMatrix*c;}',
-  fragmentShader:'varying vec2 u;varying vec4 q;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}void main(){float d=dot(u,u);if(d>1.)discard;float k;if(q.y<.5){k=pow(1.-d,1.5)*(.45+.9*n(u*1.6+q.w*17.)*n(u*3.1+q.w*5.+3.));gl_FragColor=vec4(vec3(.62,.64,.66),k*q.x);}else{k=smoothstep(1.,.25,d);gl_FragColor=vec4(vec3(.86,.93,.96),k*q.x);}}'});
+ const m=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{gI:ortak.gI},vertexShader:'attribute vec4 a,b;varying vec2 u;varying vec4 q;void main(){u=position.xy;q=b;vec4 c=viewMatrix*vec4(a.xyz,1.);vec2 e=position.xy*a.w;if(b.z>0.){vec3 v=mat3(viewMatrix)*vec3(0.,1.,0.);e=vec2(e.x,e.y*(1.+b.z));}c.xy+=e;gl_Position=projectionMatrix*c;}',
+  fragmentShader:'uniform vec3 gI;varying vec2 u;varying vec4 q;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}void main(){float d=dot(u,u);if(d>1.)discard;float k;if(q.y<.5){k=pow(1.-d,1.5)*(.45+.9*n(u*1.6+q.w*17.)*n(u*3.1+q.w*5.+3.));gl_FragColor=vec4(vec3(.62,.64,.66)*gI,k*q.x);}else{k=smoothstep(1.,.25,d);gl_FragColor=vec4(vec3(.86,.93,.96)*gI,k*q.x);}}'});
  const e=new T.Mesh(g,m);e.frustumCulled=false;e.visible=false;e.renderOrder=8;sc.add(e);const L=[],R=(a,b)=>a+(b-a)*Math.random();
  const ekle=o=>{if(L.length<N)L.push(o)};
  return {L,

@@ -38,7 +38,8 @@ Yapma:
 | Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` |
 | Harita ve yol tarifi | `harita.js` `rota.js` |
 | Can, eşyalar | `can.js` `gopal.js` |
-| Sesler | `a-ses.js` `b-ses.js` |
+| Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
+| Gün ve gece | `zaman.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` |
 | Telefon | `dokun.js` |
 
@@ -48,7 +49,7 @@ Yapma:
 
 - `python3 -m http.server 8000`, sonra `http://localhost:8000/`. Dosyayı çift tıklayıp açmak çalışmaz.
 - Adres ekleri: `?olcek=.3` düşük çözünürlük (yavaş makinede deneme için). Hafif kip kendiliğinden seçilir (`window.HAFIF`, 0 en güzel, 4 en hafif).
-- Konsolda `OYUN`: `OYUN.basla()`, `OYUN.gorevGit('v1')` göreve atlar, `OYUN.git(x,z)` yer değiştirir, `OYUN.bak(yon,egim)`, `window.DURDUR=1` döngüyü durdurur, `OYUN.adimla(1/30)` bir kare ilerletir.
+- Konsolda `OYUN`: `OYUN.basla()`, `OYUN.gorevGit('v1')` göreve atlar, `OYUN.git(x,z)` yer değiştirir, `OYUN.bak(yon,egim)`, `OYUN.zaman.sabit=21` saati sabitler (`null` bırakır), `window.DURDUR=1` döngüyü durdurur, `OYUN.adimla(1/30)` bir kare ilerletir.
 - Bitti demeden önce değişen yerin ekran görüntüsüne bak ve konsolda hata olmadığını gör.
 
 ## Kod kuralları
@@ -57,6 +58,7 @@ Yapma:
 - Yeni `.js` dosyasını kullanan dosyadan `./dosya.js` diye çağır ve adını `index.html` içindeki `DOSYA` listesine ekle (yayından sonra eski dosya kalmasın). Yeni `v/` verisi `index.html` içindeki `VAR` listesine de yazılır.
 - Yeni kodu uzun bir satırın içine sıkıştırma, yeni satıra yaz: git satır satır birleştirir.
 - **Zayıf ekran kartları:** oyun ortasında yeni malzeme (material) türü ilk kez çizilirse Intel kartlarda oyun kapanabiliyor. Sahneye konan her şey yükleme sırasında sahnede olsun; `b-oyun.js` içindeki `isitHep` hepsini baştan hazırlar. Sonradan eklenecek nesneyi de baştan ekleyip `visible=false` yap.
+- Kendi rengi sabit yazılmış (ışıktan etkilenmeyen) yeni bir şey çizersen rengini `ortak.gI` ile çarp, yoksa gece parlar.
 - Aynı şeyden çok varsa `InstancedMesh` kullan. Doku boyunu küçük tut: oyun telefonda da açılıyor.
 - Günlük konuşmalar kamerayı kilitlemez, aynı söz arka arkaya söylenmez. Yazılar üst üste çıkmaz, sırayla çıkar.
 - Bütün çocuklar normal günlük giysiyle.

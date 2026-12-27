@@ -10,20 +10,22 @@ const EVV=`attribute vec4 a0,a1,a2,a3;flat varying vec4 v0,v1,v2,v3,vX;flat vary
 void evEksen(mat4 m,vec3 p){vec3 R=normalize(m[0].xyz),N=normalize(m[2].xyz),g=${gunS},d=p-cameraPosition;vX=vec4(R.x,R.z,N.x,N.z);vG=vec3(dot(g,R),g.y,dot(g,N));vR=vec3(dot(d,R),d.y,dot(d,N));}
 `;
 const EVG=`
-uniform sampler2D tAh,tAn,tSi,tNo;
+uniform sampler2D tAh,tAn,tSi,tNo;uniform vec3 gT,gI;uniform vec2 pc;
 flat varying vec4 v0,v1,v2,v3,vX;flat varying vec3 vG;varying vec3 vR;
-float eA=.002,eV=1.;vec2 eS=vec2(0.);vec3 eSun=vec3(1.),eSky=vec3(1.),eYer=vec3(.5);
+float eA=.002,eV=1.;vec2 eS=vec2(0.);vec3 eSun=vec3(1.),eSky=vec3(1.),eYer=vec3(.5),eLm=vec3(0.);
 struct Yuz{vec3 c;vec3 n;float g;float a;float k;}; // renk, normal, gunes, ortam isigi, parlaklik
 float h1(float x){return fract(sin(x*127.1+3.7)*43758.5453);}
+// gece bu evin lambasi yaniyor mu (zaman.js ayni sayiya bakar)
+float yanik(){return pc.x*step(fract(v1.w*7.13),pc.y);}
 vec3 gu(vec2 p,float f){return textureLod(tNo,p*f,max(0.,log2(eA*f*512.))).rgb;}
 vec3 dk(sampler2D t,vec2 u,float o){return textureLod(t,u,log2(max(eA*o,.002))-.4).rgb;}
 float ke(float d){return clamp(.5-d/eA,0.,1.);}
-vec3 isi(vec3 n,float v,float a){float d=dot(n,vG);vec3 h=mix(eYer,eSky,.5*n.y+.5)*(1.+.24*d)+vec3(.20,.135,.07)*max(1.-abs(n.y),0.);return (eSun*max(d,0.)*v*eV+h*a)*.31831;}
+vec3 isi(vec3 n,float v,float a){float d=dot(n,vG);vec3 h=mix(eYer,eSky,.5*n.y+.5)*(1.+.24*d)+vec3(.20,.135,.07)*min(1.,eSky.b)*max(1.-abs(n.y),0.);return (eSun*max(d,0.)*v*eV+h*a)*.31831+eLm*(.25+.75*max(n.z,0.))*a;}
 vec3 dun(vec3 w){return vec3(vX.x*w.x+vX.z*w.z,w.y,vX.y*w.x+vX.w*w.z);}
 // yansiyan cevre: gok, bulut, karsi evlerin damlari ve toprak
 vec3 gok(vec3 w){float y=w.y,u=atan(w.x,w.z)*3.2;vec3 g=mix(vec3(.66,.76,.80),vec3(.10,.27,.52),pow(smoothstep(0.,.62,y),.62));
  float b=textureLod(tNo,w.xz/(abs(y)+.30)*.11+.3,2.).r;g=mix(g,vec3(1.02,1.0,.96),smoothstep(.50,.72,b)*.6*smoothstep(.03,.25,y));
- float k=floor(u),s=.07+.17*h1(k)+.02*step(.5,fract(u*2.3));vec3 e=mix(vec3(.34,.27,.19),vec3(.56,.45,.32),h1(k+.4))*(.75+.5*h1(k+.9));e=mix(vec3(.40,.31,.20),e,smoothstep(-.10,-.02,y));return mix(e,g,smoothstep(s-.012,s+.012,y));}
+ float k=floor(u),s=.07+.17*h1(k)+.02*step(.5,fract(u*2.3));vec3 e=mix(vec3(.34,.27,.19),vec3(.56,.45,.32),h1(k+.4))*(.75+.5*h1(k+.9));e=mix(vec3(.40,.31,.20),e,smoothstep(-.10,-.02,y));g*=gT;e*=gI;return mix(e,g,smoothstep(s-.012,s+.012,y));}
 vec3 isikla(Yuz y,vec3 D){vec3 e=y.c*isi(y.n,y.g,y.a);if(y.k>.01){float c=max(dot(-D,y.n),0.),s=pow(max(dot(y.n,normalize(vG-D)),0.),mix(14.,52.,y.k));e+=eSun*eV*y.g*step(0.,dot(y.n,vG))*s*y.k*.11;e+=gok(dun(reflect(D,y.n)))*y.k*(.035+.30*pow(1.-c,5.))*y.a;}return e;}
 // islenmis tas yuzu
 vec3 tasY(vec2 p,float id,inout vec3 n){vec2 o=vec2(h1(id),h1(id+.37))*7.;vec3 s=mix(vec3(1.),dk(tSi,(p+o)*.5,512.)/vec3(.594,.555,.474),1.8),k=gu(p+o,1.7),q=gu(p*1.3+o,.33);
@@ -67,15 +69,15 @@ float dogr(vec2 p,out vec2 id){float w=v0.x,h=v0.y,r=v0.w,f=.046,b=-h*.5+f,t=(r>
 vec3 oda(vec3 q,vec3 D){float s=v1.w;vec3 lo=vec3(-1.3-h1(s)*1.2,-1.22-v0.y*.12,-3.6),hi=vec3(1.3+h1(s+.2)*1.2,1.15,.0);vec3 o=vec3(q.xy,q.z+v0.z),t=max((lo-o)/D,(hi-o)/D);float m=min(t.x,min(t.y,t.z));vec3 e=o+D*max(m,0.),c=vec3(.60,.52,.40);float u=exp(e.z*.42);
  if(m==t.y){if(D.y<0.){c=mix(vec3(.30,.10,.07),vec3(.42,.34,.24),step(.5,fract(e.x*2.1+e.z*1.3)));if(vG.z>.05){vec2 a=e.xy+vG.xy/vG.z*(-e.z);c*=1.+34.*eV*smoothstep(.02,-.05,acik(a))*vG.y;}}else{c=vec3(.30,.20,.12)*(.35+.65*step(.30,fract(e.z*2.2)));}}
  else if(m==t.z){float a=max(abs(e.x-.4)-.42,abs(e.y+.35)-.86);c=mix(c,vec3(.12,.07,.04),step(a,0.));c*=1.-.35*step(abs(abs(e.x+.9)-.3),.03);}
- return c*u*vec3(.052,.055,.060)*(1.+1.6*max(vG.z,0.)*eV);}
+ return c*u*(vec3(.052,.055,.060)*gI*(1.+1.6*max(vG.z,0.)*eV)+vec3(1.,.55,.22)*3.*yanik());}
 vec3 perde(vec3 q,vec3 D,float tip,vec3 ic,float v){float s=v1.w,w=v0.x,h=v0.y,x=q.x,y=q.y;float a=0.,f=x*92.+2.2*sin(x*13.+s*40.)+.5*sin(y*3.+s*9.);vec3 c=vec3(.80,.77,.69);float ac=1.;
  if(tip<1.5){a=.90;} // tul
  else if(tip<2.5){float g=w*(.13+.12*h1(s+.5)+.10*smoothstep(.4,-.5,y/h));a=smoothstep(g-.006,g+.006,abs(x));c=h1(s+.1)>.5?vec3(.52,.12,.10):vec3(.16,.27,.34);c=mix(c,vec3(.80,.70,.48),step(.72,h1(s+.3)));c*=.72+.5*step(.5,fract((abs(x)-g)*17.));f*=.8;}
  else if(tip<3.5){float g=h*(.02+.10*h1(s+.6));a=step(y,g);ac=.86;c=vec3(.86,.83,.76);if(y>g-.035)c*=.72;} // yarim perde
  else if(tip<4.5){a=1.;vec2 k=vec2(fract(x*7.)-.5,fract(y*7.+.5*floor(x*7.))-.5);c=h1(s+.4)>.5?vec3(.62,.50,.33):vec3(.45,.20,.16);c=mix(c,vec3(.86,.78,.60),smoothstep(.17,.12,length(k)));}
  else return ic;
- vec3 n=normalize(vec3(-cos(f)*.75,0.,1.));float t=tip<1.5?mix(.42,.86,.5+.5*sin(f)):1.;return mix(ic,c*(.80+.20*sin(f))*isi(n,v*.72,.34)*vec3(.94,.98,1.),a*t*ac);}
-vec3 camY(vec3 p,vec3 D,vec2 id,float tip,float v,float a){if(v2.w>.95&&v2.w<1.05&&v3.w>85.){vec3 w=dun(D);vec3 c=mix(vec3(.62,.52,.38)*1.5,vec3(.78,.90,1.0)*1.7,smoothstep(-.02,.10,w.y+.05*gu(w.xz*3.+w.y,.7).r));return c*(.92+.08*gu(p.xy,.6).r);}float s=v1.w*91.+id.x*3.1+id.y*7.7;vec2 t=(vec2(h1(s),h1(s+.5))-.5)*.055+(gu(p.xy+s,.55).gb-.5)*.020;vec3 n=normalize(vec3(t,1.)),R=reflect(D,n);
+ vec3 n=normalize(vec3(-cos(f)*.75,0.,1.));float t=tip<1.5?mix(.42,.86,.5+.5*sin(f)):1.;return mix(ic,c*(.80+.20*sin(f))*(isi(n,v*.72,.34)*vec3(.94,.98,1.)+vec3(1.,.54,.22)*1.9*yanik()*(1.-.35*smoothstep(0.,h*.6,abs(y-h*.12)))),a*t*ac);}
+vec3 camY(vec3 p,vec3 D,vec2 id,float tip,float v,float a){if(v2.w>.95&&v2.w<1.05&&v3.w>85.){vec3 w=dun(D);vec3 c=mix(vec3(.62,.52,.38)*1.5,vec3(.78,.90,1.0)*1.7,smoothstep(-.02,.10,w.y+.05*gu(w.xz*3.+w.y,.7).r));return c*gT*(.92+.08*gu(p.xy,.6).r);}float s=v1.w*91.+id.x*3.1+id.y*7.7;vec2 t=(vec2(h1(s),h1(s+.5))-.5)*.055+(gu(p.xy+s,.55).gb-.5)*.020;vec3 n=normalize(vec3(t,1.)),R=reflect(D,n);
  float F=.06+.94*pow(1.-max(dot(-D,n),0.),4.2);vec3 q=p+D*(.075/max(-D.z,.05)),ic=perde(q,D,tip,oda(q,D),v)*.84,c=mix(ic,gok(dun(R)),min(F*1.25,.96));
  vec3 k=gu(p.xy+s*.1,.9);float z=(.05+.22*smoothstep(-.1,-.5,p.y/v0.y))*smoothstep(.30,.75,k.r+.15*k.g)*(v2.w<.5?1.:.55);c=mix(c,vec3(.50,.43,.33)*isi(n,v,a),z);
  if(v2.w<.5&&h1(s+.77)>.955)c=vec3(.52,.47,.36)*isi(n,v,a)*(.85+.3*k.r); // kirik camin yerine karton
@@ -91,7 +93,7 @@ vec3 pencere(vec3 o,vec3 D){float d=v0.z,w=v0.x,h=v0.y,s=v1.w,tip=floor(v3.w*.1+
     for(int g=0;g<2;g++){vec2 e2=vec2(abs(p.x)-lw*.5,y0-h*(g==0?.20:.80));float kk;vec3 mm=vec3(0.,0.,1.);vec3 tt=boya(tah(vec2(fract(e2.y*9.),e2.x),s*3.+float(g),mm,.3),v1.rgb,e2.yx,.38,s+float(g),kk);lama(y,e2,vec2(lw*.46,.045),.002,tt,kk);civi(y,vec2(abs(e2.x)-lw*.34,e2.y),.007,dmr(p.xy,2.));}
     c=isikla(y,D);}
   else{
-   if(f2>-eA)cm=camY(q,D,id,tip,v,a);
+   if(f2>-eA){vec3 lm=eLm;eLm*=.12;cm=camY(q,D,id,tip,v,a);eLm=lm;} // gece lambasi disaridadir, perdeyi aydinlatmaz
    float A=ke(f),B=ke(f3);vec2 e=vec2(dogr(p.xy+vec2(.004,0.),j)-f,dogr(p.xy+vec2(0.,.004),j)-f)/.004;vec3 m=vec3(0.,0.,1.);bool dk_=abs(e.x)>abs(e.y);vec2 u=dk_?p.xy:p.yx;float k;vec3 t=boya(tah(vec2(fract(u.x*7.),u.y),s*31.+(dk_?0.:5.)+id.y,m,v2.w<.5?.35:.06),v1.rgb,u,v2.w<.5?.30+.16*h1(s+.9):.12,s*3.,k);
    m.xy+=e*.75*smoothstep(-.012,0.,f);Yuz y=Yuz(t,normalize(m),v,a,k);if(v2.w<.5){float g=abs(abs(p.x)-.031)-.0;y.c*=1.-.6*ke(abs(p.x)-.0015);}
    vec3 cf=isikla(y,D),cy=t*isi(normalize(vec3(e,.25)),v*.4,a*.62);c=mix(mix(cm,cy,B),cf,A);}}
@@ -166,7 +168,11 @@ eSun=directionalLights[0].color;gN=dot(normal,directionalLights[0].direction);
 #if NUM_HEMI_LIGHTS>0
 eSky=hemisphereLights[0].skyColor;eYer=hemisphereLights[0].groundColor;
 #endif
-eV=gN>.015?clamp(reflectedLight.directDiffuse.g/(gN*eSun.g*.31831),0.,1.):0.;eS=-vG.xy/max(vG.z,.38);
+vec3 dD=reflectedLight.directDiffuse;
+#if NUM_POINT_LIGHTS>0
+{/* gece lambasi: toplam isiktan gunesin (ayin) payi ile lambanin payi iki renkten ayrilir */vec3 W=pointLights[0].color;float de=eSun.g*W.b-eSun.b*W.g;if(W.g>.001&&abs(de)>1e-5){float a=max(0.,(dD.g*W.b-dD.b*W.g)/de);vec3 s=min(dD,eSun*a);eLm=dD-s;dD=s;}}
+#endif
+eV=gN>.015?clamp(dD.g/(gN*eSun.g*.31831),0.,1.):0.;eS=-vG.xy/max(vG.z,.38);
 `;
 let U=null;
 const son='vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;';
@@ -175,7 +181,7 @@ const deg=(s,a,b)=>{if(!s.includes(a))throw Error('ev: '+a);return s.replace(a,(
 const yuzM=()=>{const m=new T.MeshLambertMaterial({color:'#fff'});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
  s.vertexShader=deg(deg(s.vertexShader,'#include <common>','#include <common>\n'+EVV+'varying vec2 vP;'),'#include <begin_vertex>','v0=a0;v1=a1;v2=a2;v3=a3;vP=mix(vec2(-a0.x*.5-a3.x,-a0.y*.5-a3.y),vec2(a0.x*.5+a3.x,a0.y*.5+a3.z),position.xy+.5);vec3 transformed=vec3(vP,0.);evEksen(modelMatrix*instanceMatrix,(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz);');
  s.fragmentShader=deg(deg(s.fragmentShader,'#include <common>','#include <common>\n'+ACG),son,'eA=max(sqrt(length(dFdx(vP))*length(dFdy(vP))),.0004);'+GOLGE+'vec3 outgoingLight=yuzey();if(!(dot(outgoingLight,vec3(1.))<1e4)||!(dot(outgoingLight,vec3(1.))>-1e4))outgoingLight=vec3(0.);')};m.customProgramCacheKey=()=>'evyuz1';return m};
-export const evDoku=async(url,tSi,tNo)=>{const L=new T.TextureLoader(),y=async(n,s)=>{const t=await L.loadAsync(url(n));t.wrapS=t.wrapT=T.RepeatWrapping;if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t},[a,b]=await Promise.all([y('ahsap.jpg',1),y('ahsap_n.webp',0)]);U={tAh:{value:a},tAn:{value:b},tSi:{value:tSi},tNo:{value:tNo},zm:ortak.zm};return U};
+export const evDoku=async(url,tSi,tNo)=>{const L=new T.TextureLoader(),y=async(n,s)=>{const t=await L.loadAsync(url(n));t.wrapS=t.wrapT=T.RepeatWrapping;if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t},[a,b]=await Promise.all([y('ahsap.jpg',1),y('ahsap_n.webp',0)]);U={tAh:{value:a},tAn:{value:b},tSi:{value:tSi},tNo:{value:tNo},zm:ortak.zm,gT:ortak.gT,gI:ortak.gI,pc:ortak.pc};return U};
 // ornek listesi -> InstancedMesh. v: [x,y,z,donme, [a0..a3 16 sayi]]
 const yaz=(e,k,v,Q,kc=1)=>{const c=Math.cos(v[3])*kc,s=Math.sin(v[3])*kc,m=e.instanceMatrix.array,o=k*16;m[o]=c;m[o+1]=0;m[o+2]=-s;m[o+3]=0;m[o+4]=0;m[o+5]=kc;m[o+6]=0;m[o+7]=0;m[o+8]=s;m[o+9]=0;m[o+10]=c;m[o+11]=0;m[o+12]=v[0];m[o+13]=v[1];m[o+14]=v[2];m[o+15]=1;for(let i=0;i<4;i++)Q[i].array.set(v[4].subarray(i*4,i*4+4),k*4)};
 const orn=(g,m,n)=>{const G=new T.BufferGeometry();for(const k in g.attributes)G.setAttribute(k,g.attributes[k]);G.setIndex(g.index);const Q=[0,1,2,3].map(i=>{const a=new T.InstancedBufferAttribute(new Float32Array(n*4),4);G.setAttribute('a'+i,a);return a}),e=new T.InstancedMesh(G,m,n);e.receiveShadow=true;e.frustumCulled=false;return {e,Q}};
@@ -284,6 +290,8 @@ export const kanatK=(tur,renk,w,h,tohum,iki=0,mx=w/2,my=h/2+.02)=>{const m=new T
 // ---------------- listelerden pencere ve kapilar. Kayit: [x,y,z,donme,en,boy,bilgi]; bilgi: {bt 0 tas 1 beton 2 badana, c duvar rengi, id ev, renk, tip 0 tahta 1 teneke, duz, ic, perde}
 const RT_=[[.050,.170,.310],[.045,.140,.270],[.062,.300,.310],[.060,.185,.095],[.100,.215,.120],[.165,.082,.040],[.120,.062,.034],[.215,.140,.080],[.180,.120,.075],[.520,.470,.370],[.180,.240,.260]],RA_=[0,0,1,2,2,3,4,5,5,6,6,7,7,8,8,9,10],
  RM_=[[.040,.130,.290],[.060,.200,.330],[.045,.170,.085],[.090,.215,.130],[.190,.030,.024],[.110,.050,.028],[.105,.060,.036],[.300,.310,.300],[.460,.420,.330],[.070,.230,.240]],RP_=[[.64,.62,.57],[.64,.62,.57],[.60,.585,.55],[.17,.080,.040],[.105,.060,.036],[.095,.20,.30],[.30,.31,.30]];
+// yanabilen pencereler: onunde sicak isik durur (zaman.js)
+export const CAMLAR=[];
 export const evYuzleri=(sc,lodlar,{pcs,kem,kap,PB})=>{const L=[],ko=(v,k)=>hs(Math.round(v[0]*8),Math.round(v[2]*8),Math.round(v[1]*3)+k*17),sec=(A,q)=>A[Math.min(A.length-1,Math.floor(q*A.length))],
   ekle=(v,d,r,tur,pay,bicim,renk,o,kp=0)=>{const b=v[6]||{},c=b.c||[1.17,1.18,1.26],q=ko(v,1),t=b.bt===1?[.594*c[0],.555*c[1],.474*c[2]].map(x=>Math.min(.86,x)):b.bt===2?c.map(x=>Math.min(.86,x*.95)):[.80,.655,.465].map((x,i)=>x*(.90+.20*q)*Math.sqrt(c[i]/[1.17,1.18,1.26][i]));L.push([v[0],v[1],v[2],v[3],new Float32Array([v[4],v[5],d,r,...renk,ko(v,2),...t,tur,...pay,bicim]),kp])};
  const evR=(v,A,k)=>{const b=v[6]||{};return sec(A,b.id===undefined?hs(Math.floor(v[0]/11),Math.floor(v[2]/11),k):hs(b.id,k,3))},P=[SW,.115,.20],YOK=[0,0,0];
@@ -293,6 +301,7 @@ export const evYuzleri=(sc,lodlar,{pcs,kem,kap,PB})=>{const L=[],ko=(v,k)=>hs(Ma
  for(const v of PB){const a=ko(v,3),b=ko(v,5);ekle(v,.075+.05*a,0,1,YOK,(a<.30?0:a<.55?1:a<.72?2:a<.86?4:3)+10*(b<.40?1:b<.62?2:b<.74?3:b<.86?4:0),evR(v,RP_,2))}
  for(const v of kap){const b=v[6]||{},a=ko(v,3),w=v[4],h=v[5],bt=b.bt===1,tip=b.tip===undefined?(bt||b.bt!==2&&a>.90?1:0):b.tip,duz=b.duz||bt||b.tip===undefined&&b.bt!==2&&a>.66&&a<.80,r=duz?0:b.bt===2||a<.42?Math.min(w/2,h*.36):w*(.26+.10*a);
   ekle(v,bt?.07+.05*a:.15+.05*a,r,tip?3:2,bt?YOK:P,0,b.renk||(tip?evR(v,RM_,4):evR(v,RA_.map(i=>RT_[i]),1)))}
+ for(const [x,y,z,a,A] of L)if(A[11]<1.5&&A[15]<85&&A[0]<2.2){const q=A[7]*7.13;CAMLAR.push({x:x+Math.sin(a)*.9,y:y+.1,z:z+Math.cos(a)*.9,q:q-Math.floor(q)})}
  yuzler(sc,L);lekeler(sc,L);yakinK(sc,lodlar,L);return L};
 
 // ---------------- duvar eskimesi: dipte nem ve toz, ustte gunes solgunlugu, duvar basindan akinti, kosede duzgun yontulmus taslar.
