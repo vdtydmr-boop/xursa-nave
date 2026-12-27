@@ -127,7 +127,7 @@ export const halefKur=({sc,H,KT,P,nor,golgede,gun,soyle,cam,acik,hikaye,x,z,a,ag
   if(h&&!n.karsi&&mod!=='ev'){mod='ev';A=null;n.x=x;n.z=z;n.y=y;n.a=n.a0=a}
   if(dt>0){if(mod==='ev'){v=0;if(A_&&!h&&(d>60||mt>25&&n.karsi&&d>35)&&!gorur(n.x,n.y+1.3,n.z)){mod='yok';bek=Math.min(bek,70)}}
    else if(mod==='yok'){if(A_&&!h)ara(dt)}
-   else if(mod==='gel'){if(!yuru(dt)||mt>130){uzaklas()}else if(d<4.4&&Math.abs(P.y-n.y)<1.8&&A_){if(P.bin||P.hiz>3.6){if(!n.dedi){n.dedi=1;n.sl=1.9;if(!balVar())soyle(n,'Bi xêr, dostî!',2,0,1)}}else if(!balVar()&&!mesgul()){n.gA=n.a;mod='dur';mt=0;n.dedi=0;de()}}else if(d<2.6&&mesgul()){/* oyuncu is basinda: selam verip gecer */n.sl=1.6;n.gA=n.a;uzaklas()}else if(d>95){A=null;mod='yok';bek=45}}
+   else if(mod==='gel'){if(!yuru(dt)||mt>130){uzaklas()}else if(d<4.4&&Math.abs(P.y-n.y)<1.8&&A_){if(P.bin||P.hiz>3.6){if(!n.dedi){n.dedi=1;n.sl=1.9;if(!balVar())soyle(n,'Bi xêr, dostî!',2,0,1)}}else if(!balVar()&&!mesgul()){n.gA=n.a;mod='dur';mt=0;n.dedi=0;de()}else if(d<3.4&&mesgul()){/* oyuncu is basinda: el edip gecer */n.sl=1.6;n.gA=n.a;uzaklas()}}else if(d>95){A=null;mod='yok';bek=45}}
    else if(mod==='dur'){v*=Math.max(0,1-dt*7);if(n.selam&&!n.ko){/* oyuncu sordu */n.ko=1;ds=Math.max(ds,mt+sure(n.soz[1][1])+3.5)}else if(n.ko&&!(n.el>0)){n.ko=0;n.selam=false;yeniSoz()}if(d<3.2&&mt>ds-1.5&&mt<40)ds=mt+1.5;if(mt>ds&&!(n.el>0)||d>9||P.kov){if(n.sorT&&A_&&!balVar()&&d<9)soyle(n,'Bi xatirê te, dostî.',2,0,1);n.sorT=0;uzaklas()}if(n.selam)n.sorT=1}
    else if(mod==='git'){if(!yuru(dt)||d>62&&!gorur(n.x,n.y+1.3,n.z)||d>100){mod='yok';A=null;n.dedi=0;bek=150+Math.random()*90}}}
   const uk=Math.hypot(c.x-n.x,c.z-n.z);if(uk>115||mod==='yok')return sakla();gz=0;n.t+=dt;n.el=Math.max(0,n.el-dt);n.sl=Math.max(0,n.sl-dt);
