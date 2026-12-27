@@ -111,10 +111,11 @@ const nefes=()=>new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTime
 (async()=>{await import('./dokun.js');await oyun();await nefes();OYUN.isit();await nefes();
  // serbest gezi: sinirlar kalkar, 3 kat hizli, kosede konum yazar
  // serbest gezi ve haritadan gitme web sitesinde yalniz oyunun sahibine acilir: anahtar adresin sonunda gelir (#azad=...), burada yalniz ozeti durur
- /* Claude'da: notlar koleksiyonunu yalniz sahibi okuyabilir */GEC.sahip=false;if(window.claude)try{const d=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(r,5000))]),s=d&&await Promise.race([d.collection('notlar').limit(1).get(),new Promise(r=>setTimeout(r,5000))]);GEC.sahip=!!(s&&s.docs&&s.docs.length)}catch{}if(!GEC.sahip)try{const m=/[#&]azad=([\w-]+)/.exec(location.hash);let k=m&&m[1];if(m)history.replaceState(null,'',location.pathname+location.search);else try{k=localStorage.xnAzad}catch{}if(k){const o=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xursa:'+k)))].map(v=>v.toString(16).padStart(2,'0')).join('');GEC.sahip=o==='c88994b7756ca71518dff39c272887dca5cb9f976656abd0d5b6871547dd0db6';if(GEC.sahip)try{localStorage.xnAzad=k}catch{}}}catch{}$('bes').hidden=!GEC.sahip;$('hevT').hidden=!GEC.sahip;
- const {hesapKur,yonetKur}=await import('./hesap.js'),HS=await hesapKur({O:OYUN,GEC});if(GEC.sahip)yonetKur({O:OYUN,GEC,H:HS});GEC.HS=HS;
+ /* Claude'da: notlar koleksiyonunu yalniz sahibi okuyabilir */GEC.sahip=false;if(window.claude)try{const d=await Promise.race([window.claude.use('db'),new Promise(r=>setTimeout(r,5000))]),s=d&&await Promise.race([d.collection('notlar').limit(1).get(),new Promise(r=>setTimeout(r,5000))]);GEC.sahip=!!(s&&s.docs&&s.docs.length)}catch{}if(!GEC.sahip)try{const m=/[#&]azad=([\w-]+)/.exec(location.hash);let k=m&&m[1];if(m)history.replaceState(null,'',location.pathname+location.search);else try{k=localStorage.xnAzad}catch{}if(k){const o=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xursa:'+k)))].map(v=>v.toString(16).padStart(2,'0')).join('');GEC.sahip=o==='c88994b7756ca71518dff39c272887dca5cb9f976656abd0d5b6871547dd0db6';if(GEC.sahip)try{localStorage.xnAzad=k}catch{}}}catch{}
+ let YNT=null,HS=null;/* yetki sonradan da gelebilir: sahibin hesabiyla girilince (hesap.js) */const anahtar=GEC.sahip;GEC.yetki=v=>{GEC.sahip=anahtar||v;const a=GEC.sahip;$('bes').hidden=!a;$('hevT').hidden=!a;$('notS').hidden=!a&&!window.claude;if(a&&HS&&!YNT)YNT=yonetKur({O:OYUN,GEC,H:HS});if(YNT)YNT.yetki(a)};
+ const {hesapKur}=await import('./hesap.js'),{yonetKur,notYaz}=await import('./yonet.js');GEC.notYaz=notYaz;HS=await hesapKur({O:OYUN,GEC});GEC.HS=HS;GEC.yetki(HS.yonetici());
  $('serbest').onclick=()=>{if(!GEC.sahip)return;const s=GEC.serbest=!GEC.serbest;$('serbest').setAttribute('aria-pressed',s);$('serbestD').textContent=s?'vekirî':'girtî'};
- const konum=()=>{const P=OYUN.P;const e=$('yer');if(e.hidden===!!GEC.serbest)e.hidden=!GEC.serbest;if(GEC.serbest){const m=`H harita${window.claude?' · N not':''} · ${Math.round(P.x)} / ${Math.round(P.z)} · ${(Math.round(P.yon*180/Math.PI)%360+360)%360}°`;if(e.textContent!==m)e.textContent=m}requestAnimationFrame(konum)};konum();
+ const konum=()=>{const P=OYUN.P;const e=$('yer');if(e.hidden===!!GEC.serbest)e.hidden=!GEC.serbest;if(GEC.serbest){const m=`H harita · N not · ${Math.round(P.x)} / ${Math.round(P.z)} · ${(Math.round(P.yon*180/Math.PI)%360+360)%360}°`;if(e.textContent!==m)e.textContent=m}requestAnimationFrame(konum)};konum();
  // grafik cubugu: - ve + ile bes kademe, AUTO bilgisayara gore kendi ayarlar. Dil bilmeden de anlasilsin diye yalniz isaret ve cubuk
  const G=OYUN.grafik,grN=n=>G.kadSec(Math.max(1,Math.min(5,n)));(GEC.grafikY=()=>{const k=G.kad(),n=G.simdi();$('gr').classList.toggle('oto',!k);$('grO').setAttribute('aria-pressed',!k);[...$('grK').children].forEach((e,i)=>e.classList.toggle('d',i<n));$('grK').setAttribute('aria-valuenow',n);$('grE').disabled=!!k&&n<2;$('grA').disabled=!!k&&n>4})();
  $('grE').onclick=()=>{grN(G.simdi()-1);GEC.grafikY()};$('grA').onclick=()=>{grN(G.simdi()+1);GEC.grafikY()};$('grO').onclick=()=>{G.kadSec(G.kad()?0:G.simdi());GEC.grafikY()};
@@ -126,9 +127,9 @@ const nefes=()=>new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTime
  $('bas').onclick=()=>{$('hud').classList.remove('foto');OYUN.basla();HS.basla()};$('yeni').onclick=async()=>{await Promise.race([HS.sil(),new Promise(r=>setTimeout(r,2500))]);location.reload()};$('bit').onclick=()=>OYUN.devam();OYUN.ciz();$('bar').style.width='101%';$('menu').hidden=false;$('yuk').classList.add('bit');setTimeout(()=>{$('yuk').hidden=true},1100)})().catch(e=>{console.error(e);$('yuk').hidden=true;$('hata').hidden=false;if(!GEC.grHata)$('hataY').textContent=e&&e.message||''});
 </script><script>
 // not alma: N tusu; notlar yalnizca sayfa sahibine acik "notlar" koleksiyonuna yazilir
-(()=>{const $=i=>document.getElementById(i);let yer=null,mesgul=false;if(!window.claude){$('notS').hidden=true;return}
+(()=>{const $=i=>document.getElementById(i);let yer=null,mesgul=false;if(!window.claude)$('notS').hidden=true;
 const kapat=()=>{$('not').hidden=true;window.OYUN&&OYUN.basla()};
-addEventListener('keydown',e=>{if(e.code!=='KeyN'||e.repeat||!$('not').hidden||$('hud').hidden||!window.OYUN)return;e.preventDefault();const P=OYUN.P;
+addEventListener('keydown',e=>{if(e.code!=='KeyN'||e.repeat||!$('not').hidden||$('hud').hidden||!window.OYUN||!window.claude&&!GEC.sahip)return;e.preventDefault();const P=OYUN.P;
  yer={bolum:2,x:Math.round(P.x),z:Math.round(P.z),yon:(Math.round(P.yon*180/Math.PI)%360+360)%360};
  $('notY').textContent=`${yer.x} / ${yer.z} · ${yer.yon}°`;$('notD').textContent='';$('not').hidden=false;
  for(const k in GEC.tus)GEC.tus[k]=false;if(document.pointerLockElement)document.exitPointerLock();$('notM').focus()});
@@ -136,6 +137,7 @@ addEventListener('keydown',e=>{if(e.code!=='KeyN'||e.repeat||!$('not').hidden||$
 for(const t of ['keydown','keyup'])$('not').addEventListener(t,e=>{e.stopPropagation();if(t==='keydown'&&e.key==='Escape')kapat()});
 $('notV').onclick=kapat;
 $('notK').onclick=async()=>{const metin=$('notM').value.trim();if(!metin||mesgul)return;mesgul=true;$('notD').textContent='Kaydediliyor…';
+ if(!window.claude){/* web sitesi: not bu cihazda durur, yonetici panelinde listelenir */if(GEC.notYaz({...yer,gorev:OYUN.gorevKod(),metin,tarih:new Date().toISOString()})){$('notM').value='';kapat()}else $('notD').textContent='Kaydedilemedi. Yazınız kutuda duruyor, kopyalayabilirsiniz.';mesgul=false;return}
  try{const db=window.claude&&await window.claude.use('db');if(!db)throw 0;
   await db.doc('notlar/'+Date.now()).set({...yer,metin,tarih:new Date().toISOString()});$('notM').value='';kapat()}
  catch{$('notD').textContent='Kaydedilemedi. Yazınız kutuda duruyor, kopyalayabilirsiniz.'}
@@ -148,7 +150,7 @@ const kapat=()=>{$('isin').hidden=true;$('isinC').width=1;OYUN.basla()};
 addEventListener('keydown',e=>{if(!$('isin').hidden){if(e.code==='KeyH'||e.key==='Escape'){e.stopImmediatePropagation();kapat()}return}
  if(e.code!=='KeyH'||e.repeat||$('hud').hidden||!$('not').hidden||!window.OYUN||!GEC.sahip)return;
  if(!GEC.serbest)$('serbest').click();
- const P=OYUN.P;$('isinY').textContent=`Gitmek istediğiniz yere tıklayın (H: kapat)`;
+ const P=OYUN.P;$('isinY').textContent=`Gitmek istediğiniz yere tıklayın. Kapatmak için haritanın dışına tıklayın (H)`;
  for(const k in GEC.tus)GEC.tus[k]=false;$('isin').hidden=false;GEC.buyuk();if(document.pointerLockElement)document.exitPointerLock()},true);
 $('isinK').onclick=e=>{const r=$('isinK').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*776-220*M,z=(e.clientY-r.top)/r.height*1111-546*M;
  if(!OYUN.sinir(x,z)){$('isinY').textContent='Oraya gidilemiyor, başka bir yere tıklayın.';return}
