@@ -30,6 +30,11 @@ export const rotaIzgara=({TX,TZ,yer,P,n})=>{const N=n*T*T,mal=new Uint8Array(N),
   // e'den hedefe hucre zinciri
   zincir(e){const L=[e];let k=e,n=0;while(yon[k]<8&&n++<20000){k=id(ci(k)+DX[yon[k]],cj(k)+DZ[yon[k]]);L.push(k)}return L},
   g:k=>g[k],
+  // gezen kisi icin: (x,z) cevresinde r metrelik pencerede her hucreye en ucuz yol. yurut(ms) bitince true; sec() rastgele ulasilan bir hucre, yol() oradan merkeze nokta zinciri
+  alan(x,z,r){const s=enY(x,z,4);if(s<0)return null;const M=Math.ceil(r/C),W=2*M+1,i0=ci(s)-M,j0=cj(s)-M,G=new Float32Array(W*W).fill(1e9),Y=new Uint8Array(W*W),K=[[M*W+M]],L=[];let b=0,n=0;G[M*W+M]=0;const top=r*1.9;
+   return {yurut(ms){const t0=performance.now();for(;b<K.length;b++){const q=K[b];while(q&&q.length){const w=q.pop(),a=w%W,c=(w/W)|0;if(G[w]<b*.5-1e-6)continue;const k=id(i0+a,j0+c);if(G[w]>12)L.push(w);for(let d=0;d<8;d++){const p=a+DX[d],e=c+DZ[d];if(p<0||e<0||p>=W||e>=W)continue;const m=id(i0+p,j0+e);if(m<0||!mal[m]||!gec(k,m,d))continue;const y=G[w]+(mal[k]+mal[m])*.0125*C*DU[d],v=e*W+p;if(y<G[v]-1e-4&&y<top){G[v]=y;Y[v]=d+4&7;(K[y*2|0]||(K[y*2|0]=[])).push(v)}}if(!(++n&127)&&performance.now()-t0>ms)return false}}return true},
+    sec(){if(!L.length)return null;const w=L[Math.random()*L.length|0],k=id(i0+w%W,j0+((w/W)|0));return {w,x:hx(k),z:hz(k),g:G[w],m:mal[k]}},
+    yol(w){const O=[];let q=0;for(;q++<6000;){const k=id(i0+w%W,j0+((w/W)|0));O.push([hx(k),hz(k)]);if(w===M*W+M)break;w+=DZ[Y[w]]*W+DX[Y[w]]}return O}}},
   // iki nokta arasi dogru gecis: bedeli, kapaliysa -1
   dogru(ax,az,bx,bz,es){const L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.ceil(L/.22));let o=-1,oi=0,oj=0,s=0;for(let q=0;q<=n;q++){const x=ax+(bx-ax)*q/n,z=az+(bz-az)*q/n,i=hi(x),j=hj(z);if(o>=0&&i===oi&&j===oj){s+=mal[o]*(es&&kn[o]&16?5:1);continue}const k=id(i,j);if(k<0||!mal[k])return -1;if(o>=0){const a=i-oi,b=j-oj;let d=-1;for(let r=0;r<8;r++)if(DX[r]===a&&DZ[r]===b)d=r;if(d<0||!gec(o,k,d))return -1}o=k;oi=i;oj=j;s+=mal[k]*(es&&kn[k]&16?5:1)}return s/(n+1)*.025*L},
   kapat(x,z){const k=id(hi(x),hj(z));if(k<0||!mal[k])return false;mal[k]=0;return true}};

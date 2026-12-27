@@ -20946,8 +20946,8 @@ function WebGLPrograms( renderer, cubemaps, cubeuvmaps, extensions, capabilities
 
 			premultipliedAlpha: material.premultipliedAlpha,
 
-			doubleSided: material.side === DoubleSide,
-			flipSided: material.side === BackSide,
+			doubleSided: material.side === DoubleSide && ! material.isMeshDepthMaterial /* golge gecisinde yuz yonu golgelendiriciyi degistirmez: cesit sayisi cizim sirasina bagli kalmasin */,
+			flipSided: material.side === BackSide && ! material.isMeshDepthMaterial,
 
 			useDepthPacking: material.depthPacking >= 0,
 			depthPacking: material.depthPacking || 0,
