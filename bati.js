@@ -20,8 +20,8 @@ export const yuzB=({pcs,kem,kap,PB,H})=>{
  sil(kap,-153.2,-295,1.7,v=>v[2]<-293.6);                                  // mavi tahta kapi
  for(const L of hep)sil(L,-153.6,-296.2,3.3,v=>v[1]>H(-152.6,-296.5)+3.6&&v[0]<-152.6);   // ust katta tek pencere kalir
  {const a=[-155,-297.5],b=[-153.4,-296.3],l=2,nx=(b[1]-a[1])/l,nz=-(b[0]-a[0])/l,y=Math.max(H(...a),H(...b)),v=kem.concat(pcs)[0];pcs.push([(a[0]+b[0])/2+nx*.03,y+4.75,(a[1]+b[1])/2+nz*.03,Math.atan2(nx,nz),.85,1.25,{bt:0,c:[1.3,1.24,1.16],id:524}])}
- // yasli kadinin kapisi: 1 m sola, yarim metre yukari
- {const v=yak(-146,-299.7,1.4);if(v){const n=[Math.sin(v[3]),Math.cos(v[3])];v[0]-=n[1];v[2]+=n[0];v[1]+=.5;for(const L of [pcs,kem,PB])sil(L,v[0],v[2],1.3);Object.assign(KD,{x:v[0],z:v[2],n,y:v[1]-v[5]/2-.5})}}
+ // yasli kadinin kapisi: 2.1 m sola (sokagin agzina yakin), yarim metre yukari
+ {const v=yak(-146,-299.7,1.4);if(v){const n=[Math.sin(v[3]),Math.cos(v[3])];v[0]-=n[1]*2.1;v[2]+=n[0]*2.1;v[1]+=.5;for(const L of [pcs,kem,PB])sil(L,v[0],v[2],1.3);Object.assign(KD,{x:v[0],z:v[2],n,y:v[1]-v[5]/2-.5})}}
  sil(kap,-150.6,-279.6,3.4,v=>v[0]>-151.6);                                // bakkalin karsisindaki iki kapi
  sil(kap,-166.8,-262.7,2.6,v=>v[2]>-263.4);                                // dar yolun basindaki kapi
  for(const L of hep)sil(L,-162.2,-267.3,2.6,v=>v[2]>-268.2&&v[0]<-160.2);
@@ -125,8 +125,8 @@ const mallar=({sc,DK,engel})=>{const F=DK.y,q=window.HAFIF?.5:1,CW=256*q,CH=320*
  for(let i=0;i<6;i++){const x=-155.35+i*.11,y=yl-.20-.05*(i%2);cub([x,yl,zl],[x,y+.05,zl],.003,'#22262c');bu(new T.SphereGeometry(.031,10,8).translate(x,y,zl),'#f6f1d8');bu(new T.CylinderGeometry(.013,.016,.035,8).translate(x,y+.04,zl),'#a9adb0')}
  cub([-156.4,F+3.2,-285.4],[-156.4,F+2.42,-285.4],.005,'#22262c');bu(new T.CylinderGeometry(.02,.02,.05,8).translate(-156.4,F+2.40,-285.4),'#22262c');bu(new T.SphereGeometry(.036,12,9).translate(-156.4,F+2.345,-285.4),[2.6,2.2,1.3]);
  const e=G.bitir(new T.MeshLambertMaterial({map:t,vertexColors:true,side:T.DoubleSide,emissiveMap:t,emissive:'#3c3c3a'}),sc);e.castShadow=false};
-// ---------------- yasli kadin: ust basamakta oturur, ayaklari alt basamakta
-export const kadinB=()=>KD.n&&(()=>{const {x,z,n,y,a}=KD,l=.70,o=.33,X=x+n[1]*l+n[0]*o,Z=z-n[0]*l+n[1]*o;return {x:X,z:Z,y:y+.25,a,plat:KD.plat}})();
+// ---------------- yasli kadin: ust basamakta oturur, ayaklari alt basamakta; govdesi uc yol agzina ve bakkala dogru donuk, basi biraz daha
+export const kadinB=()=>KD.n&&(()=>{const {x,z,n,y,a}=KD,l=.70,o=.37,X=x+n[1]*l+n[0]*o,Z=z-n[0]*l+n[1]*o,A=a-.62,b=A-.42;return {x:X,z:Z,y:y+.25,a:A,bak:[X+Math.sin(b)*6,y+1.0,Z+Math.cos(b)*6],plat:KD.plat}})();
 export const oturB=(k,t,h=.25,zz=.38)=>{const H=k.H,{uy,ba,by,ab,hip,s,ko,di,bx}=k.ol,kis=(v,a,b)=>Math.min(b,Math.max(a,v));H.fill(0);k.mod='basamak';k.gulT=.3;const S=Math.sin(t*.7);
  H[1]=-hip+h+.115*s;H[2]=.20+.012*Math.sin(t*1.5);H[4]=.02+.02*S;H[0]=-.08;
  for(let i=0;i<2;i++){const g=i?1:-1,yan=g*(.12)*s,dy=hip+H[1]-by-ab,d=kis(Math.hypot(zz,dy),Math.abs(uy-ba)+.05,(uy+ba)*.998),diz=Math.PI-Math.acos(kis((uy*uy+ba*ba-d*d)/(2*uy*ba),-1,1)),q=Math.atan2(zz,dy)+Math.acos(kis((uy*uy+d*d-ba*ba)/(2*uy*d),-1,1));H[12+i]=-q-H[0];H[14+i]=diz;H[42+i]=Math.atan2(yan-g*bx,uy);H[19+i]=q-diz;

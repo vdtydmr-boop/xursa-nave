@@ -9,7 +9,7 @@ const yaprakEk=(o,P,n,sari,ton)=>{const V=(t,s)=>{const a=P(t,s),b=P(Math.min(1,
  for(let i=0;i<n;i++)for(const [a,b] of [[-1,0],[0,1]]){const t=i/n,q=(i+1)/n;for(const [x,y] of [[t,a],[t,b],[q,b],[t,a],[q,b],[q,a]])V(x,y)}};
 const kap=()=>({p:[],n:[],u:[],c:[]}),bitir=o=>geoY(o.p,o.n,o.u,o.c);
 // YE: elde, sirtta ve yerdeki salikte duran yapraklar kameraya yakinken silinmez
-let YM=null,YE=null;export const tutunMat=m=>{YM=m;YE=yaprakM(m.map,.42,0,1,true);const f=YE.onBeforeCompile;YE.onBeforeCompile=s=>{f(s);s.uniforms.ys={value:0}};return YE};
+let YM=null,YE=null;export const yapMat=()=>YE;export const tutunMat=m=>{YM=m;YE=yaprakM(m.map,.42,0,1,true);const f=YE.onBeforeCompile;YE.onBeforeCompile=s=>{f(s);s.uniforms.ys={value:0}};return YE};
 // ---------------- salik
 const kumas=(z,cizim)=>{const c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d');k.fillStyle=z;k.fillRect(0,0,256,256);cizim(k);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=4;return new T.MeshLambertMaterial({map:t,side:T.DoubleSide})};
 const cicek=(k,x,y,r,a,b)=>{k.fillStyle=a;for(let i=0;i<6;i++){const q=i*Math.PI/3;k.beginPath();k.arc(x+Math.cos(q)*r*.62,y+Math.sin(q)*r*.62,r*.46,0,7);k.fill()}k.fillStyle=b;k.beginPath();k.arc(x,y,r*.36,0,7);k.fill()};let KUM=null;const GE={};
@@ -26,6 +26,51 @@ const salikG=(i,tur)=>{const ad=i%3+'-'+tur;if(GE[ad])return GE[ad];const r=ras(
    yaprakEk(o,(t,s)=>{const w=s*W*(.55+.45*yum(.35,.75,t)),x=g_*(x0+L*t),z=z0+ac*t*t+w*Math.cos(yt),y=y0-sr*L*t*t*.62+w*Math.sin(yt)+.012*Math.sin(t*8+dn)*Math.abs(s)*t;return [x,Math.max(y,.012+.02*Math.abs(s)),z]},5,R(.1,.8),R(.60,.96))}}
  return GE[ad]={bz,yp:bitir(o)}};
 export const bohcaYap=(ana,i,x,y,z,b=1,a=0,golge=false,tur=0)=>{const {bz,yp}=salikG(i,tur),g=new T.Group(),k=kumaslar()[i%3];for(const [q,m] of [...bz.map(q=>[q,k]),[yp,YE]]){const e=new T.Mesh(q,m);e.receiveShadow=true;e.castShadow=golge;g.add(e)}g.position.set(x,y,z);g.rotation.y=a;g.scale.setScalar(b);ana.add(g);return g};
+// ---------------- koltuk altindaki deste: yapraklar kaburga ile kol arasinda yassi durur, saplar onde elde, uclar arkada sarkar
+const DEN=18,DEV=72,DEC=[.207,.205,0];let DEG=null;const DQ0=new T.Quaternion(),DQ1=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,1,0),new T.Vector3(0,0,1),new T.Vector3(1,0,0)));
+const desteG=()=>{if(DEG)return DEG;const r=ras(733),R=(a,b)=>a+(b-a)*r(),o=kap();for(let i=0;i<DEN;i++){const q=i/(DEN-1),x0=-.020+.058*q+R(-.004,.004),L=R(.50,.63),W=L*R(.17,.22),yt=R(-.42,.42),y0=R(-.030,.034),z0=.235+R(-.035,.035),sp=R(-.05,.085)*(.5+.5*q),dr=R(.26,.46),f=R(0,6);
+  yaprakEk(o,(t,s)=>{const w=s*W*(.30+.70*yum(.04,.42,t)),u=Math.max(0,t-.42),z=z0-L*t*(1-.14*u),x=x0+sp*u*u*3+w*Math.sin(yt)+.022*s*s*t+.006*Math.sin(t*9+f)*Math.abs(s),y=y0+.045*Math.sin(Math.PI*Math.min(1,t*1.35))-dr*Math.pow(u,1.5)+w*Math.cos(yt);return [z>-.12&&z<.16?Math.max(x,-.029):x,y,z]},DEV/12,R(.12,.75),R(.58,1.0))}return DEG=bitir(o)};
+export const desteYap=()=>{const a=desteG(),g=new T.BufferGeometry();for(const k in a.attributes)g.setAttribute(k,a.attributes[k]);const m=new T.Mesh(g,YE);m.receiveShadow=true;m.layers.enable(1);
+ // n: yaprak sayisi. koy: w 0 koltuk altinda, 1 iki kolun ustunde onde
+ m.kac=n=>{g.setDrawRange(0,DEV*Math.min(DEN,n));m.visible=n>0};m.koy=(s,w)=>{m.position.set(DEC[0]+(.03-DEC[0])*w,DEC[1]+(-.03-DEC[1])*w+.05*Math.sin(Math.PI*w),.40*w).multiplyScalar(s);m.quaternion.slerpQuaternions(DQ0,DQ1,w);m.scale.setScalar(s)};m.kac(0);m.koy(1,0);return m};
+// yerdeki salik: yigin yaprak yaprak buyur (oran 0-1), birakilan desteler ustunde durur; dolunca kumas toplanip bohca olur, kenara konur, yenisi serilir
+// g: bohcaYap(...,tur 1). yan: bohcalarin konacagi yerler [[x,z],..] (yoksa hic baglanmaz)
+const YPN=64,YPV=60;
+export const salikDok=(g,{oran=1,yan=null,sc=null,H=null,i=0,a=0,ust=!window.HAFIF}={})=>{const yp=g.children[g.children.length-1],y=new T.BufferGeometry();for(const k in yp.geometry.attributes)y.setAttribute(k,yp.geometry.attributes[k]);y.boundingSphere=new T.Sphere(new T.Vector3(0,.15,0),.8);yp.geometry=y;
+ const D=ust?[0,1].map(i=>{const m=desteYap(),b=i*2.9+.6;m.position.set(Math.cos(b)*.13,.1,Math.sin(b)*.13);m.quaternion.setFromAxisAngle(new T.Vector3(0,1,0),b*1.7).multiply(DQ1);g.add(m);return m}):[],BG=(yan||[]).map(([x,z],k)=>{const b=bohcaYap(sc,i,x,H(x,z)+.02,z,1,a+k*1.3,true,0);b.visible=false;return b}),cx=g.position.x,cz=g.position.z,cy=g.position.y;let o=-1,c=0,bk=-1;
+ const S={g,oran,hedef:oran,bt:0,uz:0,
+  yaz(){const n=Math.round(YPN*S.oran);if(n===o)return;o=n;y.setDrawRange(0,n*YPV);yp.visible=n>0;D.forEach((m,q)=>{m.position.y=.035+.165*S.oran+.02*q;m.updateMatrix()})},
+  // n yaprakli deste birakildi; pay: yiginin ne kadar buyudugu
+  dok(n,pay=n/18*.12){S.hedef=Math.min(1,S.hedef+pay);if(D.length){c^=1;D[c].kac(n);if(S.oran>.75)D[c^1].kac(0)}},
+  gun(dt){if(S.bt)return;if(S.oran!==S.hedef){const f=S.hedef-S.oran;S.oran=Math.abs(f)<.004?S.hedef:S.oran+f*Math.min(1,dt*2.6);S.yaz()}},
+  // baglanabilir mi: bos yer var, ya da eski bohca gozden uzak
+  hazir(){return BG.length>0&&!S.bt&&S.hedef>.995&&(!BG[(bk+1)%BG.length].visible||S.uz>26)},
+  // p 0-1: kumas toplanir, bohca olur, kenara konur, yeni kumas serilir
+  bagla(p){if(!S.bt){S.bt=1;bk=(bk+1)%BG.length}const b=BG[bk],[x,z]=yan[bk],q=yum(0,.30,p),e=yum(.55,.78,p),n=yum(.80,1,p);
+   if(p<.30){g.scale.set(1-.5*q,1+.25*q,1-.5*q);b.visible=false}else{b.visible=true;const s=.86+.14*yum(.30,.45,p),X=cx+(x-cx)*e,Z=cz+(z-cz)*e;b.position.set(X,cy+(H(x,z)+.02-cy)*e+.24*Math.sin(Math.PI*e),Z);b.scale.setScalar(s);b.updateMatrix();
+    if(S.oran>0){S.oran=S.hedef=0;S.yaz();D.forEach(m=>m.kac(0))}g.visible=p>.80;g.scale.set(.35+.65*n,1,.35+.65*n)}
+   if(p>=1){g.scale.set(1,1,1);g.visible=true;S.bt=0}g.updateMatrix()}};g.updateMatrix();S.yaz();if(D.length&&oran>.3)D[0].kac(DEN);return S};
+// ---------------- isci dongusu: iki yandaki fidelerden kirar, koltugunun altinda biriktirir, salige bosaltir, basa doner
+// W.d: 0 kirar, 1 yurur, 2 bosaltir, 3 dolan saligi baglar, 4 salik basinda bekler
+export const isciKur=({H,tutL,yG,poz})=>{const L=tutL.L,acf=a=>Math.atan2(Math.sin(a),Math.cos(a)),don=(n,h,dt,v=5.5)=>{const f=acf(h-n.a);n.a+=Math.sign(f)*Math.min(Math.abs(f),v*dt*Math.min(1,.25+Math.abs(f)*2));return Math.abs(acf(h-n.a))},EL=2,YP=3;
+ return {
+  // S: salikDok + {x,z}; yol salikten iscinin yerine, oradan bir adim oteye uzanir. Yolun ustundeki fideler acilir
+  ekle(n,S,i){const l=Math.hypot(n.x-S.x,n.z-S.z),ux=(n.x-S.x)/l,uz=(n.z-S.z)/l,yr=d=>[S.x+ux*d,S.z+uz*d],P=[l-.35,l+.35,l+1.05].map(yr),B=yr(.90);
+   L.forEach((v,k)=>{const X=v[0]-S.x,Z=v[2]-S.z,t=X*ux+Z*uz,q=Math.abs(X*uz-Z*ux);if(t>.3&&t<l+1.35&&q<.37)tutL.gizli.add(k)});
+   const F=P.map(([x,z])=>[-1,1].map(g=>{let b=null,m=9;L.forEach((v,k)=>{if(tutL.gizli.has(k))return;const X=v[0]-x,Z=v[2]-z,u=Math.hypot(X,Z),q=(X*uz-Z*ux)*g;if(q>.2&&u<1.2&&Math.abs(u-.66)<m){m=Math.abs(u-.66);b=Math.atan2(X,Z)}});return b??Math.atan2(uz*g,-ux*g)}));
+   const m=desteYap(),y=new T.Mesh(yG,YE),s=n.k.ol.s;m.koy(s,0);n.k.bel.add(m);y.visible=false;y.receiveShadow=true;y.position.set(0,-.09,.02);y.rotation.z=-Math.PI/2;y.scale.setScalar(.8);n.k.K[8].add(y);
+   const w=i%3;[n.x,n.z]=P[w];n.y=H(n.x,n.z);n.k.kok.position.set(n.x,n.y,n.z);n.a=n.a0=F[w][0];m.kac(w*EL*YP);n.isc={d:0,t:(i*.77)%1.6*.5,s:w,j:0,n:w*EL*YP,al:0,v:0,P,B,F,S,m,y,s0:s}},
+  // on(x,z,n): onunde oyuncu, esek ya da baska isci var mi
+  gun(n,dt,on){const W=n.isc,git=([x,z])=>{const X=x-n.x,Z=z-n.z,d=Math.hypot(X,Z);if(d<.05){W.v=0;return true}const h=Math.atan2(X,Z),f=don(n,h,dt),v=f>.7||on(n.x+X/d*.5,n.z+Z/d*.5,n)?0:Math.min(1.12,.35+d*2.2)*(1-f*.8);W.v+=(v-W.v)*Math.min(1,dt*7);if(!v&&W.v<.12)W.v=0;const a=Math.min(d,W.v*dt);n.x+=X/d*a;n.z+=Z/d*a;n.y=H(n.x,n.z);n.k.kok.position.set(n.x,n.y,n.z);return false},bas=()=>{W.t=0;W.s=0;W.d=1;W.m.koy(W.s0,0)};
+   if(W.d===0){don(n,W.F[W.s][W.j],dt,4);W.v=0;W.t+=dt/2.1;if(W.t>.86&&!W.al){W.al=1;W.n+=YP;W.m.kac(W.n)}if(W.t>=1){W.t=W.al=0;if(++W.j>=EL){W.j=0;W.d=1;W.s++}}}
+   else if(W.d===1){const son=W.s>=W.P.length;if(git(son?W.B:W.P[W.s])){W.t=0;W.d=son?4:0}}
+   else if(W.d===4){W.v=0;don(n,Math.atan2(W.S.x-n.x,W.S.z-n.z),dt,4.5);if(!W.S.bt)W.d=2}
+   else if(W.d===2){W.v=0;const f=don(n,Math.atan2(W.S.x-n.x,W.S.z-n.z),dt,4.5);if(W.t>0||f<.25)W.t+=dt/2.0;W.m.koy(W.s0,desteW(W.t));if(W.t>.52&&W.n){W.S.dok(W.n);W.n=0;W.m.kac(0)}if(W.t>=1){if(W.S.hazir()){W.d=3;W.t=0}else bas()}}
+   else{W.v=0;don(n,Math.atan2(W.S.x-n.x,W.S.z-n.z),dt,4.5);W.t+=dt/5.4;W.S.bagla(Math.min(1,W.t));if(W.t>=1)bas()}
+   n.a0=n.a;return W.v},
+  // kon: 1 dinler, 2 el sallar. Konusurken isi birakir, destesi koltugunun altinda kalir
+  poz(n,dt,kon){const W=n.isc,k=n.k,f=W.n/DEN;W.y.visible=!kon&&W.d===0&&W.t>.44&&W.t<.86;if(kon){W.v=0;if(W.d===2&&W.n){W.t=0;W.m.koy(W.s0,0)}if(kon>1)poz.selam(k,n.t);else poz.dur(k,n.t);if(W.n)poz.koltuk(k,f)}else if(W.d===0)poz.binik(k,W.t,f);else if(W.d===2&&W.t>0)poz.bosalt(k,W.t);else if(W.d===3)poz.bagla(k,W.t,n.t);else{if(W.v>.1)poz.yuru(k,dt,W.v/n.olc);else poz.dur(k,n.t);if(W.n)poz.koltuk(k,f)}}}};
+export const desteW=p=>yum(.04,.34,p);
 // ---------------- binik
 // her fidenin dibinde 3 binik; oyuncuya yakin fideler ayri cizilir, kirilan yaprak eksilir
 export const binikKur=({sc,tutL,H,N=150})=>{const HD=[.115,.075,.150],A=[0,2.2,4.25],yG=(()=>{const o=kap();yaprakEk(o,(t,s)=>{const L=.66,b=1.45,e0=.62,e=e0-b*t,x=.012+L*(Math.sin(e0)-Math.sin(e))/b,y=L*(Math.cos(e)-Math.cos(e0))/b;return [x-Math.sin(e)*.035*s*s,y+.030*Math.abs(s)*Math.cos(e)*(1-t)+.012*Math.sin(t*9+s*2)*Math.abs(s),s*L*.29*(1-.06*t)]},7,.62,.98);return bitir(o)})();
