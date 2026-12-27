@@ -14,7 +14,7 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
     KE.oz=(k,d)=>{if(!s.g)return 0;const h=YR.keci[s.kac],v=Y.hayvan(k,h[0],h[1],4.6,d);if(!v)s.g=0;return v}},cik(){}},
   /* yarida kalinca keci kaybolmaz: oyuncunun arkasinda bekler */{yazi:'Bizinê bîne cem kerî',gir(){keciYanina()},hedef:()=>basi(kisi('sivan')),
    gun(dt,s){zil(KE,s,dt);const u=uz(KE.x,KE.z);KE.oz=(k,d)=>{const r=Math.hypot(P.x-k.x,P.z-k.z);if(r>30)return 0;return r>2.6?Y.hayvan(k,P.x,P.z,kis(r*.75,1.2,P.bin?7.5:5),d,2):0};if(u>70)keciYanina();else if(u>30&&(s.uT=(s.uT||0)-dt)<0){s.uT=14;uyari('Bizin li paş ma')}return Math.hypot(KE.x-SR[0].x,KE.z-SR[0].z)<13||Math.hypot(KE.x-kisi('sivan').x,KE.z-kisi('sivan').z)<8},cik(){keciBirak()}},
-  {kisi:'sivan',yazi:'Bi Şivan re biaxive',soz:[[0,'Destxweş, kuro! Te bizina min anî.'],[0,'Lê li vir binêre… Ev şopên gur in.'],[1,'Gur? Ewqas nêzîkî gund?'],[0,'Apo Silêman ji şopan fêm dike. Here cem wî.']]}]};
+  {kisi:'sivan',yazi:'Bi Şivan re biaxive',soz:[[0,'Destxweş, Qawreş! Te bizina min anî.'],[0,'Lê li vir binêre… Ev şopên gur in.'],[1,'Gur? Ewqas nêzîkî gund?'],[0,'Apo Silêman ji şopan fêm dike. Here cem wî.']]}]};
  // ---------------- 2. kurt izleri: Apo Sileman'la birlikte, dort durak
  const apo=()=>kisi('kal'),IY=YR.izYol,apoGun=(dt,s,h)=>{const n=apo();if(n.el>0){n.yv=0;return}const r=Math.hypot(P.x-n.x,P.z-n.z),q=Math.hypot(h[0]-n.x,h[1]-n.z);/* Apo onden gider, cok uzaklasirsan bekler */if(q>2.2&&(r<13||Math.hypot(P.x-h[0],P.z-h[1])<q))Y.yuru(n,h[0]+1.1,h[1]+.8,r<4?2.3:1.7,dt,1.4);else{n.yv=0;n.a0=Math.atan2(h[0]-n.x,h[1]-n.z)}};
  const durak=(i,yazi,el,soz)=>({yazi,don:1,gir(s){const n=apo();if(uz(n.x,n.z)>60||Math.hypot(n.x-IY[i][0],n.z-IY[i][1])>90){const q=IY[Math.max(0,i-1)];Y.tasi(n,q[0]+1.3,q[1]+1,0)}else Y.tasi(n,n.x,n.z,n.a)},hedef:()=>nok(...IY[i],1),el:s=>!s.ok&&!P.bin&&uz(...IY[i])<2.4?[el,()=>Y.yap(...IY[i],()=>{s.ok=1;s.kd=Y.konus(soz)},.9)]:null,gun(dt,s){apoGun(dt,s,IY[i])}});
@@ -25,25 +25,42 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
   {yazi:'Bi Apo re hilkişe jor',don:1,gir(s){Y.tasi(apo(),apo().x,apo().z,apo().a)},hedef:()=>nok(...IY[2],1.2),
    gun(dt,s){const h=IY[2],n=apo();if(!s.g){apoGun(dt,s,h);if(uz(...h)<7){s.g=.01;const q=YR.reis,k=KRT.goz(...q);s.k=k;n.el=0;Y.konus([[0,'kal','Hişş! Li wir binêre…',2.6]]);const [,p]=Y.pan(...q);ses()&&ses().kurtSes(1.1,.9,p)}return false}
     s.g+=dt;const q=YR.reis;n.yv=0;n.a0=Math.atan2(q[0]-n.x,q[1]-n.z);if(s.g>3.2&&!s.b){s.b=1;Y.konus([[1,'','Wey… Çi qas mezin e!',2.4],[0,'kal','Ew reîsê wan e. Tu jê re bibî dîwar, ew ê vegere.',4]])}if(s.g>6.5||uz(...q)<13)KRT.gozBit();return s.g>10.5},cik(){KRT.gozBit()}},
-  {kisi:'kal',yazi:'Bi Apo Silêman re biaxive',gir(){Y.tasi(apo(),apo().x,apo().z,apo().a)},soz:[[1,'Apo, em ê çi bikin?'],[0,'Axilek divê, kuro. Dîwar, êgir û çend dil.'],[0,'Lê axil bi destekî nayê avakirin.'],[0,'Îşev cîranan li ber êgir kom bike. Ez ê çîrokekê bêjim.']]}]};
- // ---------------- 3. dengbej aksami
+  {kisi:'kal',yazi:'Bi Apo Silêman re biaxive',gir(){Y.tasi(apo(),apo().x,apo().z,apo().a)},soz:[[1,'Apo, em ê çi bikin?'],[0,'Axilek divê, Qawreş. Dîwar, êgir û çend dil.'],[0,'Lê axil bi destekî nayê avakirin.'],[0,'Îşev cîranan li ber êgir kom bike. Ez ê çîrokekê bêjim.']]}]};
+ // ---------------- 3. ates basinda Sahmaran masali
  const OT=YR.oturma,F=()=>AGL.ates[0],yuzu=(x,z)=>Math.atan2(F().x-x,F().z-z),DN=[['kal',0],['g1',1],['sor',2],['bibi',3],['sivan',4]];
  const meclis=()=>{for(const [ad,i] of DN){const [x,z]=OT[i];Y.tasi(kisi(ad),x,z,yuzu(x,z),true)}AGL.atesKoy(0,2,0)},
   oturt=()=>{const [x,z]=OT[5];P.otur={t:0,kev:1,b:1e9,x:x-Math.sin(yuzu(x,z))*.1,z:z-Math.cos(yuzu(x,z))*.1,y:H(x,z),ky:H(x,z),h:.27};P.x=x;P.z=z;P.y=H(x,z);P.yon=yuzu(x,z);P.hiz=0;P.vy=0;o.bakKoy(P.yon);ses()&&ses().kopar()};
- // turku surerken kalkan yeniden oturabilir
+ // masal surerken kalkan yeniden oturabilir
  Y.yerine=()=>!P.otur&&uz(...OT[5])<1.9?['Li ber êgir rûne',oturt]:null;
- // sarki sozleri: [saniye, satir, satir]
- const SOZ=[[3,'Ey lo lo… Hevalno, guh bidin min,'],[7,'ez ê çîroka Cizîra Botan bêjim,'],[12,'çîroka mala ku ji bo hevalekî şewitî.'],[20,'Agir ket malê, lo','mal çû, heval ma, lo'],[28.5,'Dûman çû ezman, lo','nav ma li Botan, lo'],[37,'Mîrê Botan çû nêçîrê,','Cizîr ma bêdeng, lo'],[45,'Mem û Zîn li baxê Mîr in,','dil bi dil, deng bi deng'],[53,'Ji nişka ve siwar hatin,','Mîr vegeriya mal'],[61.5,'Zîn xwe veşart bin ebayê,','Mem ma bê deng, bê hal'],[70,'Agir ket malê, lo','mal çû, heval ma, lo'],[78.5,'Dûman çû ezman, lo','nav ma li Botan, lo'],[87,'Tacdîn dît û tiştek negot,','berê xwe da malê'],[95.5,'Bi destê xwe agir berda','dîwan û dergehê'],[104,'Mîr û siwar tev de bezîn,','ber bi êgir ve çûn'],[112,'Zîn derket û xwe xelas kir,','her du jî rizgar bûn'],[121,'Ax lê lê… Kevir dîsa têne danîn,','dîwar dîsa bilind dibin,'],[128,'lê hevalê ku çû,','tu carî nayê.'],[134,'Agir ket malê, lo','mal çû, heval ma, lo'],[142.5,'Dûman çû ezman, lo','nav ma li Botan, lo'],[151]];
- let sozE=null;const sozY=q=>{if(!sozE){sozE=document.createElement('div');sozE.id='sozC';document.getElementById('hud').append(sozE);const st=document.createElement('style');st.textContent='#sozC{position:absolute;left:0;right:0;bottom:clamp(84px,19vh,170px);margin-inline:auto;width:max-content;max-width:min(92vw,900px);text-align:center;font:400 clamp(21px,2.6vw,34px)/1.3 var(--bas);color:#ffe9c4;text-shadow:0 2px 10px #000c,0 0 2px #000;transition:opacity .5s;pointer-events:none;white-space:pre-line}@media(max-height:480px){#sozC{bottom:64px}}';document.head.append(st)}const y=q?q.join('\n'):'';if(sozE.y===y)return;sozE.y=y;sozE.style.opacity=0;setTimeout(()=>{if(sozE.y!==y)return;sozE.textContent=y;sozE.style.opacity=y?1:0},y?260:0)};
+ // Apo Sileman'in anlattigi: Sahmaran. [kim, soz, saniye, olay]
+ const CR=[['kal','Guh bidin min. Îşev ez ê çîroka Şahmaranê bêjim.',3.6],
+  ['kal','Xortekî feqîr hebû, navê wî Cemşab. Hevalên wî ew di bîreke kûr de hiştin û çûn.',5.2],
+  ['kal','Di binê bîrê de ronahiyek dît. Kevirek rakir… û ket nav hezar maran.',5],
+  ['bibi','Ya Xwedê!',1.8],
+  ['kal','Di nav wan de yek hebû: serê wê jin, laşê wê mar. Şahmaran, şaha maran.',5],
+  ['kal','Wê ew nekuşt. Hingiv da wî, got: «Here mala xwe. Lê cihê min ji kesî re nebêje.»',5.4],
+  ['g1','Got, an negot?',2],
+  ['kal','Bi salan negot. Lê paşa nexweş ket. Wezîr got: «Dermanê te goştê Şahmaranê ye.»',5.2],
+  ['kal','Kî Şahmaran dîtibe, pişta wî bi pûlan dibiriqe. Wezîr her kes şand hemamê…',5],
+  ['sor','Û pişta Cemşab biriqî!',2.4],
+  ['kal','Erê. Şahmaran anîn. Wê bi dizî jê re got: «Ava pêşî bide wezîr, ya duyem tu vexwe.»',5.4],
+  ['kal','Wezîr vexwar û mir. Cemşab vexwar, zimanê hemû giya û ajalan fêm kir.',4.8],
+  ['kal','Lê mar hîn nizanin ku şaha wan miriye. Roja ku bizanibin…',4.6,1],
+  ['sor','Ev… ev çi deng bû?',2.4],
+  ['kal','Bêdeng bin. Ev ne mar e. Ev gur in, û nêzîk in.',4]];
+ let sozE=null;const sozY=q=>{if(!sozE){sozE=document.createElement('div');sozE.id='sozC';document.getElementById('hud').append(sozE);const st=document.createElement('style');st.textContent='#sozC{position:absolute;left:0;right:0;bottom:clamp(84px,19vh,170px);margin-inline:auto;width:max-content;max-width:min(92vw,900px);text-align:center;font:400 clamp(21px,2.6vw,34px)/1.3 var(--bas);color:#ffe9c4;text-shadow:0 2px 10px #000c,0 0 2px #000;transition:opacity .5s;pointer-events:none;white-space:pre-line}@media(max-height:480px){#sozC{bottom:64px}}';document.head.append(st)}const y=q?o.adla(q.join('\n')):'';if(sozE.y===y)return;sozE.y=y;sozE.style.opacity=0;setTimeout(()=>{if(sozE.y!==y)return;sozE.textContent=y;sozE.style.opacity=y?1:0},y?260:0)};
  Y.sozY=sozY;Y.meclis=meclis;Y.oturt=oturt;Y.otYer=OT[5];
- const B3={kod:'c3',ad:'Şeva dengbêjan',xp:60,saat:[17.2,18.4],vakit:'Ber êvarê',adim:[
-  {kisiler:['g1','sor','bibi'],saat:[17,18.4],yazi:s=>`Gazî cîranan bike <i>${s.kt?s.kt.size:0}/3</i>`,sozler:{g1:[[1,'Serhat, îşev were ber êgir!'],[0,'Dengbêjî heye? Ez ê bêm!']],sor:[[1,'Mihammet, îşev em li ber êgir kom dibin.'],[0,'Baş e, ez ê çayê bînim.']],bibi:[[1,'Bibi, îşev Apo Silêman çîrokan dibêje.'],[0,'Ax, ew deng… Ez ê bêm, berxê min.']]}},
-  {yazi:'Li rojhilatê gund, here ber êgir',gir(){AGL.atesKoy(0,1);const m=ses()&&ses().muzik;m&&m.hazirla('t1')},hedef:()=>nok(F().x,F().z,1.4),gun:()=>uz(F().x,F().z)<13},
-  {yazi:'Li ber êgir rûne',karart:'Şev',don:1,saat:[20.6,21.6],gir(){if(P.bin)o.inDir();meclis();const a=yuzu(...OT[5]);o.koyB(OT[5][0]-Math.sin(a)*2.6,OT[5][1]-Math.cos(a)*2.6,a);const m=ses()&&ses().muzik;m&&m.hazirla('t1')},hedef:()=>nok(...OT[5],1),el:()=>uz(...OT[5])<1.9?['Li ber êgir rûne',()=>{oturt();Y.ileri()}]:null},
-  {yazi:'Guh bide dengbêj',don:1,saat:[20.6,22.5],gir(s){meclis();if(!P.otur)oturt();s.b=Y.konus([[0,'kal','Guh bidin min, hevalno. Ev çîrok ya Tacdîn e.',3.8],[0,'kal','Carekê gur jî, neyar jî hatin; heval man.',3.6]],.6);s.g=-1},hedef:()=>null,
-   el:s=>s.g>12?['Dawî lê bîne',()=>{Y.ileri()}]:Y.yerine(),
-   gun(dt,s){const m=ses()&&ses().muzik;if(s.t<s.b)return false;if(!s.c){s.c=1;s.g=0;m&&m.vur('t1')}s.g+=dt;const q=m&&m.simdi(),t=q&&q[0]==='t1'?(s.g=q[1]):s.g;let i=-1;while(i+1<SOZ.length&&SOZ[i+1][0]<=t)i++;sozY(i>=0?SOZ[i].slice(1):null);kisi('kal').t+=dt*.8;return t>153},cik(){sozY(null);const m=ses()&&ses().muzik,q=m&&m.simdi();if(q&&q[0]==='t1')m.kes();if(P.otur&&P.otur.kev)o.kalk()}},
-  {kisi:'kal',don:2,yazi:'Bi Apo Silêman re biaxive',saat:[20.6,23],soz:[[1,'Destê te xweş be, Apo. Dilê min şewitî.'],[0,'Gur jî wisa ne, kuro. Ji êgir ditirsin, ji dengê civatê ditirsin.'],[0,'Sibê dest bi axilê bikin. Em hemû bi te re ne.']],sonra(){Y.karart('Sibeha din',()=>{Y.geriHepsi();AGL.atesKoy(0,1);Y.ileri()},2);return true}}]};
+ const B3={kod:'c3',ad:'Çîroka Şahmaranê',xp:60,saat:[17.2,18.4],vakit:'Ber êvarê',adim:[
+  {kisiler:['g1','sor','bibi'],saat:[17,18.4],yazi:s=>`Gazî cîranan bike <i>${s.kt?s.kt.size:0}/3</i>`,sozler:{g1:[[1,'Serhat, îşev were ber êgir!'],[0,'Çîrok heye? Ez ê bêm!']],sor:[[1,'Mihammet, îşev em li ber êgir kom dibin.'],[0,'Baş e, ez ê çayê bînim.']],bibi:[[1,'Bibi, îşev Apo Silêman çîrokan dibêje.'],[0,'Ax, ew deng… Ez ê bêm, berxê min.']]}},
+  {yazi:'Li rojhilatê gund, here ber êgir',gir(){AGL.atesKoy(0,1);const m=ses()&&ses().muzik;m&&m.hazirla('g1')},hedef:()=>nok(F().x,F().z,1.4),gun:()=>uz(F().x,F().z)<13},
+  {yazi:'Li ber êgir rûne',karart:'Şev',don:1,saat:[20.6,21.6],gir(){if(P.bin)o.inDir();meclis();const a=yuzu(...OT[5]);o.koyB(OT[5][0]-Math.sin(a)*2.6,OT[5][1]-Math.cos(a)*2.6,a);const m=ses()&&ses().muzik;m&&m.hazirla('g1')},hedef:()=>nok(...OT[5],1),el:()=>uz(...OT[5])<1.9?['Li ber êgir rûne',()=>{oturt();Y.ileri()}]:null},
+  // E sonraki soze gecer; masalin sonunda gercek kurtlar ulur, ates sinip yeniden parlar
+  {yazi:'Guh bide çîrokê',don:1,saat:[20.6,22.5],gir(s){meclis();if(!P.otur)oturt();s.i=-1;s.v=.7;const m=ses()&&ses().muzik;m&&m.vur('g1')},hedef:()=>null,
+   el:s=>Y.yerine()||(s.i>=0&&s.i<CR.length&&s.v>.3&&s.v<CR[s.i][2]-.9?['Paşê çi bû?',()=>{s.v=0}]:null),
+   gun(dt,s){kisi('kal').t+=dt*.8;if((s.v-=dt)>0)return false;if(++s.i>=CR.length)return true;const [kim,y,sn,ol]=CR[s.i];Y.konus([[0,kim,y,sn]]);s.v=sn+.15;
+    if(ol){const q=ses();s.v+=2.2;if(q){q.muzik&&q.muzik.kes();q.kurtSes(1.3,1,.75);setTimeout(()=>q.kurtSes(.9,.94,-.6),1500)}}
+    if(s.i===8){const m=ses()&&ses().muzik;m&&m.vur('g2')}return false},cik(){if(P.otur&&P.otur.kev)o.kalk()}},
+  {kisi:'kal',don:2,yazi:'Bi Apo Silêman re biaxive',saat:[20.6,23],soz:[[1,'Ew ber bi pezê me ve tên, Apo?'],[0,'Erê, Qawreş. Lê gur ji êgir û ji dengê civatê ditirsin.'],[0,'Sibê dest bi axilê bikin. Em hemû bi te re ne.']],sonra(){Y.karart('Sibeha din',()=>{Y.geriHepsi();AGL.atesKoy(0,1);Y.ileri()},2);return true}}]};
  // ---------------- 4. agili kur: direkler ve taslar esekle, sonra bezli ip
  const DP=[1,4,8,12].map(i=>[AGL.DR[i][0],AGL.DR[i][2]]),HK=()=>kisi('hesen'),esekYak=r=>Math.hypot(E.x-P.x,E.z-P.z)<r,kapi=AGL.kapiY(),bosalt=()=>uz(AGL.x,AGL.z)<15;
  const cak=(n,yazi,el,yer,bit,ses_,as=0)=>({yazi:s=>`${yazi} <i>${s.n||0}/${n}</i>`,gir(s){AGL.kur(as,1);s.n=0;s.v=0},hedef(s){const q=yer(s.n);return q&&nok(q[0],q[1],1.4)},el(s){const q=yer(s.n);return q&&!s.v&&!P.bin&&uz(q[0],q[1])<2?[el,()=>{s.v=.01;s.q=q;s.vn=0}]:null},

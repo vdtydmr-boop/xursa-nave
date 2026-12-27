@@ -182,7 +182,9 @@ const balAk=()=>bal.find(b=>b.ag&&b.t<b.s),balVar=()=>bal.some(b=>b.ser!==1&&(b.
  balSira=dt=>{const a=balAk();let y=null;for(let i=bal.length-1;i>=0;i--){const b=bal[i];if(b.ag)continue;b.t+=dt;if(b.t<0)continue;if(b.ser===1&&(a||balVar()||gbE||uyariT>.6)||b.t>14){b.e.remove();bal.splice(i,1);continue}if(!y||b.t>y.t)y=b}
   if(!y)return;if(a){a.s=Math.min(a.s,a.ser===1?a.t+.2:Math.max(a.t+.2,1+a.uz*.05));return}
   const k=y.kim;y.ag=1;y.t=0;if(y.ser===2&&k!==P&&Math.hypot(k.x-P.x,k.z-P.z)<16)kbAc(k,y.s);(k===P?O:k.k).kon=Math.min(y.s-.3,.5+y.uz*.062)};
-const soyle=(kim,yazi,sn=3.2,bek=0,ser=0)=>{const e=document.createElement('div');e.className='bal'+(kim===P?' ben':'');if(ADLAR[kim.ad])e.append(Object.assign(document.createElement('small'),{textContent:ADLAR[kim.ad]}));e.append(yazi);e.hidden=true;$('hud').append(e);bal.push({kim,e,t:-bek,s:sn,uz:yazi.length,ser})};
+// konusmalarda Qawreş yerine oyuncunun kendi adi soylenir (hesap adi ya da menude yazilan ad)
+const adla=y=>{let a='';try{a=String(window.GEC&&GEC.hsAd||localStorage.getItem('xursa-nav')||'').trim().slice(0,16)}catch{}return a?y.replace(/Qawreş/g,()=>a[0].toUpperCase()+a.slice(1)):y};
+const soyle=(kim,yazi,sn=3.2,bek=0,ser=0)=>{yazi=adla(yazi);const e=document.createElement('div');e.className='bal'+(kim===P?' ben':'');if(ADLAR[kim.ad])e.append(Object.assign(document.createElement('small'),{textContent:ADLAR[kim.ad]}));e.append(yazi);e.hidden=true;$('hud').append(e);bal.push({kim,e,t:-bek,s:sn,uz:yazi.length,ser})};
 const uyS=[],uyZ={},uyari=y=>{if(uyS.some(q=>q[0]===y)||zm-(uyZ[y]??-99)<9)return;if(uyS.length>1)uyS.shift();uyS.push([y,zm])},uySira=()=>{while(uyS.length&&zm-uyS[0][1]>9)uyS.shift();if(!uyS.length||uyariT>-.3||gbE||gbI||balVar())return;uyariT=2.8;{const y=uyS.shift()[0];uyZ[y]=zm;$('uyari').textContent=y}$('uyari').classList.add('v')};let gbE=null,gbI=0,gbT=0;
 const boh=()=>EB.filter(b=>b.visible).length;
 // gidilen yer: hikayenin basinda Elipasa, donuste Xursa Nave
@@ -651,7 +653,7 @@ await kabart(sc,D.TX,n=>window.VARLIK?window.VARLIK[n]:'v/'+n);boy();addEventLis
 hafiflet(sc);if(window.GEC)await GEC.hazir({sc,cam,rt1});O.goster(true);yakinla(P.x,P.z);esekDuz(1);kamera(0);poz.dur(O,0);O.uygula(1,50);O.kok.position.set(P.x,P.y,P.z);O.kok.rotation.y=P.yon;sc.updateMatrixWorld(true);isitHep();dokuYukle();golgeTasi(gx+3,gz+14);$('bar').style.width='96%';await new Promise(r=>setTimeout(r,30));hepsi();ciz();erkY();
 $('bar').style.width='100%';if(!window.GEC){$('yuk').hidden=true;$('menu').hidden=false}
 // ---------------- hikaye: kurtlar ve agil
-CRK=cirokKur({sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,CAN,GP,SLH,AGL,MSL,KUC,cam,gecer:kurtGec,poz,O:()=>O,ses:()=>ses,yerler:YER,bakY:()=>bakY,bakKoy:a=>{bakY=a;bakX=-.10},serbest:()=>gorevKod()==='son',saat:()=>ZMN.saat,yaz:()=>erkY(),yeni:()=>gorevYeni(),baslik:()=>gorevBas(),
+CRK=cirokKur({adla,sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,CAN,GP,SLH,AGL,MSL,KUC,cam,gecer:kurtGec,poz,O:()=>O,ses:()=>ses,yerler:YER,bakY:()=>bakY,bakKoy:a=>{bakY=a;bakX=-.10},serbest:()=>gorevKod()==='son',saat:()=>ZMN.saat,yaz:()=>erkY(),yeni:()=>gorevYeni(),baslik:()=>gorevBas(),
  evden:n=>{if(EVDE.has(n)){EVDE.delete(n);n.x-=evK}},hepsiYerine:()=>{evT=0;evZ=true},suruAgil,koyB:(x,z,a)=>koyB(x,z,a),inDir:()=>{in_();if(P.bin){P.bin=false}},kalk:()=>kevKalk(),gopalVer:()=>{P.gopal=true;GP.gz()}});
 window.OYUN={get CRK(){return CRK},AGL,MSL,KUC,zil:()=>ses,PVP,KRT,DVS,ILR,SLH,uzk:()=>UZK,hvl:HVL,/* yonetici: giysi ve sopa */giyDeg:()=>giyDeg(),sort:()=>sortlu,sopaVer:()=>{P.gopal=true;GP.gz()},KPK,CAN,bayil,rb:{cit,DL,DLk,avluda,evIci,engel:D.engel,yakinla,YN,yol2,AV,KM2},
  MEY,HLF,DKN,GOLC,yer,gopal:GP,MGS,/* deneme: yalniz yurume adimi */adim1:dt=>{yakinla(P.x,P.z);P.bin?(binek(dt),esekDuz(dt)):yaya(dt)},duvarda,DL,DLk,cit,eDv,TAS,tasY,eGetir,cagir,vv,BK:DV.BK,

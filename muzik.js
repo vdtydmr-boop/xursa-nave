@@ -2,7 +2,7 @@
 // koy: sakin. esekte: yavas baslar, kosunca tirmanir, dorukta hepsi birlikte, sonra iner. aksam ve gece: agir ve seyrek. vur(): is bitince ya da gole atlayinca kisa bolum
 import {cozum} from './sesler.js';
 // bolumun suresi; dosyada sonra 2.6 sn sonme gelir, sonraki bolum onun ustune baslar
-const UZ={k1:8.6,k2:8.04,k3:7.92,k4:7.92,k5:7.92,k6:8.28,k7:8.04,k8:8.16,k9:9.24,y1:6.96,y2:6.96,y3:6.96,y4:6.96,y5:6.96,y6:6.96,y7:6.96,y8:7.3776,y9:7.308,a1:9.6,a2:9.6,g1:13.5,g2:9.36,z1:5.05,z2:16.26,/* Tacdin'in yanan evi: ates basi */t1:154},PAY=.04;
+const UZ={k1:8.6,k2:8.04,k3:7.92,k4:7.92,k5:7.92,k6:8.28,k7:8.04,k8:8.16,k9:9.24,y1:6.96,y2:6.96,y3:6.96,y4:6.96,y5:6.96,y6:6.96,y7:6.96,y8:7.3776,y9:7.308,a1:9.6,a2:9.6,g1:13.5,g2:9.36,z1:5.05,z2:16.26},PAY=.04;
 const R=(a,b)=>a+(b-a)*Math.random(),sec=A=>A[Math.floor(Math.random()*A.length)];
 export const muzikKur=(C,cik)=>{const ana=C.createGain(),kis=C.createGain();ana.gain.value=1;kis.gain.value=1;kis.connect(ana).connect(cik);
  const H=new Map(),al=ad=>{let o=H.get(ad);if(o){H.delete(ad);H.set(ad,o);return o}o={b:null,p:null};o.p=cozum(C,'mz_'+ad+'.mp3').then(b=>{o.b=b}).catch(()=>{o.hata=1;setTimeout(()=>H.delete(ad),2e4)});H.set(ad,o);/* acilmis ses cok yer kaplar: en cok 5 bolum tutulur */if(H.size>5)H.delete(H.keys().next().value);return o};
