@@ -4,6 +4,8 @@ export const YER={sivan:[190.2,-352.2,-.3],
  // kecinin saklandigi yer ve urkunce kactigi iki yer; keciYol: aramaya baslanacak yol kenari
  keci:[[396,58],[390,47],[401,68]],keciYol:[383,62],
  izYol:[[449,-133],[452,-166],[455,-198]],reis:[452,-236],
+ // yavru kopegin koku izi: Bibi'nin oradan agila, sokaklardan (rota.js ile bir kez hesaplandi)
+ kopekYol:[[-55.3,-297.5],[-55.8,-294.8],[-54.8,-292.8],[-53.5,-292.1],[-49.4,-292.7],[-48.3,-294.3],[-48,-300.3],[-33.3,-313.7],[-31.6,-314.5],[-11.1,-314],[-4.8,-312.2],[.3,-311.7],[3.3,-314.2],[10.7,-316.9],[24.1,-316.6],[25.7,-318.6],[28.1,-329],[30.5,-330.5],[70,-328.1],[113.9,-325.5],[117.1,-323.7],[138.9,-302.4],[139.8,-301.7],[141.8,-301.5],[166.7,-319.1],[191.3,-342.3],[193.1,-345.4]],
  tasY:[246,-357],kuzu:[334,-372],reis2:[320,-368],
  oturma:[0,1,2,3,4,5].map(i=>{const a=-2.2+i*1.047;return [ATES[0][0]+Math.sin(a)*2.3,ATES[0][1]+Math.cos(a)*2.3]})};
 // izler: noktalar arasinda dort ayakli yuruyus; durak basinda kume

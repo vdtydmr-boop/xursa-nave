@@ -39,6 +39,7 @@ Yapma:
 | Harita ve yol tarifi | `harita.js` `rota.js` |
 | Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `gopal.js` `silah.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
+| Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` |
 | Gün ve gece | `zaman.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `sohbet.js` `kurt-ag.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` `notcu.js` |
 | Telefon | `dokun.js` |

@@ -6,8 +6,11 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
   {kisi:'v3',yazi:'Ji bo kûçikekî here cem Xoce',soz:[[1,'Xoce, axila me çêbû. Lê parêzvan tune.'],[0,'Kûçikên min dilêr in, te bi çavên xwe dît!'],[0,'Va ye çêlikek. Bav û kalên wî bi guran re şer kirine.'],[0,'Nan bidê, dengê xwe nîşan bidê. Ew ê te bernede.']],sonra(){KUC.koy(1);KUC.x=xoce().x+1.4;KUC.z=xoce().z+1;KUC.yanina();KUC.havla(.8)}},
   {kisi:'bibi',yazi:'Ji Bibi nan bixwaze',don:0,gir(){KUC.koy(1)},soz:[[1,'Bibi, ji bo vî çêlikî nan heye?'],[0,'Wey, çi qas şirîn e! Nanê germ û mast heye.'],[0,'Bila bixwe û mezin bibe.']]},
   besle('Nan bide çêlikê','Nan bide çêlikê',()=>{uyari('Çêlik ji te hez kir');KUC.havla(.8);s5()}),
-  {yazi:'Çêlik tiştek bihîst! Li pey wî here',don:2,gir(s){KUC.koy(1);s.h=[kapi[0]+3,kapi[1]-2,.7];soyle(P,'Çi bû? Te çi bihîst?',2.4,.6);KUC.havla(1)},hedef:()=>nok(KUC.x,KUC.z,1),
-   gun(dt,s){/* yavru onden kosar, uzaklasinca durup havlar */const u=uz(KUC.x,KUC.z),v=Math.hypot(KUC.x-s.h[0],KUC.z-s.h[1])<2.4;KUC.hedef=u<16||v?s.h:[KUC.x,KUC.z,.7];if((s.hT=(s.hT||1)-dt)<0){s.hT=1.6+Math.random()*2;KUC.havla(.9)}return v&&u<7},cik(){KUC.hedef=null}},
+  {yazi:'Çêlik tiştek bihîst! Li pey wî here',don:2,gir(s){KUC.koy(1);let m=1e9;YR.kopekYol.forEach((q,i)=>{const u=Math.hypot(q[0]-KUC.x,q[1]-KUC.z);if(u<m){m=u;s.i=i}});s.dT=0;soyle(P,'Çi bû? Te çi bihîst?',2.4,.6);KUC.havla(1)},hedef:()=>nok(KUC.x,KUC.z,1),
+   gun(dt,s){/* yavru yolu izler, uzaklasinca durup havlar */const L=YR.kopekYol,u=uz(KUC.x,KUC.z),q=L[s.i],d=Math.hypot(KUC.x-q[0],KUC.z-q[1]),bit=s.i===L.length-1;if(d<1.6&&!bit){s.i++;s.dT=0}const v=bit&&d<2,yur=u<16&&!v;KUC.hedef=yur?[q[0],q[1],.4]:[KUC.x,KUC.z,.7];
+    // bir yere takilirsa sonraki noktaya gecer
+    if(yur&&KUC.hiz<.6?(s.dT+=dt)>2.5:(s.dT=0)){s.dT=0;KUC.x=q[0];KUC.z=q[1]}
+    if((s.hT=(s.hT||1)-dt)<0){s.hT=1.6+Math.random()*2;KUC.havla(.9)}return v&&u<7},cik(){KUC.hedef=null}},
   {kisi:'sivan',yazi:'Bi Şivan re biaxive',don:3,gir(){KUC.koy(1)},soz:[[1,'Şivano, çêlik ber bi çiyê ve direye.'],[0,'Bêhna guran hatiye wî. Ew nêzîk in.'],[0,'Aferîn jê re! Çend hefteyên din ew ê mezin bibe.']],sonra(){Y.karart('Kûçik mezin dibe…',()=>{KUC.koy(2);KUC.yanina();Y.ileri()},2.6);return true}}]};
  const s5=()=>Y.ileri();
  // ---------------- 6. kurt gecesi: uc dalga. Kurt duvara gelir, hirlar, atlarsa suru urker. Pay bitince suru dagilir, dalga yeniden baslar
@@ -26,8 +29,8 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
    hedef(){const f=enSonuk();return f?nok(f.x,f.z,1.2):null},el:s=>atesEl(s,62),
    gun(dt,s){for(const f of AGL.ates)if(f.yan&&(f.sur-=dt)<=0){AGL.atesKoy(f.i,1);uyari('Êgirek vemirî!')}
     if(P.bay)return false;if(G.pay<=0){G.pay=60;G.f=0;G.ara=7;KRT.kac();soyle(kisi('sivan'),'Pez belav bû! Em wan dîsa kom bikin!',3);Y.karart('Kerî dîsa kom dibe…',()=>{KRT.bit();P.kov=false;o.suruAgil(true);AGL.ates.forEach((_,i)=>AGL.atesKoy(i,2,90))},2);return false}
-    if(!G.f){if((G.ara-=dt)<=0){if(dalga()){G.f=1;G.t=0;o.yaz()}else G.ara=2}return false}
-    G.t+=dt;if(!KRT.f){G.f=0;G.d++;G.ara=11;if(G.d<3){Y.konus(G.d===1?[[0,'sivan','Ew çûn… lê reîs hîn li derve ye.',3]]:[[1,'','Gelek man, Şivano?',2],[0,'sivan','Careke din. Ya dijwar ev e!',2.8]],.8);o.yaz()}}return G.d>=3&&G.ara<8},
+    if(!G.f){if(G.d>=3)return (G.ara-=dt)<8;if((G.ara-=dt)<=0){if(dalga()){G.f=1;G.t=0;o.yaz()}else G.ara=2}return false}
+    G.t+=dt;if(!KRT.f){G.f=0;G.d++;G.ara=11;if(G.d<3){Y.konus(G.d===1?[[0,'sivan','Ew çûn… lê reîs hîn li derve ye.',3]]:[[1,'','Gelek man, Şivano?',2],[0,'sivan','Careke din. Ya dijwar ev e!',2.8]],.8);o.yaz()}}return false},
    bayil(){Y.karart('…',()=>{P.kov=false;KRT.bit();CAN.dol();const f=AGL.ates[0];o.koyB(f.x+2,f.z+1,0);G.f=0;G.ara=6;G.pay=Math.max(50,G.pay);AGL.ates.forEach((_,i)=>AGL.atesKoy(i,2,100));soyle(kisi('sivan'),'Rabe, kuro! Hîn şev neqediyaye.',3,1.2)},2);return true},cik(){for(const k of PEZ())k.hz=0;if(KRT.f)KRT.kac()}},
   {kisi:'sivan',yazi:'Bi Şivan re biaxive',karart:'Berbang',don:2,saat:[5.6,6.4],gir(){AGL.ates.forEach((_,i)=>AGL.atesKoy(i,1));kuzuKoy(true)},soz:[[0,'Berbang e! Me kir, kuro, me kir!'],[1,'Hemû pez li vir in?'],[0,'Bisekine… Yek, du… Berxikek kêm e!']]}]};
  // ---------------- 7. safakta kayip kuzu
@@ -49,7 +52,7 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  const B8={kod:'c8',ad:'Çîroka te',xp:120,saat:[20.6,22.5],vakit:'Şev',adim:[
   {yazi:'Êvarê here ber êgir',gir(){},hedef:()=>nok(AGL.ates[0].x,AGL.ates[0].z,1.4),gun:()=>uz(AGL.ates[0].x,AGL.ates[0].z)<12},
   {yazi:'Li ber êgir rûne',don:0,saat:[20.6,21.8],gir(){if(P.bin)o.inDir();Y.meclis();const [x,z]=Y.otYer,f=AGL.ates[0],a=Math.atan2(f.x-x,f.z-z);o.koyB(x-Math.sin(a)*2.6,z-Math.cos(a)*2.6,a)},hedef:()=>nok(...Y.otYer,1),el:()=>uz(...Y.otYer)<1.9?['Li ber êgir rûne',()=>{Y.oturt();Y.ileri()}]:null},
-  {yazi:'Guh bide çîroka xwe',don:0,saat:[20.6,23],gir(s){Y.meclis();if(!P.otur)Y.oturt();s.b=Y.konus([[0,'kal','Îşev ez çîroka Tacdîn nabêjim.',3],[0,'kal','Îşev çîroka te ye, kuro.',3]],.6)},hedef:()=>null,
+  {yazi:'Guh bide çîroka xwe',don:0,saat:[20.6,23],gir(s){Y.meclis();if(!P.otur)Y.oturt();s.b=Y.konus([[0,'kal','Îşev ez çîroka Tacdîn nabêjim.',3],[0,'kal','Îşev çîroka te ye, kuro.',3]],.6)},hedef:()=>null,el:()=>Y.yerine(),
    gun(dt,s){if(s.t<s.b)return false;const m=ses()&&ses().muzik;if(!s.c){s.c=1;s.g=0;m&&m.vur('a1')}s.g+=dt;if(s.g>9.4&&!s.c2){s.c2=1;m&&m.vur('g1')}if(s.g>22.7&&!s.c3){s.c3=1;m&&m.vur('a2')}if(s.g>32.2&&!s.c4){s.c4=1;m&&m.vur('g1')}if(s.g>45.500&&!s.c5){s.c5=1;m&&m.vur('a1')}let i=-1;while(i+1<TU.length&&TU[i+1][0]<=s.g)i++;Y.sozY(i>=0?TU[i].slice(1):null);if(s.g>61&&!s.c6){s.c6=1;s.bt=Y.konus([[0,'sivan','Bijî, kuro!',2],[0,'g1','Bijî parêzvanê gund!',2.4],[0,'bibi','Xwedê te ji me re bihêle, berxê min.',3.2]],.2);s.g0=s.g}return s.c6&&s.g>s.g0+s.bt},cik(){Y.sozY(null);if(P.otur&&P.otur.kev)o.kalk()}}],
   son(){ILR.esyaKoy('parez',1);Y.geriHepsi();AGL.atesKoy(0,1);uyari('Êdî tu parêzvanê Xursa Navê yî!')}};
  return [B5,B6,B7,B8]};
