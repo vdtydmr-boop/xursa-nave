@@ -295,7 +295,7 @@ const cagir=()=>{if(GP.mesgul||P.bin||ilk&&ilk<3||P.kov)return;if(E.bag){if(avlu
 addEventListener('keydown',e=>{if(!oyun)return;if(yolEl&&(e.code==='Enter'||e.code==='NumpadEnter')){e.preventDefault();yolGit();return}if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.repeat)return;tus[e.code]=true;const k=(e.key||'').toLowerCase();if(k==='e')kullan();if(k==='v'||k==='c')gozT=!gozT;if(k==='r')geri();if(k==='f')cagir();if(e.code==='Space'&&P.bin&&ses)ses.zirin();if(k==='m'){sessiz=!sessiz;ses&&ses.sus(sessiz);$('sesI').textContent=sessiz?'Deng: girtî':'Deng: vekirî'}if(k==='p'||e.code==='Escape'&&!bitti)dur()});
 addEventListener('keyup',e=>{tus[e.code]=false});addEventListener('blur',()=>{for(const k in tus)tus[k]=false});
 let kilit=false,cek=false;const bak=(dx,dy)=>{if(SIS.aktif()||kbVar())return;if(Math.abs(dx)+Math.abs(dy)>2)kbBirak();if(Math.abs(dx)+Math.abs(dy)>1)fareT=0;bakY-=dx*.0023;bakX=kis(bakX-dy*.0020,-1.25,.75)};
-document.addEventListener('pointerlockchange',()=>{const k=document.pointerLockElement===cv;if(kilit&&!k&&oyun)dur();kilit=k});
+document.addEventListener('pointerlockchange',()=>{const k=document.pointerLockElement===cv;if(kilit&&!k&&oyun){/* yazarken Esc yalniz yaziyi kapatir */if(HVL.sohbet.yaz)HVL.sohbet.kapat();else dur()}kilit=k});
 addEventListener('mousemove',e=>{if(!oyun)return;if(kilit||cek)bak(kis(e.movementX,-180,180),kis(e.movementY,-180,180))});
 cv.addEventListener('mousedown',e=>{if(!oyun)return;if(e.button===2&&kilit){DVS.savK(true);return}if(!kilit){cek=true;if(!yolEl||yolEl.dataset.don)kilitle()}else if(el&&!P.kov&&el.t!=='b'&&el.t!=='i')kullan();else GP.vur()});addEventListener('mouseup',()=>cek=false);
 addEventListener('wheel',e=>{if(oyun)mesafe=kis(mesafe+Math.sign(e.deltaY)*.4,2.2,7)},{passive:true});
@@ -537,7 +537,7 @@ const uyKam=()=>{const t=uy.t,yum=q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-
 // cocuklar: sokakta elips cizerek kovalamaca oynar; oyuncu yaklasinca durup bakar, yolda esek varsa obur yone doner
 const OY={x:23,z:-340.75,rx:4,rz:1.8},ZK=[kisi('zarok'),kisi('zarok2')],oyKon=q=>[OY.x+OY.rx*Math.cos(q),OY.z+OY.rz*Math.sin(q)];let cY=1,cB=0;
 ZK.forEach((n,i)=>{n.q=1.25-i*2.5;[n.x,n.z]=oyKon(n.q);n.y=H(n.x,n.z);n.gt=0;n.kos=0;n.k.kok.position.set(n.x,n.y,n.z)});
-const HVL=arkadasKur({sc,cam,P,E,G:G.ana,nor,golgede,gun,acik:()=>oyun,uyari,
+const HVL=arkadasKur({sc,cam,P,E,G:G.ana,nor,golgede,gun,acik:()=>oyun,uyari,ses:()=>ses,
  // ustumuzdekiler: arkadaslar bizi oldugumuz gibi gorur (heval.js)
  ust:()=>[sortlu?1:0,GP.elde?2:GP.var?1:0,(P.tasi?ilk===3?(BV[0].on?1:0)+(BV[1].on?2:0):1:0)+(des>0?4:0)+(LG.elde?8:0)+(DKN.al()?16:0),P.bin?(EB[0].visible?1:0)+(EB[1].visible?2:0):0,GP.sayi*3+GP.cesit],
  kurtlar:()=>KRT.paket(),
