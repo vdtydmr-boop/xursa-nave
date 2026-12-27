@@ -9,6 +9,10 @@ Tarayıcıda açılan, Kürtçe bir köy oyunu. Hesap gerekmez; aynı linki aça
 
 Oyuncuların yazdığı ad ve oyundaki konumu, birbirlerini görebilmeleri için herkese açık MQTT sunucularından geçer. Takma ad kullanın.
 
+## Birlikte geliştirmek
+
+Oyunu birkaç kişi, herkes kendi Claude'uyla geliştirebilir. Kurallar `CLAUDE.md` dosyasında, Claude onu kendiliğinden okur. Birleştirmeden önce `sh ortak/kontrol.sh` çalıştırılır.
+
 ## Kaynaklar
 
 - Harita: © OpenStreetMap contributors, Microsoft, Mapzen / AWS Terrain Tiles
