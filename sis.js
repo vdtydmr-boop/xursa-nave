@@ -62,7 +62,7 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
  // ---------------- sis oyunu. Butun parcalar kameranin onunde: G kamera olcusunde bir kume
  const AY={goz:[.14,.93],egim:-.44,sap:-.20,zk:.48,dir:[.62,-.37,.69],kay:.10,el:.288,yig:[.213,.0088],fR:[-.12,.66,-.65],dL:[.75,-.28,-.58],zL:[.18,.55,.80],pR:[.45,-.85,.2],pL:[-.75,-.60,.25],kR:[1.1,1.5,-.6,0,.1],kL:[.65,.9,0,-.4,.4]},G=new T.Group();G.visible=false;sc.add(G);
  const LF=new T.Group(),L1=ag(tekG([[-1,0]]),YE,LF),L2=ag(tekG([[0,1]]),YE,LF),LD=ag(damarG(),dM,LF),SG=new T.Group(),IG=new T.Group(),gS=sisG(),gH=halG();G.add(LF,SG);for(const g of [SG,IG]){ag(gS,cM,g);ag(gH,cM,g)}
- const TOP=3,DES=4,yiG=(()=>{const o=kap(),r=ras(19),L=.33,W=.078;yapr(o,(t,s)=>[s*W*(.35+.65*yum(0,.25,t)),.035-L*t,.018*Math.sin(t*4)-.05*t*t+.018*s*s],5,.35,.92);return bitir(o)})(),istif=()=>{const im=new T.InstancedMesh(yiG,YE,TOP*DES),M=new T.Object3D(),r=ras(57);for(let i=0;i<TOP*DES;i++){M.position.set(0,-AY.yig[0]+i*AY.yig[1],0);M.rotation.set(1.05+(r()-.5)*.35,(r()-.5)*.5,(r()-.5)*.55);M.scale.setScalar(.82+.26*r());M.updateMatrix();im.setMatrixAt(i,M.matrix);const t=.78+.3*r();im.setColorAt(i,new T.Color(t,t,t*.95))}im.frustumCulled=false;im.castShadow=im.receiveShadow=true;im.count=0;return im},IST=istif(),IST2=istif();
+ /* is kisa tutulur: bir siste 2 yaprak; ilk sopayi Imo doldurur, her sopanin HAZ sisi hazirdir */const TOP=2,DES=6,HAZ=2,yiG=(()=>{const o=kap(),r=ras(19),L=.33,W=.078;yapr(o,(t,s)=>[s*W*(.35+.65*yum(0,.25,t)),.035-L*t,.018*Math.sin(t*4)-.05*t*t+.018*s*s],5,.35,.92);return bitir(o)})(),istif=()=>{const im=new T.InstancedMesh(yiG,YE,TOP*DES),M=new T.Object3D(),r=ras(57);for(let i=0;i<TOP*DES;i++){M.position.set(0,-AY.yig[0]+i*AY.yig[1],0);M.rotation.set(1.05+(r()-.5)*.35,(r()-.5)*.5,(r()-.5)*.55);M.scale.setScalar(.82+.26*r());M.updateMatrix();im.setMatrixAt(i,M.matrix);const t=.78+.3*r();im.setColorAt(i,new T.Color(t,t,t*.95))}im.frustumCulled=false;im.castShadow=im.receiveShadow=true;im.count=0;return im},IST=istif(),IST2=istif();
  // yapraklar sisin ekseninde degil dunyada asagi sarksin: istif ayri kumede, y ekseni sis boyu, donusu her karede ayarlanir
  SG.add(IST);IG.add(IST2);const IL=ag(yiG,YE);IL.visible=false;IG.visible=false;sc.add(IG);
  let d=0,s=0,c=0,ben=0,im=0,f='gel',ft=0,zm=0,p=0,dis=0,bas=false,on0=false,ax=0,ay=0,ka=1,kc=-.075,v=0,md=0,W=0,ek=0,tT=0,iT=0,iN=0,ilkS=true,kir=0,DAR=null,dU=1,dA=null,kay=null,wO=0,fz=0,ixH=0,okS=0,fO='',Y=null;
@@ -78,20 +78,20 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
  $('sisR').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});$('sisR').addEventListener('click',()=>S_.kalk());
  // ---------------- ilerleme
  const kare=(D,q,X,Yy)=>D.koy(q,X,Yy),sisDol=k=>{// k: 1 oyuncu, 0 Imo
-   if(s>=PRC)return;s++;S[d].dol(s);yH=1-.95*(d*PRC+s)/(3*PRC);SES()&&SES().kopar();sayac();B.yaz();if(s>=PRC)dT=1.9},yeniSopa=()=>{s=0;ben=im=0;S[d].dol(0);S[d].visible=true;S[d].koy(...ONDE);iT=-1.5;tT=0;sayac()};let dT=0;
+   if(s>=PRC)return;s++;S[d].dol(s);yH=1-.95*(d*PRC+s)/(3*PRC);SES()&&SES().kopar();sayac();B.yaz();if(s>=PRC)dT=1.9},yeniSopa=()=>{s=HAZ;ben=im=0;S[d].dol(HAZ);S[d].visible=true;S[d].koy(...ONDE);iT=-1.5;tT=0;sayac()};let dT=0;
  // zamanlama: m yapragin yeri (-1..1, 0 sisin tam ustu). BL yesil bolgenin yarisi, PR bir gidis gelisin suresi
- const GN=.088,zor=()=>kis((d*3+ben)/7,0,1),BL=()=>.27-.07*zor(),PR=()=>1.75-.45*zor(),dalg=u=>{const q=((u%1)+1)%1,t=q<.5?4*q-1:3-4*q;/* ucgen, uclari yumusak */return t*(1.5-.5*t*t)*.35+t*.65};
+ const GN=.088,zor=()=>kis(((d-1)*3+ben)/7,0,1),BL=()=>.27-.07*zor(),PR=()=>1.75-.45*zor(),dalg=u=>{const q=((u%1)+1)%1,t=q<.5?4*q-1:3-4*q;/* ucgen, uclari yumusak */return t*(1.5-.5*t*t)*.35+t*.65};
  let m=0,mf=0,vur=0,vm=0,seri=0,ek2=0;const yeni=()=>{f='gel';ft=0;p=dis=0;vur=0;mf=fz%2<1?-.25:.25;fz+=1.3;m=dalg(mf);kc=-.075;for(const e of [L1,L2]){e.position.set(0,0,0);e.rotation.set(0,0,0)}LD.visible=true};
  const S_={AY,YG,G,LF,SG,S,IG,IL,
   sayi:()=>({d,s,c,f,p,v,ax,im,ben,yO,DAR:!!DAR,dU,m,vur,seri,bl:BL()}),tolerans:BL,
   // hikaye metinleri
-  yazi4:()=>`Pelan bi şîşan ve bike <i>şîş ${Math.min(s,PRC)}/${PRC}</i> <i>dar ${d}/3</i>`,yazi5:n=>DAR?`Darê bibe ser banî, têxe mağê <i>${n}/3</i>`:`Darekî titûnê hilgire <i>${n}/3</i>`,
+  yazi4:()=>`Pelan bi şîşan ve bike <i>şîş ${Math.min(s,PRC)}/${PRC}</i> <i>dar ${Math.max(1,d)}/3</i>`,yazi5:n=>DAR?`Darê bibe ser banî, têxe mağê <i>${n}/3</i>`:`Darekî titûnê hilgire <i>${n}/3</i>`,
   // bohcanin icindekiler ortaya dokulur: k 0-2
   dok:k=>{yH=k/2;YG.visible=true},
   otYer:OT,darYer:n=>YAN[Math.min(2,n)][0],magYer:n=>MYR[Math.min(2,n)],aktif:()=>!!(P.otur&&P.otur.sis),elde:()=>!!DAR,
   // Imo'nun yeri: hasirin karsi kosesi, oyuncuya bakar
   imoYer:[IO.x,IO.z,YON+Math.PI],
-  otur(){const o=P.otur={t:0,sis:1,b:1e9,x:P.x,z:P.z};P.x=OT.x;P.z=OT.z;P.hiz=0;P.yon=YON;md=0;sx=null;ax=ay=0;yeni();SG.visible=true;W=0;if(!Y){Y=1;yeniSopa()}sayac();const K=document.getElementById('dkK');if(K&&K.nextSibling!==ov)K.after(ov);ov.hidden=false;return o},
+  otur(){const o=P.otur={t:0,sis:1,b:1e9,x:P.x,z:P.z};P.x=OT.x;P.z=OT.z;P.hiz=0;P.yon=YON;md=0;sx=null;ax=ay=0;yeni();SG.visible=true;W=0;if(!Y){Y=1;if(!d){d=1;S[0].dol(PRC);S[0].visible=true;S[0].koy(...YAN[0]);B.soyle(B.kisi('imo'),'Min darek tijî kir, du dar man.',3,1.2)}yeniSopa();B.yaz()}sayac();const K=document.getElementById('dkK');if(K&&K.nextSibling!==ov)K.after(ov);ov.hidden=false;return o},
   kalk(){const o=P.otur;if(!o||!o.sis)return;P.x=o.x;P.z=o.z;P.otur=null;md=0;ov.hidden=true},
   // oturan oyuncunun isi. ix: yon tuslari sisi oynatir, iz: ileri geri kalkar
   oyna(dt,ix,iz){const o=P.otur,se=SES();if(Math.hypot(P.x-OT.x,P.z-OT.z)>1.5){P.otur=null;return}zm+=dt;ft+=dt;okS=Math.max(0,okS-dt);if(Math.abs(iz)>.5){if((o.k=(o.k||0)+dt)>.35&&o.t>.8){S_.kalk();return}}else o.k=0;ax=ay=0;
@@ -102,7 +102,7 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
    else imo(dt);
    if(f==='gel'){if(ft>.42&&s<PRC){f='nis';ft=0}}
    else if(f==='nis'){if(s>=PRC&&!vur)f='gel';else if(!vur){if(bsm&&ft>.12){vm=m;if(Math.abs(m)<BL()){vur=1;seri++;se&&se.adim('yaprak')}else{vur=-1;seri=0;dis=.01;se&&se.adim('yaprak')}ft=0}}
-     else if(vur>0){/* sis damardan gecer */p=yum(.05,.34,ft);if(ft>=.36){p=1;f='gec';ft=0;ilkS=false;okS=.5;se&&se.kopar();if(seri===5||seri%9===0&&seri)B.soyle(B.kisi('imo'),seri===5?'Aferîn! Destê te rast e.':'Maşallah, kurê min!',2.4,.2)}}
+     else if(vur>0){/* sis damardan gecer */p=yum(.05,.34,ft);if(ft>=.36){p=1;f='gec';ft=0;ilkS=false;okS=.5;se&&se.kopar();if(seri===3||seri%9===0&&seri)B.soyle(B.kisi('imo'),seri===3?'Aferîn! Destê te rast e.':'Maşallah, kurê min!',2.4,.2)}}
      else{/* damara gelmedi: ucu yanindan yirtar */p=.35*yum(0,.16,ft);if(ft>.18){f='kir';ft=0;se&&se.kopar();if(++kir===1||kir%4===0)B.soyle(B.kisi('imo'),kir===1?'Pel qetiya! Dema pel li ser şîşê be, wê gavê bitikîne.':'Hêdî hêdî, kurê min.',3.4,.2)}}}
    else if(f==='gec'){if(ft>.24){c++;IST.count=c*DES;if(c>=TOP){f='bos';ft=0}else yeni()}}
    else if(f==='kir'){if(ft>.62)yeni()}
