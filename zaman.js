@@ -48,7 +48,7 @@ export const zamanKur=({sc,L,hem,camlar=[],lambalar=[]})=>{
   gun(dt,kod,P,birlikte){const srb=kod==='son';
    if(d.sabit!==null)d.saat=d.sabit;
    else if(srb){if(serb===false){/* hikaye bitti: saat kaldigi yerden akar */kay=sar(dakOf(d.saat)-ort());yazK()}if(kay){const e=kay;kay-=Math.sign(kay)*Math.min(Math.abs(kay),birlikte?dt*(.12+Math.abs(kay)*.12):dt/60*.25);if(Math.floor(e*4)!==Math.floor(kay*4))yazK()}d.saat=saatOf(ort()+kay)}
-   else{const g=Array.isArray(kod)?kod:GS[kod]||[9,16];if(serb!==false||d.saat<g[0]-2.2||d.saat>g[1]+1)d.saat=g[0];else if(d.saat<g[0]){/* yeni gorev daha gec saatte: zaman gozle gorulur ama yumusak ilerler */d.saat=Math.min(g[0],d.saat+dt*.22)}else if(d.saat<g[1])d.saat=Math.min(g[1],saatOf(dakOf(d.saat)+dt/60))}
+   else{const g=Array.isArray(kod)?kod:GS[kod]||[9,16];if(serb!==false&&!(Array.isArray(kod)&&d.saat>=g[0]&&d.saat<=g[1])||d.saat<g[0]-2.2||d.saat>g[1]+1)d.saat=g[0];else if(d.saat<g[0]){/* yeni gorev daha gec saatte: zaman gozle gorulur ama yumusak ilerler */d.saat=Math.min(g[0],d.saat+dt*.22)}else if(d.saat<g[1])d.saat=Math.min(g[1],saatOf(dakOf(d.saat)+dt/60))}
    serb=d.sabit!==null&&serb===null?null:srb;if(Math.abs(d.saat-son)>.0004){son=d.saat;uygula()}lamba(dt,P)},
   // serbest gezerken saati degistirir (uyumak)
   ayarla(s){kay=sar(dakOf(s)-ort());yazK();d.saat=s;son=-1},yazi:()=>{const s=d.saat,h=Math.floor(s);return String(h).padStart(2,'0')+':'+String(Math.floor((s-h)*60)).padStart(2,'0')}});

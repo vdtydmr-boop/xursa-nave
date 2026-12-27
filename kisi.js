@@ -133,6 +133,8 @@ export const poz={
  sopa(k){const H=k.H,s=k.ol.s,a=H[6],b=H[8];for(let i=0;i<2;i++){elIK(k,i,.055*s,-.275*s,.345*s);H[6+i*2]=dongu(H[6+i*2])+.04*(i?b:a);H[32+i]=1.05;H[36+i]=.25;H[28+i]=-.20;H[30+i]=0}H[2]-=.03},
  // merdivende sol omuzda sopa: sol el sopayi onde tutar, sag el basamakta
  sopaTir(k){const H=k.H,s=k.ol.s;elIK(k,1,-.02*s,.02*s,.30*s);H[8]=dongu(H[8]);H[33]=1.0;H[37]=.3},
+ // sol el basin yaninda yukarida, mesale tutar
+ mesale(k,w,t){const H=k.H,s=k.ol.s,L=[H[8],H[9],H[11]];elIK(k,1,.07*s,(-.02+.012*Math.sin(t*2.3))*s,.36*s);H[8]=kar(L[0],dongu(H[8]),w);H[9]=kar(L[1],H[9]+.18,w);H[11]=kar(L[2],H[11],w);H[33]=1.05*w;H[37]=.35*w},
  baston(k){const H=k.H;elIK(k,0,.06,-.40*k.ol.s,.26);H[6]=dongu(H[6]);H[34]=H[30]=0;H[32]=.75;H[28]=-.25;H[2]+=.03},
  // gopal (elde tasinan sopa): sag el bastonda; adimla one gider, uc sol ayakla birlikte basar
  gopal(k,v){const H=k.H,s=k.ol.s,y=k.mod==='yuru',c=y?Math.cos(k.faz+Math.PI):0;elIK(k,0,.10*s,(-.37+.012*c)*s,(y?.205+.10*c*kis(v,.5,1.2):.23)*s);H[6]=dongu(H[6]);H[26]=0;H[28]=-.12;H[30]=0;H[32]=1.05;H[34]=.05;H[36]=0},
