@@ -89,6 +89,12 @@ const HF=window.HAFIF=(()=>{const tl=matchMedia('(pointer:coarse)').matches;let 
  // telefon sayfayi haber vermeden kapatip yeniden acarsa 'yarim' kalir: bu sefer en hafifi
  if(tl){if(sessionStorage.getItem('xursa-yarim'))sessionStorage.setItem('xursa-hafif',k=2);sessionStorage.setItem('xursa-yarim',1);addEventListener('pagehide',()=>sessionStorage.removeItem('xursa-yarim'))}}catch{}return Math.max(k,tl?1:0,INTEL?2:0)})();
 if(HF){const Y=T.TextureLoader.prototype.load;T.TextureLoader.prototype.load=function(u,ok,...z){return Y.call(this,u,t=>{const m=t.image,b=HF>1?2:1;if(!/maske|dere|dolu|gurultu|harita|\/[ky]_/.test(u)&&m.width>=512){const c=document.createElement('canvas');c.width=m.width>>b;c.height=m.height>>b;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(m,0,0,c.width,c.height);t.image=c;t.needsUpdate=true}ok&&ok(t)},...z)}}
+// yayindan sonra tarayici eski ve yeni dosyalari karistirmasin (site dosyalari 10 dakika saklanir): once sayfanin, sonra butun .js dosyalarinin guncelligi sorulur.
+// Degismeyen dosya yeniden inmez. Baglanti yoksa ya da agirsa beklenmez, eldekiyle acilir
+if(/^https?:/.test(location.protocol)&&!window.claude)await Promise.race([(async()=>{const al=u=>fetch(u,{cache:'no-cache'}),r=await al(location.pathname),y=Date.parse(r.headers.get('last-modified')||''),anahtar='xursa-sayfa';
+  if(r.ok&&y-Date.parse(document.lastModified)>1500&&sessionStorage.getItem(anahtar)!==String(y)){sessionStorage.setItem(anahtar,y);location.reload();await new Promise(()=>{})}
+  const G=new Set(['./three.js']),bak=async u=>{if(G.has(u))return;G.add(u);const t=await (await al(u)).text();await Promise.all([...t.matchAll(/['"](\.\/[\w-]+\.js)['"]/g)].map(m=>bak(m[1])))};
+  await Promise.all([...document.scripts].flatMap(e=>[...e.textContent.matchAll(/['"](\.\/[\w-]+\.js)['"]/g)]).map(m=>bak(m[1])))})().catch(()=>{}),new Promise(r=>setTimeout(r,6000))]);
 const oyun=(await import('b-oyun')).default;
 // Tek oyun, tek dunya: koy, yol, Elipasa ve vadi ayni sahnede.
 const $=i=>document.getElementById(i);window.VARLIK=VAR;
