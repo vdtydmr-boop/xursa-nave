@@ -31,13 +31,13 @@ Yapma:
 |---|---|
 | Kişiler, yürüyüş, giysi | `kisi.js` `yurus.js` `bibi.js` `halef.js` `a-insan.js` `b-insan.js` |
 | Çocuklar ve oyunlar | `meydan.js` `gol.js` |
-| Hayvanlar | `hayvan.js` `kopek.js` `yilan.js` |
+| Hayvanlar | `hayvan.js` `kopek.js` `kurt.js` `yilan.js` |
 | Köy, evler, dükkân | `b-dunya.js` `ev.js` `bati.js` `dogu.js` `dikan.js` `baglama.js` |
 | Vadi, göl, değirmen, mağara | `a-dunya.js` `arazi.js` `degirmen.js` `selmagara.js` `buyukkaya.js` `kaya.js` |
 | Tütün işi | `tutun.js` `sis.js` |
 | Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` |
 | Harita ve yol tarifi | `harita.js` `rota.js` |
-| Can, eşyalar | `can.js` `gopal.js` |
+| Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `gopal.js` `silah.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
 | Gün ve gece | `zaman.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` |

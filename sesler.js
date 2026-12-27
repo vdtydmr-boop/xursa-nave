@@ -16,7 +16,9 @@ export const seslerKur=(S,C,ana)=>{let B=null;const son={},eski={};cozum(C,'ses1
  // ince: 1.6 can acisi, digerleri kopegin boyu
  S.hav=(y,ince=1)=>{if(!cal('hav',{g:Math.min(1,1.05*y),hiz:ince>1.4?1.45:ince*R(.94,1.04)}))eski.hav(y,ince)};
  S.mee=(y,keci,pan)=>{if(!cal(keci?'keci':'koyun',{g:.42*y,hiz:R(.92,1.08),pan:pan??R(-.5,.5),al:y<.45?2600:0}))eski.mee(y)};
- S.hirla=(y=1,pan=0)=>cal('hir',{g:.8*y,pan,hiz:R(.85,1)});
+ S.hirla=(y=1,pan=0,ince=1)=>cal('hir',{g:Math.min(1.2,.8*y),pan,hiz:ince*R(.85,1)});
+ // kurt: yakinda uluma ve vurulunca ince ciglik
+ S.kurtSes=(y=1,ince=1,pan=0)=>cal('kurt',{g:Math.min(.7,.5*y),pan,al:4200,hiz:ince*R(.94,1.04)});S.cig=(y=1,ince=1,pan=0)=>cal('hav',{g:.7*y,pan,hiz:1.6*ince*R(.95,1.06)});
  // ---------------- cevre: gece cirkir bocegi ve ishak kusu, uzakta kurt ve kopek; ocak; uzakta anirma
  const cir=dongu('circir'),ocak=dongu('ocak');let isT=6,isN=0,isP=.5,kuT=70,kpT=25,anT=80;
  // gece 0-1, ic: evin icinde, ocU: en yakin atese uzaklik, esU: esege uzaklik, esP: esegin yonu, konus: konusma var

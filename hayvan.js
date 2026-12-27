@@ -1,7 +1,7 @@
 // Hayvanlar: esek, koyun ve keci. Tek parca kemikli aglar; bicim, doku ve kil arac/hayvan ile elle olculmus kesitlerden uretilir.
 import * as T from 'three';
 import {ortak,hareketli,gizliDur} from 'grafik';
-const url=n=>window.VARLIK?window.VARLIK[n]:'v/'+n,HL='#define IGN(p) fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))\n';
+const ucg=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),url=n=>window.VARLIK?window.VARLIK[n]:'v/'+n,HL='#define IGN(p) fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))\n';
 let K=null;
 const TIP={u1:Uint8Array,i1:Int8Array,u2:Uint16Array,i2:Int16Array};
 const oku=async n=>{const j=await fetch(url(n)).then(r=>{if(!r.ok)throw Error(n);return r.json()}),b=Uint8Array.from(atob(j.b),c=>c.charCodeAt(0)).buffer,d={};delete j.b;for(const k in j.dizi){const [o,s,t]=j.dizi[k];d[k]=new TIP[t](b,o,s)}
@@ -31,6 +31,32 @@ const dokuY=async(n,renk)=>{const t=await new T.TextureLoader().loadAsync(url(n)
 const TON={koyun:[[[1,1,1],[1,1,1]],[[1.06,1.07,1.10],[.50,.46,.48]],[[.95,.89,.80],[1.35,1.30,1.22]],[[.42,.33,.27],[.42,.40,.42]]],keci:[[[.20,.205,.235],[.36,.35,.37]],[[1.15,.72,.48],[.85,.66,.52]],[[.36,.25,.19],[.34,.29,.27]]],kopek:[[[1,1,1],[1,1,1]]]};
 const turY=async(ad,kl)=>{const [b,d,n]=await Promise.all([oku('h_'+ad+'.json'),dokuY('h_'+ad+'.webp',1),dokuY('h_'+ad+'_n.webp')]),v=a=>new T.Vector3(...a);return Object.assign(b,{A:b.geo('a'),B:b.geo('b'),T:b.geo('t'),M:TON[ad].map(q=>{const r=q.map(v),t=kilM(kl);t.color.setRGB(...q[0]).multiplyScalar(ad==='koyun'?1.75:1.5);return {A:postM(d,n,r),B:uzakM(r,ad==='kopek'),T:t}})})};
 export const hayvanYukle=async()=>{if(K)return;const kd=dokuY('h_kil.webp',1),[eb,ed,en,ko,kl,koyun,keci,kopek]=await Promise.all([oku('h_esek.json'),dokuY('h_esek.webp',1),dokuY('h_esek_n.webp'),dokuY('h_kosum.webp',1),kd,kd.then(k=>turY('koyun',k)),kd.then(k=>turY('keci',k)),kd.then(k=>turY('kopek',k))]);K={koyun,keci,kopek,esek:Object.assign(eb,{A:eb.geo('a'),B:eb.geo('b'),K:eb.geo('k'),AM:postM(ed,en),BM:uzakM(),KM:kosumM(ko),T:eb.geo('t'),TM:kilM(kl)})}};
+// ---------------- kurt: kopegin agi; dik kulak, uzun burun, kabarik boyun ve kuyruk. Kili konuma gore boyanir (sirt koyu, karin ve bacak acik)
+const kurtTur=E=>{const ix={};E.kemik.forEach((a,i)=>ix[a]=i);const M=E.mafsal,kul=[ix.klkR,ix.klkL],kuy=['kuy1','kuy2','kuy3','kuy4'].map(a=>ix[a]),boy=[ix.boy1,ix.boy2,ix.gog],bas=[ix.bas,ix.cene],
+ agir=(g,i,L)=>{const a=g.attributes.skinIndex,w=g.attributes.skinWeight;let t=0;for(let k=0;k<4;k++)if(L.includes(a.getComponent(i,k)))t+=w.getComponent(i,k);return t>1.01?t/255:t},
+ bic=g0=>{const g=g0.clone(),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const kw=agir(g,i,kul),qw=agir(g,i,kuy),bw=agir(g,i,boy),hw=agir(g,i,bas);
+  if(kw>.02){/* sarkik kulak kokunden yukari doner, sivrilir */const m=x>0?M[ix.klkR]:M[ix.klkL],s=x>0?1:-1,a=s*2.05*Math.min(1,kw*1.15),dx=x-m[0],dy=y-m[1],dz=z-m[2],c=Math.cos(a),q=Math.sin(a);x=m[0]+(dx*c-dy*q)*.86-s*.010*kw;y=m[1]+(dx*q+dy*c)*1.05+.004;z=m[2]+dz*.62-.018*kw;const nx=n.getX(i),ny=n.getY(i);n.setXY(i,nx*c-ny*q,nx*q+ny*c)}
+  if(qw>.05){/* kuyruk kalin ve uzun */let b=0,m=1e9;for(let k=0;k<3;k++){const A=M[kuy[k]],B=M[kuy[k+1]],l=(B[1]-A[1])**2+(B[2]-A[2])**2,t=kis(((y-A[1])*(B[1]-A[1])+(z-A[2])*(B[2]-A[2]))/l,0,k===2?3:1),Y=A[1]+(B[1]-A[1])*t,Z=A[2]+(B[2]-A[2])*t,d=Math.hypot(x,y-Y,z-Z);if(d<m){m=d;b=[Y,Z,k+t]}}const u=b[2],r=1+1.7*qw*yum(.1,1.1,u)*(1-.55*yum(2.6,3.6,u));x*=r;y=b[0]+(y-b[0])*r-.05*qw*yum(1,3.4,u);z=b[1]+(z-b[1])*r}
+  if(bw>.05&&hw<.6){const r=1+.10*bw;x*=r;y+=(y-(.50+(z-.12)*1.0))*.05*bw}
+  if(hw>.3&&kw<.05){const u=yum(.43,.56,z);z+=.030*u*hw;x*=1-.17*u*hw;x*=1+.10*(1-u)*yum(.30,.40,z)*hw}
+  if(bw<.3&&hw<.2&&qw<.1&&y>.36)x*=.90;p.setXYZ(i,x,y,z)}
+  p.needsUpdate=n.needsUpdate=true;return g},
+ A=bic(E.A),B=bic(E.B),
+ // renk: 0-255
+ renk=(g,i)=>{const y=g.attributes.position.getY(i),z=g.attributes.position.getZ(i),ny=g.attributes.normal.getY(i),hw=agir(g,i,bas),kw=agir(g,i,kul),qw=agir(g,i,kuy);let c=ucg([206,190,164],[122,112,98],yum(.34,.54,y+.05*ny));c=ucg(c,[52,48,45],yum(-.05,.55,ny+.25*Math.sin(z*23+y*17)*.4)*yum(.50,.60,y)*(z>.28&&hw<.4?.75:1));if(y<.36)c=ucg(c,[176,150,116],.55);if(hw>.4){c=ucg([168,150,124],[84,76,68],yum(.0,.6,ny));c=ucg(c,[222,210,188],yum(.41,.46,z)*yum(.30,-.15,ny));c=ucg(c,[60,54,49],yum(.45,.52,z)*yum(.45,.8,ny)*.7)}if(kw>.4)c=ucg([112,92,72],[46,40,36],yum(.88,.94,y));if(qw>.3)c=ucg([128,116,100],[32,29,28],Math.max(yum(.34,.24,y),.6*yum(.1,.8,ny)));if(hw>.4&&z>.590&&y>.700)c=[22,20,20];return c};
+ // doku: ucgenler konum rengiyle boyanir, ustune kil cizgileri; goz ozgun dokudan alinir
+ const im=E.M[0].A.map.image,W=im.width,H=im.height,yp=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c},c1=yp(),c2=yp(),a=c1.getContext('2d'),b=c2.getContext('2d',{willReadFrequently:true}),uv=A.attributes.uv,I=A.index.array;let t=31;const R=()=>(t=(t*16807)%2147483647)/2147483647;
+ a.fillStyle='#867967';a.fillRect(0,0,W,H);const rk=[];for(let i=0;i<uv.count;i++)rk.push(renk(A,i));
+ for(let i=0;i<I.length;i+=3){const q=[I[i],I[i+1],I[i+2]],c=[0,1,2].map(k=>(rk[q[0]][k]+rk[q[1]][k]+rk[q[2]][k])/3|0);a.fillStyle=a.strokeStyle=`rgb(${c})`;a.lineWidth=3*W/512;a.lineJoin='round';a.beginPath();for(const k of q)a.lineTo(uv.getX(k)*W,uv.getY(k)*H);a.closePath();a.stroke();a.fill()}
+ // ucgen kenarlari yumusasin
+ b.drawImage(c1,0,0,W>>4,H>>4);a.globalAlpha=.55;a.imageSmoothingQuality='high';a.drawImage(c2,0,0,W>>4,H>>4,0,0,W,H);a.globalAlpha=1;
+ for(let i=0;i<9000;i++){const x=R()*W,y=R()*H,l=(3+R()*9)*W/512,e=R()*6.3,k=R();a.strokeStyle=k<.55?`rgba(20,17,15,${.10+.24*R()})`:`rgba(240,228,204,${.08+.20*R()})`;a.lineWidth=(.6+R())*W/512;a.beginPath();a.moveTo(x,y);a.lineTo(x+Math.cos(e)*l,y+Math.sin(e)*l);a.stroke()}
+ // burun ve goz: kucuk ucgenler yeniden, net
+ for(let i=0;i<I.length;i+=3){const q=[I[i],I[i+1],I[i+2]];if(!q.every(k=>rk[k][0]===22))continue;a.fillStyle='#161414';a.beginPath();for(const k of q)a.lineTo(uv.getX(k)*W,uv.getY(k)*H);a.fill()}
+ try{const ni=E.M[0].A.normalMap.image,c3=yp(),d=c3.getContext('2d',{willReadFrequently:true});d.drawImage(ni,0,0,W,H);b.drawImage(im,0,0,W,H);const N=d.getImageData(0,0,W,H).data,O=b.getImageData(0,0,W,H).data,Z=a.getImageData(0,0,W,H),z=Z.data;for(let i=0;i<N.length;i+=4){const k=yum(.93,.97,N[i+2]/255);if(k>0){const l=(O[i]+O[i+1]+O[i+2])/765;const g=[190*l+70*l,130*l+40*l,40*l];for(let j=0;j<3;j++)z[i+j]+=(Math.max(8,g[j])-z[i+j])*k}}a.putImageData(Z,0,0)}catch{}
+ const tx=new T.CanvasTexture(c1);tx.flipY=false;tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;
+ {const n=B.attributes.position.count,f=new Float32Array(n*3),C=new T.Color();for(let i=0;i<n;i++){const c=renk(B,i);C.setRGB(c[0]/255,c[1]/255,c[2]/255,T.SRGBColorSpace);f.set([C.r,C.g,C.b],i*3)}B.setAttribute('color',new T.BufferAttribute(f,3))}
+ const bir=[new T.Vector3(1,1,1),new T.Vector3(1,1,1)];return {...E,A,B,M:[{A:postM(tx,E.M[0].A.normalMap,bir),B:uzakM(bir)}]}};
 // ---------------- iskelet
 const iske=(tur,kok)=>{const M=tur.mafsal,b=tur.kemik.map((a,i)=>{const o=new T.Bone(),p=tur.ana[i];o.name=a;if(p<0)o.position.set(...M[i]);else o.position.set(M[i][0]-M[p][0],M[i][1]-M[p][1],M[i][2]-M[p][2]);return o});b.forEach((o,i)=>{const p=tur.ana[i];(p<0?kok:b[p]).add(o)});const s=new T.Skeleton(b,M.map(m=>new T.Matrix4().makeTranslation(-m[0],-m[1],-m[2]))),k={};tur.kemik.forEach((a,i)=>k[a]=b[i]);return {s,b,k}};
 const agK=(g,m,s,kok,kur=[0,.92,.12,1.45])=>{const o=new T.SkinnedMesh(g,m);o.bind(s,new T.Matrix4());o.boundingSphere=new T.Sphere(new T.Vector3(kur[0],kur[1],kur[2]),kur[3]);o.receiveShadow=true;kok.add(o);return o};
@@ -106,13 +132,13 @@ const kucukbas=(sc,ad,ton,s,i)=>{const E=K[ad],m=E.M[ton%E.M.length],B=BOY[ad],k
   const sl=y?B.gez*Math.sin(TAU*p):atim(q,ad==='keci'?3.7:7.3,.2,.16)*Math.sin(q*(ad==='keci'?17:9))*(ad==='keci'?.40:.12),zp=y?.05*Math.sin(2*TAU*p+.6):0;k.kuy1.rotation.set(zp*.4,0,sl*.5);k.kuy2.rotation.set(zp,0,sl*.6);k.kuy3.rotation.set(zp,0,sl*.5);k.kuy4.rotation.set(zp*1.5,0,sl*.6);
   kok.position.y+=(b-.004)*s}}};
 // ---------------- bekci kopek: yurur, tirisa kalkar, tele dayanip havlar, kuyruk sallar
-export const kopekYap=(sc,s,i)=>{const E=K.kopek,m=E.M[0],kok=new T.Group(),I=iske(E,kok),k=I.k,KR=[0,.42,.06,.78],g=agK(E.B,m.B,I.s,kok,KR),H=hareket(Object.assign({},E,{yur:Object.assign({},E.yur,{olc:s})}),I,i*2.1),s0=i*2.7;kok.scale.setScalar(s);kok.rotation.order='YXZ';sc.add(kok);hareketli.add(kok);kok.updateMatrixWorld=gizliDur;g.castShadow=true;{const o=agK(E.A,m.A,I.s,kok,KR);o.visible=false}
- const S={b1:0,b2:0,ba:0,by:0,q:0,ge:0},yak=(n,h,f)=>S[n]+=(h-S[n])*f;let bir=0;
- return {kok,ms:[g],goster(v){kok.visible=v},gun(dt,t,v,{bak=null,hav=0,al=0,sal=0}={}){const d=kademe(kok,g,[],E.A,m.A,E.B,m.B,17);bir+=dt;if(d>50&&bir<.066)return;dt=Math.min(bir,.1);bir=0;const y=v>.06,f=1-Math.exp(-dt*(y?7:4));let b=0;if(y)b=H.yuru(dt,v,0);else H.dur(dt,t,0,.4);
-  const p=H.g.p||0,n2=y?Math.sin(2*TAU*(p-.10)):0,tr=y?H.g.tr||0:0,kok_=yum(.55,.9,Math.sin(t*.31+s0)+.35*Math.sin(t*.83))*(1-al)*(y?.55:1);// ara sira yeri koklar
-  yak('b1',(y?.10-.10*tr:-.02)+.62*kok_-.14*al+.03*n2+.03*Math.sin(t*.7+s0),f);yak('b2',(y?.06:.0)+.40*kok_-.06*al+.02*n2,f);yak('ba',(y?-.08:0)-.30*kok_+.08*al-.04*n2,f);yak('by',bak===null||kok_>.4?.42*gurz(t*.23,s0)*(1-kok_):kis(bak,-1.15,1.15),1-Math.exp(-dt*5));
-  k.boy1.rotation.set(S.b1-.16*hav,S.by*.34,0);k.boy2.rotation.set(S.b2-.10*hav,S.by*.33,0);k.bas.rotation.set(S.ba-.10*hav,S.by*.33,S.by*.05+.05*Math.sin(t*.37+s0));k.gog.rotation.x-=.045*hav;
-  const so=.5+.5*Math.sin(t*(y?17:13));k.cene.rotation.set(.02+.42*hav+(1-hav)*(.07+.05*so)*yum(-.2,.3,Math.sin(t*.21+s0*2)),0,0);
-  yak('ge',.35*tr+.20*al,f);[['klkR',1],['klkL',-1]].forEach(([n,z],j)=>{const a=atim(t,6.3+j,s0*.2+j*.3,.05);k[n].rotation.set(-.10*S.ge+(y?.07*n2:0),0,z*(.10*S.ge+.22*a+.10*hav))});
-  const w=Math.sin(t*(9+4*sal))*(y?.16+.2*sal:.10+.42*sal);yak('q',(y?.30:.12)+.45*al,f);k.kuy1.rotation.set(S.q*.7,-w*.35,w*.35);k.kuy2.rotation.set(S.q*.5,-w*.4,w*.4);k.kuy3.rotation.set(S.q*.35,-w*.45,w*.45);k.kuy4.rotation.set(S.q*.25,-w*.5,w*.5);kok.position.y+=(b-.003)*s}}};
+export const kopekYap=(sc,s,i,tur)=>{const E=tur==='kurt'?K.kurt||(K.kurt=kurtTur(K.kopek)):K.kopek,m=E.M[0],kok=new T.Group(),I=iske(E,kok),k=I.k,KR=[0,.42,.06,.78],g=agK(E.B,m.B,I.s,kok,KR),H=hareket(Object.assign({},E,{yur:Object.assign({},E.yur,{olc:s})}),I,i*2.1),s0=i*2.7;kok.scale.setScalar(s);kok.rotation.order='YXZ';sc.add(kok);hareketli.add(kok);kok.updateMatrixWorld=gizliDur;g.castShadow=true;{const o=agK(E.A,m.A,I.s,kok,KR);o.visible=false}
+ const S={b1:0,b2:0,ba:0,by:0,q:0,ge:0,co:0},yak=(n,h,f)=>S[n]+=(h-S[n])*f;let bir=0;
+ return {kok,ms:[g],goster(v){kok.visible=v},gun(dt,t,v,{bak=null,hav=0,al=0,sal=0,com=0,hir=0,kis:ks=0}={}){const d=kademe(kok,g,[],E.A,m.A,E.B,m.B,17);bir+=dt;if(d>50&&bir<.066)return;dt=Math.min(bir,.1);bir=0;const y=v>.06,f=1-Math.exp(-dt*(y?7:4));let b=0;/* com: yere yapisir, omuzlar coker; hir: dis gosterip titrer; ks: kuyruk iki bacak arasinda */S.co+=(com-S.co)*(1-Math.exp(-dt*11));const zm_=.105*S.co;if(y)b=H.yuru(dt,v,zm_);else H.dur(dt,t,zm_,.4*(1-com));b-=zm_;
+  const p=H.g.p||0,n2=y?Math.sin(2*TAU*(p-.10)):0,tr=y?H.g.tr||0:0,kok_=yum(.55,.9,Math.sin(t*.31+s0)+.35*Math.sin(t*.83))*(1-al)*(1-com)*(y?.55:1);// ara sira yeri koklar
+  yak('b1',(y?.10-.10*tr:-.02)+.42*com+.62*kok_-.14*al+.03*n2+.03*Math.sin(t*.7+s0),f);yak('b2',(y?.06:.0)+.40*kok_-.06*al+.02*n2,f);yak('ba',(y?-.08:0)-.30*com-.30*kok_+.08*al-.04*n2,f);yak('by',bak===null||kok_>.4?.42*gurz(t*.23,s0)*(1-kok_):kis(bak,-1.15,1.15),1-Math.exp(-dt*5));
+  k.boy1.rotation.set(S.b1-.16*hav,S.by*.34,0);k.boy2.rotation.set(S.b2-.10*hav,S.by*.33,0);k.bas.rotation.set(S.ba-.10*hav,S.by*.33+.018*hir*Math.sin(t*61),S.by*.05+.05*Math.sin(t*.37+s0));k.gog.rotation.x-=.045*hav;
+  const so=.5+.5*Math.sin(t*(y?17:13));k.cene.rotation.set(.02+.42*hav+hir*(.20+.05*Math.sin(t*37))+(1-hav)*(1-hir)*(.07+.05*so)*yum(-.2,.3,Math.sin(t*.21+s0*2)),0,0);
+  yak('ge',.35*tr+.20*al+2.2*com+3.2*ks,f);[['klkR',1],['klkL',-1]].forEach(([n,z],j)=>{const a=atim(t,6.3+j,s0*.2+j*.3,.05);k[n].rotation.set(-.10*S.ge+(y?.07*n2:0),0,z*(.10*S.ge+.22*a+.10*hav))});
+  const w=Math.sin(t*(9+4*sal))*(y?.16+.2*sal:.10+.42*sal);yak('q',(y?.30:.12)+.45*al-(tur?.16:0)-.95*ks+.25*com,f);k.kuy1.rotation.set(S.q*.7,-w*.35,w*.35);k.kuy2.rotation.set(S.q*.5,-w*.4,w*.4);k.kuy3.rotation.set(S.q*.35,-w*.45,w*.45);k.kuy4.rotation.set(S.q*.25,-w*.5,w*.5);kok.position.y+=(b-.003)*s}}};
 export const suruYap=(sc,n)=>Array.from({length:n},(_,i)=>{const ke=i%3===1,t=ke?[0,1,0,2][(i/3|0)%4]:i===6?3:[0,1,0,2][(i*5+(i>>1))%4];return kucukbas(sc,ke?'keci':'koyun',t,(ke?.94:.90)+(i*37%10)*.018,i)});
