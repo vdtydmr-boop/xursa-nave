@@ -40,7 +40,7 @@ Yapma:
 | Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `gopal.js` `silah.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
 | Gün ve gece | `zaman.js` |
-| Birlikte oynama, giriş | `arkadas.js` `heval.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` |
+| Birlikte oynama, giriş | `arkadas.js` `heval.js` `sohbet.js` `kurt-ag.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` |
 | Telefon | `dokun.js` |
 
 `b-oyun.js` (görevler, oyuncu, ana döngü) ve `index.html` (menü, stil) ortak dosyalardır, en çok burada çakışılır. Yeni bir özelliği kendi yeni dosyasına yaz, bu ikisine yalnız bağlayan birkaç satırı ekle ve hemen gönder. `three.js` kütüphanedir, dokunma.
