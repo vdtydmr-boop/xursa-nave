@@ -15,6 +15,7 @@ import {karaKur} from './kara.js';
 import {kisaYolKur} from './kisayol.js';
 import {karakterKur} from './karakter.js';
 import {paraKur} from './para.js';
+import {yetenekKur} from './yetenek.js';
 import {sikistir} from './sikistir.js';import {seyrekKur} from './seyrek.js';import {kadinB,oturB} from './bati.js';
 import {giysiYap} from './degirmen.js';
 import {ilerlemeKur} from './ilerleme.js';import {dovusKur} from './dovus.js';
@@ -424,7 +425,7 @@ const kovBak=()=>{if(window.GEC&&GEC.itsiz||KPK.kst()||P.z<250||P.z>420||!(ilk==
 const GP=gopalKur({sc,P,kisiO:()=>O,cam,golgeYap,ses:()=>ses,ZR,zemin,dolu,suY,dalga,KT,E,SR,KPK,MGS,soyle,DVS:()=>DVS,ilerle:()=>{},durum:()=>({oyun,goz,bakY,ilk,ve,uy,mesgul:!!(yil&&!yil.bitti)||!!P.fis||P.at>0||!!LG.elde,ev:!!P.ic||avluda(P.x,P.z)||DKN.icer(),dolu:SIS.elde()||!!DKN.al()})});GP.vurN.push(kopekVur);
 const kurtGec=(x,z)=>sinir(x,z)&&!eDv(x,z,H(x,z)+.05)&&suY(x,z)<H(x,z)+.25;
 // ---------------- seviye, dovus, kurtlar, tas ve sapan
-let KRK=null,PARA=null;/* baska modullerin E isleri: her biri {t:'is',y,f} ya da null verir */const ISL=[],islEl=()=>{for(const f of ISL){const q=f();if(q)return q}return null};
+let KRK=null,PARA=null,YTN=null;/* baska modullerin E isleri: her biri {t:'is',y,f} ya da null verir */const ISL=[],islEl=()=>{for(const f of ISL){const q=f();if(q)return q}return null};
 const ILR=ilerlemeKur({can:()=>CAN,uyari,ses:()=>ses,sira:()=>[...GRV.map(q=>q[0]),'son'],oyun:()=>oyun&&!uy}),
  DVS=dovusKur({P,tus,GP,ses:()=>ses,soyle,oyun:()=>oyun&&!uy,bakY:()=>bakY,ILR,ZR,olmez:()=>!!(window.GEC&&GEC.olmez)}),
  // kurtlardan bayilan evinde uyanir; geceyse sabah olur. Esek de avluya gelir
@@ -432,9 +433,13 @@ const ILR=ilerlemeKur({can:()=>CAN,uyari,ses:()=>ses,sira:()=>[...GRV.map(q=>q[0
  KRT=kurtKur({heval:Object.assign(()=>HVLk(),{ben:()=>HVLk.ben()}),bende:()=>oyun&&!uy&&gorevKod()==='son'&&P.kov!==true&&!P.bay&&!(window.GEC&&GEC.itsiz)&&!kurtGuv(),
   sc,H,P,kopekYap,golgeYap,nor,ses:()=>ses,cam,gecer:kurtGec,zemin,DVS,ILR,bakY:()=>bakY,
   guvenli:()=>kurtGuv(),
-  olay:(o,k)=>{if(o==='geldi'||o==='uzak'&&gorevKod()==='son'&&!P.bay){soyle(P,'Dengê guran tê…',2.4,1.6)}
-   else if(o==='isir'){if(P.bay)return 'kac';const r=DVS.gelen(k.x,k.z);if(r!=='vur')return r;P.sars=.7;ses&&ses.sicra(.1);if(!(window.GEC&&GEC.serbest)&&CAN.vur(1)){bayil('kurt');return r}if(zm-kovT>6){kovT=zm;soyle(P,'Ax!',1.2)}return r}
+  olay:(o,k,...a)=>{if(o==='geldi'||o==='uzak'&&gorevKod()==='son'&&!P.bay){soyle(P,'Dengê guran tê…',2.4,1.6)}
+   else if(o==='isir'){if(P.bay)return 'kac';const r=DVS.gelen(k.x,k.z);if(r!=='vur')return r;P.sars=.7;ses&&ses.sicra(.1);if(!(window.GEC&&GEC.serbest)&&CAN.vur(1)){bayil('kurt');return r}YTN&&YTN.yara();if(zm-kovT>6){kovT=zm;soyle(P,'Ax!',1.2)}return r}
    else if(o==='kacti'){soyle(P,'Herin! Herin çiyayê xwe!',2.6,.4);if(k>0)ILR.ver(12)}
+   else if(o==='hasar')YTN&&YTN.hasar(k,...a);
+   else if(o==='oldu'){YTN&&YTN.oldu(k);if(a[0])ILR.oldurdu(k.reis)}
+   else if(o==='ofke')uyari('Reîs har bû!');
+   else if(o==='bitirdi'){soyle(P,k>2?'Êdî bes e… Yek jî nema!':'Qediya. Ez sax im!',2.6,.5);ILR.ver(12)}
    else if(o==='bitti'){if(P.kov===2)P.kov=false;gorevYeni();ses&&ses.tamam()}}}),
  SLH=silahKur({sc,P,O:()=>O,GP,ses:()=>ses,soyle,uyari,H,zemin,dolu,suY,dalga,ZR,KT,E,SR,cam,bakY:()=>bakY,bakX:()=>bakX,DVS,ILR,KRT,KPK,kisi,oyun:()=>oyun&&!uy,canlar:[()=>HVL.kisiler().values()],
   serbest:()=>!P.kov&&!P.bay&&ilk!==1&&ilk!==2,yiginlar:yiginYer()});
@@ -643,7 +648,7 @@ const evdeMi=()=>{if(dukkanda(P.x,P.z))return true;const [u,v]=AV.yerel(P.x,P.z)
  sesCev=dt=>{const kd=gorevKod(),ko=balVar(),yon=(x,z)=>{const dx=x-cam.position.x,dz=z-cam.position.z,u=Math.hypot(dx,dz);return [u,(-dx*n1.z+dz*n1.x)/Math.max(1,u)]},[eU,eP]=yon(E.x,E.z),A=[yon(-99.2,-301.4),yon(MG.ates[0],MG.ates[2])].sort((a,b)=>a[0]-b[0])[0];
   if(kd!==vuK){if(vuK&&kd&&VURG.has(kd)&&!uy)ses.muzik.vur('z1');vuK=kd}
   ses.cevre(dt,{gece:ZMN.gece,ic:evdeMi(),ocU:A[0],ocP:A[1],esU:eU,esP:eP,bin:P.bin,konus:ko});ses.muzik.gun(dt,{bin:P.bin,hiz:P.hiz,gece:ZMN.gece,aksam:ZMN.aksam,konus:ko})};
-const adimla=dt=>{dt=DVS.dt(Math.max(0,dt));zm+=dt;if(oyun||window.TEST){oyuncu(dt);if(Math.hypot(P.x-gX,P.z-gZ)>(P.bin?48:40))golgeTasi(P.x+Math.sin(P.yon)*Math.min(34,P.hiz*6),P.z+Math.cos(P.yon)*Math.min(34,P.hiz*6))}else esekDuz(dt);ZMN.gun(dt,CRK&&CRK.kod()||gorevKod()||'a0',P,HVL.kisiler().size>0);ortak.zm.value=zm;ortak.oy.value.set(P.x,P.y,P.z);kamera(dt);MGS.gun(cam.position);GP.kam(dt);kucuk(cam.position.x,cam.position.y,cam.position.z);UZK&&UZK.gun(cam.position.x,cam.position.y,cam.position.z);DV.balik.gun(zm,cam.position.x,cam.position.z);koylu(dt);HVL.gun(dt);suruGun(dt);kurtGun(dt);gt-=dt;if(gt<0){gt=.2;P.hk=golgede(P.x,P.y,P.z);let m=400;for(const q of SULAR){const u=Math.hypot(q[0]-cam.position.x,q[1]-cam.position.z)-q[2];if(u<m)m=u}P.dU=Math.max(0,m)}koyu+=((P.hk??1)-koyu)*Math.min(1,dt*6);nor(P.x,P.z,n2);const zy=P.bin?H(P.x,P.z):zemin(P.x,P.z,P.y);O.golge(yv.set(P.x,zy+.03,P.z),n2,gun,P.yuzer?0:koyu*.62*kis(1-(P.y-zy)*.4,.2,1));GP.golge(yv,n2,gun,P.yuzer?0:koyu*.62*kis(1-(P.y-zy)*.4,.2,1));nor(E.x,E.z,n2);const uE=Math.hypot(E.x-cam.position.x,E.z-cam.position.z);EG(yv.set(E.x,H(E.x,E.z)+.03,E.z),n2,gun,uE<60?(P.bin?koyu:1)*.5:0);lodGun();if(oyun)ekran(dt);
+const adimla=dt=>{dt=DVS.dt(Math.max(0,dt));zm+=dt;if(oyun||window.TEST){oyuncu(dt);if(Math.hypot(P.x-gX,P.z-gZ)>(P.bin?48:40))golgeTasi(P.x+Math.sin(P.yon)*Math.min(34,P.hiz*6),P.z+Math.cos(P.yon)*Math.min(34,P.hiz*6))}else esekDuz(dt);ZMN.gun(dt,CRK&&CRK.kod()||gorevKod()||'a0',P,HVL.kisiler().size>0);ortak.zm.value=zm;ortak.oy.value.set(P.x,P.y,P.z);kamera(dt);MGS.gun(cam.position);GP.kam(dt);YTN&&oyun&&YTN.gun(dt);kucuk(cam.position.x,cam.position.y,cam.position.z);UZK&&UZK.gun(cam.position.x,cam.position.y,cam.position.z);DV.balik.gun(zm,cam.position.x,cam.position.z);koylu(dt);HVL.gun(dt);suruGun(dt);kurtGun(dt);gt-=dt;if(gt<0){gt=.2;P.hk=golgede(P.x,P.y,P.z);let m=400;for(const q of SULAR){const u=Math.hypot(q[0]-cam.position.x,q[1]-cam.position.z)-q[2];if(u<m)m=u}P.dU=Math.max(0,m)}koyu+=((P.hk??1)-koyu)*Math.min(1,dt*6);nor(P.x,P.z,n2);const zy=P.bin?H(P.x,P.z):zemin(P.x,P.z,P.y);O.golge(yv.set(P.x,zy+.03,P.z),n2,gun,P.yuzer?0:koyu*.62*kis(1-(P.y-zy)*.4,.2,1));GP.golge(yv,n2,gun,P.yuzer?0:koyu*.62*kis(1-(P.y-zy)*.4,.2,1));nor(E.x,E.z,n2);const uE=Math.hypot(E.x-cam.position.x,E.z-cam.position.z);EG(yv.set(E.x,H(E.x,E.z)+.03,E.z),n2,gun,uE<60?(P.bin?koyu:1)*.5:0);lodGun();if(oyun)ekran(dt);
  if(AV.su[0].visible&&uzK(-2.75,10.36)>40)AV.su.forEach(m=>m.visible=false);if(ses&&oyun){const d=AV.su[0].visible?uzK(-2.75,10.36):400;const dx=sel.fx-cam.position.x,dz=sel.fz-cam.position.z,u=Math.hypot(dx,dz,GW-cam.position.y);cam.getWorldDirection(n1);ses.gun(dt,u,(-dx*n1.z+dz*n1.x)/Math.max(1,u),P.suda,Math.min(d*1.3,P.dU??400),ZMN.gece);sesCev(dt);ses.motor(d<60?.05/(1+(d/4)**2):0)}if(!window.CIZME)ciz()};
 // ---------------- golge haritasini oyuncunun cevresine tasi
 const ins=[...O.ms,...ES.ms,...EB.flatMap(b=>b.children),...KT.flatMap(n=>n.k.ms),...SR.flatMap(k=>k.k.ms)],kc=new T.OrthographicCamera(-1,1,1,-1,.1,1),kr=new T.WebGLRenderTarget(1,1);kc.position.set(0,-5e4,0);kc.updateMatrixWorld();let gX=0,gZ=0;
@@ -670,10 +675,11 @@ $('bar').style.width='100%';if(!window.GEC){$('yuk').hidden=true;$('menu').hidde
 const panel=a=>{if(a){oyun=false;for(const k in tus)tus[k]=false;$('hud').hidden=true;$('menu').hidden=true;if(document.pointerLockElement)document.exitPointerLock();hemen=true}else if(!$('hud').dataset.bek)basla();else{delete $('hud').dataset.bek}};
 PARA=paraKur({ILR,uyari,ses:()=>ses,panel});KRK=karakterKur({sc,H,P,cam,ILR,PARA,uyari,oyn:()=>O,takKoy,panel,ses:()=>ses});
 // ---------------- hikaye: kurtlar ve agil
+YTN=yetenekKur({sc,P,H,cam,GP,DVS,KRT,ILR,CAN,PARA,ses:()=>ses,ZR,soyle,uyari,oyun:()=>oyun&&!uy});KRT.carp=YTN.carp;KRT.krit=YTN.krit;
 CRK=cirokKur({adla,sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,CAN,GP,SLH,AGL,MSL,KUC,cam,gecer:kurtGec,poz,O:()=>O,ses:()=>ses,yerler:YER,bakY:()=>bakY,bakKoy:a=>{bakY=a;bakX=-.10},serbest:()=>gorevKod()==='son',saat:()=>ZMN.saat,yaz:()=>erkY(),yeni:()=>gorevYeni(),baslik:()=>gorevBas(),
  evden:n=>{if(EVDE.has(n)){EVDE.delete(n);n.x-=evK}},hepsiYerine:()=>{evT=0;evZ=true},suruAgil,koyB:(x,z,a)=>koyB(x,z,a),inDir:()=>{in_();if(P.bin){P.bin=false}},kalk:()=>kevKalk(),gopalVer:()=>{P.gopal=true;GP.gz()}});
 KYL=kisaYolKur({P,E,H,hedef:()=>CRK.hedef(),rota:()=>RO,uygun:()=>{if(!oyun||uy||!CRK.var||P.kov||KRT.f||P.otur||P.bay||P.suda||P.x>4e3||CRK.Y.karanlik)return false;const a=CRK.B[CRK.bolum].adim[CRK.adim];return a.kisa!==false},karart:(...a)=>CRK.Y.karart(...a),koy:(x,z,a)=>{koyB(x,z,a);if(P.bin){P.x=E.x;P.z=E.z}},gecer:kurtGec});
-window.OYUN={get PARA(){return PARA},get KRK(){return KRK},ISL,/* karakter kurulurken durulan yer: gol kiyisi */krkYer(x=gx+2.6,z=gz+13){P.x=x;P.z=z;P.y=H(P.x,P.z);P.yon=0;yX=1e9;yakinla(P.x,P.z);golgeTasi(P.x,P.z)},get KYL(){return KYL},get CRK(){return CRK},AGL,MSL,KUC,zil:()=>ses,PVP,KRT,DVS,ILR,SLH,uzk:()=>UZK,hvl:HVL,/* yonetici: giysi ve sopa */giyDeg:()=>giyDeg(),sort:()=>sortlu,sopaVer:()=>{P.gopal=true;GP.gz()},KPK,CAN,bayil,rb:{cit,DL,DLk,avluda,evIci,engel:D.engel,yakinla,YN,yol2,AV,KM2},
+window.OYUN={get YTN(){return YTN},get PARA(){return PARA},get KRK(){return KRK},ISL,/* karakter kurulurken durulan yer: gol kiyisi */krkYer(x=gx+2.6,z=gz+13){P.x=x;P.z=z;P.y=H(P.x,P.z);P.yon=0;yX=1e9;yakinla(P.x,P.z);golgeTasi(P.x,P.z)},get KYL(){return KYL},get CRK(){return CRK},AGL,MSL,KUC,zil:()=>ses,PVP,KRT,DVS,ILR,SLH,uzk:()=>UZK,hvl:HVL,/* yonetici: giysi ve sopa */giyDeg:()=>giyDeg(),sort:()=>sortlu,sopaVer:()=>{P.gopal=true;GP.gz()},KPK,CAN,bayil,rb:{cit,DL,DLk,avluda,evIci,engel:D.engel,yakinla,YN,yol2,AV,KM2},
  MEY,HLF,DKN,GOLC,yer,gopal:GP,MGS,/* deneme: yalniz yurume adimi */adim1:dt=>{yakinla(P.x,P.z);P.bin?(binek(dt),esekDuz(dt)):yaya(dt)},duvarda,DL,DLk,cit,eDv,TAS,tasY,eGetir,cagir,vv,BK:DV.BK,
  // telefon: ekran kartina gonderilen goruntu ve sabit sekillerin bellekteki kopyasi birakilir
  zaman:ZMN,ses:()=>ses,EVDE,cevir:(x,y)=>{if(oyun)bak(kis(x,-180,180),kis(y,-180,180))},gorevGit,

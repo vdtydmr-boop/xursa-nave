@@ -29,6 +29,8 @@ export const ilerlemeKur=({can,uyari,ses,sira,oyun})=>{let D=BOS(),uid='',yaz_=0
   calis(k,n){const a=usev(D.u[k]);D.u[k]=Math.min(9999,D.u[k]+n);yaz_=1;const b=usev(D.u[k]);if(b>a){tut();ciz();uyari(`${USTA.find(q=>q[0]===k)[1]} ${b}`)}},
   // kurt ya da kopek kovma: on oyun dakikasinda en cok alti kez puan verir
   kovdu(){if(zm-kovT>600){kovT=zm;kov=0}if(kov++<6)S.ver(8);S.calis('sopa',4)},
+  // olen kurt daha cok ogretir
+  oldurdu(reis){if(zm-kovT>600){kovT=zm;kov=0}if(kov++<16)S.ver(reis?40:10);S.calis('sopa',reis?12:5)},
   // gorev bitti: her gorev bir kez sayilir
   bitir(k,n){if(D.g.includes(k))return false;D.g.push(k);S.ver(n);return true},var:k=>D.g.includes(k),
   // gorev kodu her karede sorulur; yonetici atlamasi ve kayittan devam puan vermez

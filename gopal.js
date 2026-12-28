@@ -102,8 +102,11 @@ export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,d
   if(yak(E.x,E.z,2.0))return 'h';for(const k of SR)if(yak(k.x,k.z,1.8))return 'h';if(!P.kov)for(const k of KPK.K)if(yak(k.x,k.z,2.0))return 'h';return null};
  // iki el gerektiren islerde sopa sirttadir
  const bosEl=()=>{const m=kisiO().mod,d=durum();if(P.bin||P.yuzer||P.tir||P.dal||P.otur||P.as>0||P.bk>0||P.topla>0||P.selam>0||d.uy||d.mesgul||(d.ev||d.dolu)&&!P.kov)return false;if((P.tasi||P.rist>0)&&!(P.kov||d.ve>=11&&d.ilk===3))return false;return m==='dur'||m==='yuru'||m==='havada'};
- S.vur=()=>{const d=durum();if(!P.gopal||!d.oyun||alt>=0||P.bin)return false;if(!ist||!elde){if(P.kov)S.cek();return false}if(!bosEl())return false;if(vt>=0){if(vt>.16)vk=true;return true}const c=can();if(c){if(zm-soyT>4){soyT=zm;if(c==='h')soyle(P,'Na, guneh e!',1.6);else if(c.k)soyle(c,'Hêdî, kuro!',2)}return false}
+ S.vur=()=>{const d=durum();if(!P.gopal||!d.oyun||alt>=0||P.bin||oz)return false;if(!ist||!elde){if(P.kov)S.cek();return false}if(!bosEl())return false;if(vt>=0){if(vt>.16)vk=true;return true}const c=can();if(c){if(zm-soyT>4){soyT=zm;if(c==='h')soyle(P,'Na, guneh e!',1.6);else if(c.k)soyle(c,'Hêdî, kuro!',2)}return false}
   if(zm-son>1.1){vn=0;vi=0}else vi=vn>=2?2:vi===0?1:0;bas();return true};
+ // ozel vurus: bager doner (uc temas), erdhej yere iner, qerin sopa havada bagirir. f(kod, kacinci temas)
+ let oz=null;S.ozel=(k,f)=>{if(oz||!elde||alt>=0||!bosEl())return false;vt=-1;vk=false;oz={k,f,t:0,n:0};gecAl(.12);if(k!=='bager')P.yon=o.DVS()?o.DVS().nisan(durum().bakY,4.4,1.2):durum().bakY;return true};
+ const OZ={bager:{an:[.18,.46,.74],bit:.95},erdhej:{an:[.52],bit:1.05},qerin:{an:[.18],bit:.85}},ozGun=(dt,k)=>{const q=OZ[oz.k];oz.t+=dt;while(oz&&oz.n<q.an.length&&oz.t>=q.an[oz.n])oz.f(oz.k,oz.n++);const t=oz.t,R=oz.k==='bager'?kare(SAL[0].K,.40).slice():kare(SAL[2].K,oz.k==='erdhej'?t<.3?t*.8:t<.52?.24+(t-.3)*.48:Math.min(.6,.345+(t-.52)*.6):.2+.02*Math.sin(t*30));if(oz.k==='bager'){R[0]=.34;R[1]=-.12;R[2]=.22;R[3]=.97;R[4]=.04;R[5]=.22;R[6]=0;R[7]=.10}S.donus=oz.k==='bager'&&t<.86;poz.gopalLed(k,R,yum(0,.12,t)*(1-yum(q.bit-.12,q.bit,t)*.6),oz.k==='bager'?1:0);D.set(-R[3],R[4],R[5]).normalize();kv=.30;mod='salla';if(t>=q.bit){oz=null;S.donus=false;son=zm;gecAl(.34);mod='';tipA=-1}};
  const bas=()=>{vn=vi===2?0:vn+1;vt=0;vk=false;vy=o.DVS()?o.DVS().nisan(durum().bakY):durum().bakY;gucK=o.DVS()?o.DVS().vurus():1;S.sayi=(S.sayi+1)%900;gecAl(.13);ilkV++;gz()};
  const temas=()=>{const yn=vy,guc=(vi===2?1.25:1)*gucK,h=ses();let hit=false,N=null;for(const f of S.vurN)if(f(P.x,P.z,yn,guc))hit=true;
   // kati bir sey: duvar, kaya, agac
@@ -116,7 +119,8 @@ export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,d
  S.poz=dt=>{zm+=dt;const k=kisiO();if(alt>=0){v1.set(M.x+YSL.x*.98,M.y+YSL.y*.98,M.z+YSL.z*.98);poz.gopalAl(k,alt,AL,v1.x-P.x,v1.y-P.y,v1.z-P.z,P.yon);return}if(!P.gopal)return;if(P.kov&&!ist){S.cek();kovC=true}if(!!P.kov!==kovO){kovO=!!P.kov;if(!P.kov&&kovC){kovC=false;S.birak()}gz()}/* binince, evde ya da eli doluyken sirta gecer ve orada kalir; yeniden ele almak icin envantere tiklanir */if(ist&&!P.kov){const d=durum();if(P.bin||P.tasi||d.ev||d.dolu)S.birak()}
   const b=ist&&bosEl();if(b!==elde&&yT<=0)yT=.42;
   if(yT>0){yT-=dt;const q=1-yT/.42;if(q>.5&&elde!==b){elde=b;gecAl(.22);mod='';vt=-1;const s=ses();s&&s.adim('yaprak');gz()}if(k.mod==='dur'||k.mod==='yuru')poz.gopalSirt(k,Math.sin(Math.PI*kis(q,0,1)))}
-  if(!elde)return;
+  if(!elde){oz=null;S.donus=false;return}
+  if(oz){if(P.bay||P.bin||P.yuzer){oz=null;S.donus=false}else{ozGun(dt,k);return}}
   if(vt>=0){const s=SAL[vi];vt+=dt;if(vt>=s.vur&&vt-dt<s.vur)temas();if(vt-dt<s.vur-.13&&vt>=s.vur-.13){const h=ses();h&&h.vin(vi===2?1.15:1)}if(vk&&vt>.45){vi=vn>=2?2:vi===0?1:0;bas()}else if(vt>(vi===2?.68:.62)){vt=-1;son=zm;gecAl(.34);mod='';tipA=-1}}
   if(vt>=0){const R=kare(SAL[vi].K,vt);if(sT<.14&&vt<.5){/* carpinca geri teper */const g=(1-sT/.14)*.4;R[3]+=(vi===0?1:vi===1?-1:0)*g;R[4]+=(vi===2?1:.3)*g}poz.gopalLed(k,R,yum(0,.12,vt),SAL[vi].on);D.set(-R[3],R[4],R[5]).normalize();kv=.30;mod='salla';return}
   const sv=o.DVS()?o.DVS().sav:0;if(sv>.04&&k.mod!=='havada'){if(mod!=='sav'){gecAl(.16);mod='sav'}poz.gopalSav(k,sv);D.copy(SAVD);kv=.40;return}
