@@ -17,6 +17,7 @@ const YN=210,YV=5*12,yiginG=()=>{const r=ras(411),R=(a,b)=>a+(b-a)*r(),o=kap(),R
 // ---------------- sopa: 1.95 m agac, yapraklar bes sisten aktarilir (bes parca). +x boyunca, yapraklar -y'ye sarkar
 export const SPB=1.95,PRC=5;const PY=7,GEN=.80,sopaG=(tohum,kuru,n=4)=>{const r=ras(tohum),R=(a,b)=>a+(b-a)*r(),o=kap();for(let p=0;p<PRC;p++)for(let i=0;i<PY;i++){const g=i%2?1:-1,x0=-GEN+(p+(i+.5)/PY)*GEN*2/PRC+R(-.012,.012),L=R(.36,.47)*(kuru?.92:1),W=L*R(.20,.25)*(kuru?.72:1),f=R(-.55,.55)+(r()<.18?.9*g:0),lx=R(-.07,.07),ac=R(.05,.17),kv=R(-.03,.05),dn=R(0,6),c=Math.cos(f),e=Math.sin(f);
   yapr(o,(t,s)=>{const w=s*W*(.30+.70*yum(0,.28,t)),kr=(kuru?.045:.016)*Math.sin(t*(kuru?11:7)+dn+s*2)*Math.abs(s)+(kuru?.03:.010)*s*s;return [x0+lx*t+w*c-kr*e,.020-L*t+.030*Math.exp(-t*14)*0+.012*Math.sin(t*3),g*(.017+ac*L*Math.sin(Math.min(1,t*1.5)*1.5)*(1-.35*t)+kv*t*t)+w*e+kr*c]},n,kuru?R(.2,.6):R(.05,.55),R(.66,1.02)*(kuru?.86:1),undefined,kuru)}return bitir(o)};
+export {sopaG};
 const PV=(n=4)=>PY*n*12,odunG=()=>{const g=new T.CylinderGeometry(.0125,.0165,SPB,8,10).rotateZ(Math.PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setY(i,p.getY(i)+.006*Math.sin(x*3.1)+.002*Math.sin(x*17));p.setZ(i,p.getZ(i)+.005*Math.sin(x*2.3+1))}g.computeVertexNormals();return g};
 // ---------------- elle tutma. Kol iki kemikli olarak dogrudan cozulur, el cismin yonune oturur; boylece el ile cisim tek parca oynar
 // b: kopru kemigi (5 sag, 17 sol). Q el donusu, of cismin elin icindeki yeri, p dunyadaki yeri, po dirsegin baktigi yon, w karisma

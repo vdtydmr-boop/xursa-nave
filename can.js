@@ -11,4 +11,4 @@ export const canKur=({hrt,arka})=>{let N=5,AC=26,BO=6.5;const kis=(v,a,b)=>Math.
  return {get can(){return c},get N(){return N},
   // seviye atladikca yay daha cok dilime bolunur (5 ile 8 arasi)
   boy(n){if(n===N)return;c=c>=N?n:Math.min(c,n);N=n;AC=130/n;BO=n>6?5.4:6.5;s.setAttribute('aria-valuemax',N);s.firstElementChild.innerHTML=dilY();D=[...s.querySelectorAll('.d')];son=-1;yaz()},/* true: can bitti */vur(n=1){if(c<=0||window.GEC&&GEC.olmez/* yonetici gucu */)return false;c=Math.max(0,Math.ceil(c-.35)-n);t=0;yaz();K.animate([{opacity:1},{opacity:.75,offset:.2},{opacity:c<=1.05?.4:0}],{duration:850,easing:'ease-out'});s.animate([{transform:'scale(1)'},{transform:'scale(1.09)',offset:.25},{transform:'scale(1)'}],{duration:420,easing:'ease-out'});return c<=0},
-  dol(){c=N;t=99;yaz()},gun(dt,{kov,otur}){t+=dt;if(c<=0||c>=N)return;if(!kov&&t>(otur?3:8)){c=Math.min(N,c+dt*(otur?.45:.2));yaz()}}}};
+  iyi(n=1){if(c<=0)return;c=Math.min(N,c+n);yaz()},dol(){c=N;t=99;yaz()},gun(dt,{kov,otur}){t+=dt;if(c<=0||c>=N)return;if(!kov&&t>(otur?3:8)){c=Math.min(N,c+dt*(otur?.45:.2));yaz()}}}};
