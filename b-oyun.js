@@ -353,8 +353,10 @@ const yaya=dt=>{const [ix,iz,kos]=yon4(),var_=ix||iz,x0=P.x,z0=P.z;const W=suY(P
 const MR={dh:3.35/12.3,ust:2.8,v:h=>9.78+.59*h/3.35,u:10.63},MC=MR.ust/MR.dh,mrKok=y=>MR.v(y+.95)-.43,mrSon=10.98,mrYer=m=>{const y=Math.min(m.c,MC)*MR.dh,v=mrKok(y);return [v+(mrSon-v)*m.w,y]},
  // merdivenin tam dibi (yuzu merdivene donuk) 1, damdaki basi -1; kosenin ardindan ya da duvarin otesinden cikilmaz
  merYer=()=>{const [u,v]=AV.yerel(P.x,P.z),d=Math.abs(u-MR.u);if(P.y<AV.Y0+1)return d<.65&&v>8.6&&v<10.5&&(SIS.elde()||Math.cos(P.yon-Math.atan2(AV.W(0,1)[0]-AV.W(0,0)[0],AV.W(0,1)[1]-AV.W(0,0)[1]))>.25)?1:0;return P.y>AV.Y0+2&&d<.6&&v>10.4&&v<11.5?-1:0},
- tirBas=yon=>{const m={yon,c:yon>0?0:MC,w:yon>0?0:1,t:0,hz:0,gh:0};const [v]=mrYer(m),q=AV.W(MR.u,v);kaydir(P.x-q[0],P.z-q[1],0);P.x=q[0];P.z=q[1];P.hiz=0;P.vy=0;P.tir=m},
- tirman=dt=>{const m=P.tir,iz=yon4()[1];m.t+=dt;if(iz>.35)m.yon=1;else if(iz<-.35)m.yon=-1;const b=m.t<.38?0:1;m.hz+=((b*m.yon*(Math.abs(iz)>.35?3.5:3.0))-m.hz)*Math.min(1,dt*7);const c0=m.c,w0=m.w;
+ tirBas=yon=>{const m={yon,c:yon>0?0:MC,w:yon>0?0:1,t:0,hz:0,gh:0};const [v]=mrYer(m),q=AV.W(MR.u,v);kaydir(P.x-q[0],P.z-q[1],0);P.x=q[0];P.z=q[1];P.hiz=0;P.vy=0;P.tir=m;
+  // basarken zaten tutulan yon tusu birakilana kadar sayilmaz: ileri basili inmek isteyen hep geri cikiyordu
+  m.tut=Math.sign(Math.round(yon4()[1]))},
+ tirman=dt=>{const m=P.tir,iy=yon4()[1];if(m.tut&&iy*m.tut<=.35)m.tut=0;const iz=m.tut?0:iy;m.t+=dt;if(iz>.35)m.yon=1;else if(iz<-.35)m.yon=-1;const b=m.t<.38?0:1;m.hz+=((b*m.yon*(Math.abs(iz)>.35?3.5:3.0))-m.hz)*Math.min(1,dt*7);const c0=m.c,w0=m.w;
   if(m.w>0||m.c>=MC&&m.yon>0){m.w=kis(m.w+m.hz*dt*.44,0,1);if(m.yon<0&&m.w<=0)m.c=MC-.001}else m.c=kis(m.c+m.hz*dt,0,MC);
   m.gh=Math.abs(m.w-w0)/Math.max(dt,.001)*(mrSon-mrKok(MR.ust));const [v,y]=mrYer(m),q=AV.W(MR.u,v);P.x=q[0];P.z=q[1];P.y=AV.Y0+y;const a=Math.atan2(AV.W(0,1)[0]-AV.W(0,0)[0],AV.W(0,1)[1]-AV.W(0,0)[1]);P.yon+=acf(a-P.yon)*Math.min(1,dt*9);if(m.t<1.1)bakY+=acf(a-.62-bakY)*Math.min(1,dt*4.5);P.hiz=P.gh=P.gr=0;P.vy=0;P.yerde=true;
   if(Math.floor(m.c+.25)!==Math.floor(c0+.25)||m.w>0&&Math.floor(m.w*2)!==Math.floor(w0*2))ses&&ses.adim('tas',false);
