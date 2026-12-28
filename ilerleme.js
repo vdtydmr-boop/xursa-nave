@@ -7,7 +7,7 @@ export const USTA=[['sopa','Gopal'],['coban','Şivantî'],['cift','Cotkarî'],['
 const seviye=x=>{let i=0;while(i<9&&x>=ESIK[i+1])i++;return i+1},usev=p=>{let i=0;while(i<5&&p>=UESIK[i+1])i++;return i};
 const BOS=()=>({s:1,xp:0,u:{sopa:0,coban:0,cift:0,tic:0,day:0},g:[],e:{},x:{},t:0});
 // ek kayitlar: kr karakter, pr para, zv bostan ve tutun, ev ev, yt ogrenilen yetenekler. Hepsi kucuk sayi dizisi
-const EKAD=['kr','pr','zv','ev','yt'],ekOku=v=>Array.isArray(v)&&v.length<=160&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<1e14)?v.slice():null;
+const EKAD=['kr','pr','zv','ev','yt','kp'],ekOku=v=>Array.isArray(v)&&v.length<=160&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<1e14)?v.slice():null;
 // yabanci ya da eski veri: yalniz beklenen turde ve aralikta olan alinir
 const oku=s=>{let q=s;if(typeof s==='string')try{q=JSON.parse(s)}catch{return null}if(!q||typeof q!=='object'||q.s!==1)return null;const r=BOS(),n=(v,m)=>Number.isFinite(v)?kis(Math.round(v*10)/10,0,m):0;r.xp=n(q.xp,99999);for(const k in r.u)r.u[k]=n(q.u&&q.u[k],9999);if(Array.isArray(q.g))r.g=[...new Set(q.g.filter(v=>typeof v==='string'&&/^[a-z0-9]{1,8}$/.test(v)))].slice(0,150);if(q.e&&typeof q.e==='object')for(const k of Object.keys(q.e).slice(0,30))if(/^[a-z]{1,10}$/.test(k))r.e[k]=n(q.e[k],999);if(q.x&&typeof q.x==='object')for(const k of EKAD){const v=ekOku(q.x[k]);if(v)r.x[k]=v}r.t=n(q.t,1e14);return r};
 export const ilerlemeKur=({can,uyari,ses,sira,oyun})=>{let D=BOS(),uid='',yaz_=0,kd=null,atla=true,ilk=true,kov=0,kovT=0,zm=0,/* ogrenilen ek can */cE=0;

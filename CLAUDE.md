@@ -36,11 +36,11 @@ Yapma:
 | Vadi, göl, değirmen, mağara | `a-dunya.js` `arazi.js` `degirmen.js` `selmagara.js` `buyukkaya.js` `kaya.js` |
 | Tütün işi, bostan | `tutun.js` `sis.js` `zevi.js` |
 | Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` `hafiflet.js` `kemik.js` `kara.js` |
-| Harita ve yol tarifi | `harita.js` `rota.js` `kisayol.js` |
+| Harita, görev seçimi ve yol tarifi | `nexse.js` `harita.js` `rota.js` `batiyol.js` `kisayol.js` |
 | Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `yetenek.js` `fer.js` `gopal.js` `silah.js` |
 | Karakter, giysi, para, dükkân | `karakter.js` `para.js` `carsi.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
-| Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` |
+| Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` `kucikbak.js` |
 | Gün, gece, mevsim | `zaman.js` `mevsim.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `sohbet.js` `kurt-ag.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` `notcu.js` |
 | Telefon, başlangıç öğreticisi | `dokun.js` `ogret.js` |

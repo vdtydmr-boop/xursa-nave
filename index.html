@@ -48,7 +48,7 @@ summary{width:max-content;padding:10px 4px;margin-left:-4px;border-radius:6px;fo
 /* pencereler */
 #son,#not,#isin,#hata{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:#17140f8c;animation:bel .25s ease-out}#son>div,#not>div,#hata>div{width:min(460px,100%);padding:26px 30px 28px;border-radius:18px;background:#1b1710f7;box-shadow:0 24px 70px #0009,inset 0 0 0 1px var(--cizgi)}#son h2,#hata h2,#not h2{font:400 34px/1.15 var(--bas);margin:0 0 10px}#son p{margin:0 0 24px;font-size:18px;color:var(--soluk)}#son button,#not button{margin:0 10px 0 0}
 #not h2{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-size:26px}#notY{font:14px "Segoe UI",system-ui,sans-serif;color:var(--soluk);font-variant-numeric:tabular-nums}#not textarea{display:block;width:100%;height:120px;margin:4px 0 16px;padding:12px 14px;border:0;border-radius:10px;background:var(--krem);color:var(--murekkep);font:17px/1.4 "Segoe UI",system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text}#not textarea:focus-visible{outline:2px solid var(--altin);outline-offset:2px}#notD:empty{display:none}#notD{margin:14px 0 0;color:var(--altin);font-size:15px}
-#isin{gap:14px;background:#17140ff0}#isinY{padding:0 12px;text-align:center;font-size:17px}#isinK{position:relative;width:min(88vw,540px,calc((100vh - 96px)*.6985));aspect-ratio:776/1111;border-radius:14px;box-shadow:0 0 0 1px #e0b87880,0 20px 60px #000a;cursor:crosshair}#isinC{width:100%;height:100%;display:block;border-radius:14px}
+#isin{gap:14px;background:#17140ff0}#isinY{padding:0 12px;text-align:center;font-size:17px}#isinK{position:relative;width:min(88vw,540px,calc((100vh - 96px)*.9244));aspect-ratio:1027/1111;border-radius:14px;box-shadow:0 0 0 1px #e0b87880,0 20px 60px #000a;cursor:crosshair}#isinC{width:100%;height:100%;display:block;border-radius:14px}
 #hata{background:var(--koyu)}#hata small{color:var(--soluk);font-size:15px}
 body:has(#not:not([hidden])) #menu,body:has(#isin:not([hidden])) #menu{visibility:hidden;transition:none}
 /* uzak yere gidis */
@@ -89,7 +89,7 @@ const git=()=>{const p=es((parseFloat(b.style.width)||0)/100);if(p<=v)return;v=p
 (()=>{const DOSYA=`a-dunya ag arazi arkadas b-dunya b-insan b-oyun b-ses carsi baglama bati buyukkaya can degirmen dikan dogu dovus
   dokun ev gok gol gopal grafik halef harita hayvan hesap hesap-ayar heval ilerleme kaya kisi kopek kurt mal kurt-ag meydan muzik rota selmagara sesler silah
   seyrek sikisci sikistir sis su tutun uzak yilan yetenek yonet yurus zevi zaman zerre kemik kara kisayol cirok cirok-agil cirok-gece cirok-yer agil mesale kucik sohbet mevsim fer
-  hafiflet notcu ogret karakter para`.split(/\s+/),
+  hafiflet notcu ogret nexse batiyol kucikbak karakter para`.split(/\s+/),
  KISA='grafik a-dunya b-dunya b-insan kisi b-ses b-oyun gok kaya su ev hayvan'.split(' '),v=/^https?:/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname)?'?v='+Date.parse(document.lastModified)/1000:'',I={three:'./three.js'};
  for(const d of DOSYA){I['./'+d+'.js']='./'+d+'.js'+v;if(KISA.includes(d))I[d]='./'+d+'.js'+v}
  const e=document.createElement('script');e.type='importmap';e.textContent=JSON.stringify({imports:I});document.currentScript.after(e)})();
@@ -118,13 +118,13 @@ const GEC=window.GEC={ren:null,ses:null,tus:{},
  sirada(ad,yap){const d=document.createElement('div'),an=(a,b)=>d.animate([{opacity:a},{opacity:b}],{duration:800,easing:'ease-in-out',fill:'forwards'});d.id='gecis';d.innerHTML='<small>Paşê…</small><b></b><i></i>';d.children[1].textContent=ad;document.body.appendChild(d);an(0,1);
   setTimeout(()=>{yap();setTimeout(()=>{an(1,0);setTimeout(()=>d.remove(),850)},1500)},850)},
  // kucuk harita: harita.js cizer. d: {a bakis, yon, bin, hiz, ev, hedef, uz}; yakinlik yere gore: avluda 15 m, yaya 40 m, esekte 75-95 m
- harita(x,z,dt,d){const {g,b,o,H}=HR;if(!b||!H||!d)return;const L=OYUN.rota(),y=(d.ev?15:d.bin?75+Math.min(20,d.hiz*3):40)*Math.sqrt(b/172);$('ok').style.transform=`rotate(${H.kucuk(g,b,o,dt,{x,z,a:d.a,yon:d.yon,yari:y,rota:L,hedef:d.hedef,uz:d.uz,ark:GEC.ark})}rad)`;
+ harita(x,z,dt,d){const {g,b,o,H}=HR;if(!b||!H||!d)return;const L=OYUN.rota(),y=(d.ev?15:d.bin?75+Math.min(20,d.hiz*3):40)*Math.sqrt(b/172);$('ok').style.transform=`rotate(${H.kucuk(g,b,o,dt,{x,z,a:d.a,yon:d.yon,yari:y,rota:L,hedef:d.hedef,uz:d.uz,ark:GEC.ark,nok:GEC.nok&&GEC.nok()})}rad)`;
   // haritanin disinda sabit duran bilgi: simdi gidilecek yon (cizginin birkac metre ilerisi) ve kalan yol
   const e=$('hrtY'),Y=OYUN.yolD(),q=d.hedef&&Y&&Y.ileri(d.bin?11:5);if(!q){e.hidden=true;HR.y=null;return}let r=(d.a-Math.atan2(q[0]-x,q[1]-z)-(HR.y??0))%6.2832;if(r>Math.PI)r-=6.2832;if(r<-Math.PI)r+=6.2832;HR.y=HR.y==null?r:HR.y+r*(1-Math.exp(-dt*9));if(Math.abs(HR.y-(HR.yy??9))>.03){HR.yy=HR.y;e.firstChild.style.transform=`rotate(${HR.y.toFixed(3)}rad)`}e.hidden=false;if((HR.t=(HR.t||0)-dt)<0){HR.t=.4;const u=d.uz,m=u?(u>60?Math.round(u/10)*10:Math.round(u))+' m':'';if(e.lastChild.textContent!==m)e.lastChild.textContent=m}},
  // butun harita (H): ayni cizim, kuzey yukarida
  buyuk(){const c=$('isinC'),H=HR.H,P=OYUN.P,h=OYUN.gorH();if(!H)return;const o=Math.min(2,devicePixelRatio||1);c.width=Math.round(c.clientWidth*o);c.height=Math.round(c.clientHeight*o);H.buyuk(c,{x:P.x,z:P.z,yon:P.yon,rota:OYUN.rota(),hedef:h&&[h[0],h[2]],ark:GEC.ark,ad:[['Xursa Navê',-95,-392],['Elîpaşa',95,452],['Cihê masiyan',-62,387],['Aşê kevn',62,99]]})}};
 const HR={g:$('hrtC').getContext('2d',{alpha:false}),b:0,o:1,H:null},hrB=()=>{HR.b=$('hrt').clientWidth;HR.o=Math.min(2,devicePixelRatio||1);{const r=$('hrt').getBoundingClientRect();GEC.hrR=[r.left,r.top,r.bottom]}if(HR.b)$('hrtC').width=$('hrtC').height=Math.round(HR.b*HR.o)},hrG=new ResizeObserver(hrB);hrG.observe($('hrt'));addEventListener('resize',hrB);
-import('./harita.js').then(m=>m.haritaKur(n=>VAR[n])).then(H=>{HR.H=H;hrB()});
+import('./harita.js').then(m=>m.haritaKur(n=>VAR[n])).then(H=>{HR.H=H;GEC.hrY=()=>H.yer;GEC.hrH=()=>H;hrB()});
 // agir adimlardan once ekrana bir kare birak ki yukleme cizgisi aksin
 const nefes=()=>new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,150)});
 (async()=>{await import('./dokun.js');await oyun();await nefes();OYUN.isit();await nefes();
@@ -178,7 +178,7 @@ addEventListener('keydown',e=>{if(!$('isin').hidden){if(e.code==='KeyH'||e.key==
  if(!GEC.serbest)$('serbest').click();
  const P=OYUN.P;$('isinY').textContent=`Gitmek istediğiniz yere tıklayın. Kapatmak için haritanın dışına tıklayın (H)`;
  for(const k in GEC.tus)GEC.tus[k]=false;$('isin').hidden=false;GEC.buyuk();if(document.pointerLockElement)document.exitPointerLock()},true);
-$('isinK').onclick=e=>{const r=$('isinK').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*776-220*M,z=(e.clientY-r.top)/r.height*1111-546*M;
+$('isinK').onclick=e=>{const r=$('isinK').getBoundingClientRect(),y=GEC.hrY(),x=(e.clientX-r.left)/r.width*y.EN+y.X0,z=(e.clientY-r.top)/r.height*y.BOY+y.Z0;
  if(!OYUN.sinir(x,z)){$('isinY').textContent='Oraya gidilemiyor, başka bir yere tıklayın.';return}
  OYUN.git(x,z);kapat()};
 })();

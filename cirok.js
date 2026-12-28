@@ -40,16 +40,18 @@ export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL
   bayil(s){Y.karart('…',()=>{P.kov=false;KRT.bit();CAN.dol();const [x,z,a]=q.geri;o.koyB(x,z,a||0);s.f=0;s.bk=3.5;s.yn=(s.yn||0)+1;q.ayil&&q.ayil(s)},2);return true},cik(){if(KRT.f)KRT.kac();q.cik&&q.cik()}});
  // ---------------- bolumler
  const B=[...agilBolum(Y),...geceBolum(Y)];
- const A=()=>bn>=0&&bn<B.length?B[bn].adim[an]:null,acik=()=>o.serbest()&&!!A();
+ // Bolumler arka arkaya gelmez: biten bolumden sonra ARA dakikasi (gercek saat) hikaye susar, koyde baska isler yapilir. 'cirokz': yeni bolumun acilacagi an (sn)
+ const ARA=[8,14,14,18,22,26,16,16],simdi=()=>Math.floor(Date.now()/1000),kalan=()=>bn>=0&&bn<B.length?Math.max(0,Math.min(1800,ILR.esya('cirokz')-simdi())):0;let bek=false,bT=0;
+ const A=()=>!bek&&bn>=0&&bn<B.length?B[bn].adim[an]:null,acik=()=>o.serbest()&&!!A();
  const hazir=()=>{const a=A();if(!a)return;for(const ad of a.kisiler||(a.kisi?[a.kisi]:[])){const n=kisi(ad);TUT.add(n);o.evden(n);if(!(s.kt&&s.kt.has(ad)))n.selam=false}};
  const gir=(i,sus)=>{const e=A();if(e&&e.cik)e.cik();for(const n of [...TUT])if(!yer0.has(n))TUT.delete(n);an=i;s={t:0,kt:new Set()};const a=A();if(!a)return;ILR.esyaKoy('cirokad',an);hazir();if(a.gir)a.gir(s);if(!sus){o.yeni();if(a.baslik||i===0)o.baslik()}};
- const ileri=()=>{const b=B[bn];if(an+1<b.adim.length){const y=b.adim[an+1],g=y.saat||b.saat,h=o.saat(),/* ayni gun icinde kararma yok: saat gozle gorulur akar */f=an===0&&g&&(h>g[1]+.6||h<g[0]-8);ses()&&ses().tamam();if(f||y.karart)Y.karart(y.karart||b.vakit||'',()=>gir(an+1),2);else gir(an+1)}else bitir()};
- const bitir=()=>{const b=B[bn],e=A();if(e&&e.cik)e.cik();ILR.bitir(b.kod,b.xp);ILR.esyaKoy('cirok',bn+1);ILR.esyaKoy('cirokad',0);bn++;an=0;dunya();if(b.son)b.son();if(bn<B.length)gir(0);else{for(const n of [...TUT])if(!yer0.has(n))TUT.delete(n);o.yeni()}ses()&&ses().muzik.vur('z1')};
+ const ileri=()=>{const b=B[bn];if(an+1<b.adim.length){const y=b.adim[an+1],g=y.saat||b.saat,h=o.saat(),/* ayni gun icinde kararma yok: saat gozle gorulur akar */f=an===0&&g&&(h>g[1]+.6||h<g[0]-8);ses()&&ses().tamam();o.basladi&&o.basladi();if(f||y.karart)Y.karart(y.karart||b.vakit||'',()=>gir(an+1),2);else gir(an+1)}else bitir()};
+ const bitir=()=>{const b=B[bn],e=A();if(e&&e.cik)e.cik();ILR.bitir(b.kod,b.xp);ILR.esyaKoy('cirok',bn+1);ILR.esyaKoy('cirokad',0);bn++;an=0;if(bn<B.length)ILR.esyaKoy('cirokz',simdi()+ARA[bn]*60);dunya();if(b.son)b.son();o.bitti&&o.bitti();if(bn<B.length){for(const n of [...TUT])if(!yer0.has(n))TUT.delete(n);s={t:0,kt:new Set()};bek=true;o.yeni()}else{for(const n of [...TUT])if(!yer0.has(n))TUT.delete(n);o.yeni()}ses()&&ses().muzik.vur('z1')};
  // kayda gore dunya: agil, surunun yeri, kopek, mesale
- const dunya=()=>{const n=ILR.esya('cirok');AGL.kur(n>=4?3:0,1);AGL.yigin(n>=4?6:22);AGL.iz(n>=1?1e3:0);AGL.yuk(0);AGL.ates.forEach((_,i)=>{if(n>=2&&i===0||n>=5)AGL.atesKoy(i,1);else AGL.atesKoy(i,0)});KUC.koy(n>=8?2:n>=5?1:0);if(MSL.var)MSL.esya();const sv=kisi('sivan');if(n>=3&&n<=8&&n!==7)Y.tasi(sv,...o.yerler.sivan);else if(yer0.has(sv)&&n!==7)Y.geri(sv);if(n>=4)o.suruAgil(true);else o.suruAgil(false)};
- const S={B,Y,get var(){return acik()},get bolum(){return bn},get adim(){return an},get s(){return s},bitti:()=>bn>=B.length,
+ const dunya=()=>{const n=ILR.esya('cirok');AGL.kur(n>=4?3:0,1);AGL.yigin(n>=4?6:22);AGL.iz(n>=1?1e3:0);AGL.yuk(0);AGL.ates.forEach((_,i)=>{if(n>=2&&i===0||n>=5)AGL.atesKoy(i,1);else AGL.atesKoy(i,0)});KUC.koy(n>=5?1:0);if(MSL.var)MSL.esya();const sv=kisi('sivan');if(n>=3&&n<=8&&n!==7)Y.tasi(sv,...o.yerler.sivan);else if(yer0.has(sv)&&n!==7)Y.geri(sv);if(n>=4)o.suruAgil(true);else o.suruAgil(false)};
+ const S={B,Y,get var(){return acik()},get bolum(){return bn},get adim(){return an},get s(){return s},bitti:()=>bn>=B.length,/* dinlenme: yeni bolume kalan saniye */get ara(){return bek?kalan():0},get ad(){return bn>=0&&bn<B.length?B[bn].ad:''},
   // yonetici: bolume git
-  git(i,j=0){const e=A();if(e&&e.cik)e.cik();for(const b of B)if(b.birak)b.birak();if(KRT.f)KRT.bit();P.kov=false;Y.geriHepsi();TUT.clear();ILR.esyaKoy('cirok',i);ILR.esyaKoy('cirokad',0);if(i>=4&&!MSL.var)MSL.ver();bn=i;an=0;dunya();gir(j)},
+  git(i,j=0){const e=A();if(e&&e.cik)e.cik();for(const b of B)if(b.birak)b.birak();if(KRT.f)KRT.bit();P.kov=false;Y.geriHepsi();TUT.clear();ILR.esyaKoy('cirok',i);ILR.esyaKoy('cirokad',0);ILR.esyaKoy('cirokz',1);bek=false;o.basladi&&o.basladi();if(i>=4&&!MSL.var)MSL.ver();bn=i;an=0;dunya();gir(j)},
   tut:n=>TUT.has(n)&&acik()||yer0.has(n),
   kod:()=>{const a=A();if(!acik())return null;const b=B[bn];return an===0&&!a.saat?null:a.saat||b.saat||null},
   yazi(){const a=A();return a&&o.serbest()?[`Çîrok ${bn+1}/${B.length} · ${B[bn].ad}`,typeof a.yazi==='function'?a.yazi(s):a.yazi]:null},
@@ -61,7 +63,8 @@ export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL
   konustu(n,t){const a=A();if(!acik()||!a)return;if(a.kisi===n.ad&&!s.kd)s.kd=Math.max(.5,t-1.2);else if(a.kisiler&&a.kisiler.includes(n.ad)){s.kt.add(n.ad);o.yaz();if(s.kt.size>=a.kisiler.length)s.kd=Math.max(.5,t-1.2)}},
   // kurtlardan bayildi: bolum kendi yerinde ayiltir
   bayildi(){const a=A();return !!(acik()&&a&&a.bayil&&a.bayil(s))},kavga:()=>{const a=A();return !!(acik()&&a&&a.kavga)},
-  gun(dt){if(!(dt>0))return;zm+=dt;const h=ILR.esya('cirok')+'|'+o.serbest();if(h!==anh){const yeni=!anh.endsWith('true');anh=h;if(o.serbest()&&(bn!==ILR.esya('cirok')||yeni)){const e=A();if(e&&e.cik)e.cik();bn=ILR.esya('cirok');dunya();let i=Math.min(ILR.esya('cirokad'),bn<B.length?B[bn].adim.length-1:0);const a=bn<B.length&&B[bn].adim[i];if(a&&a.don!==undefined)i=a.don;an=0;gir(i,true);o.yeni()}}
+  gun(dt){if(!(dt>0))return;zm+=dt;const h=ILR.esya('cirok')+'|'+o.serbest();if(h!==anh){const yeni=!anh.endsWith('true');anh=h;if(o.serbest()&&(bn!==ILR.esya('cirok')||yeni)){const e=A();if(e&&e.cik)e.cik();bn=ILR.esya('cirok');/* ana gorevler yeni bitti: once bir nefes, bostan */if(!ILR.esya('cirokz'))ILR.esyaKoy('cirokz',bn||ILR.esya('cirokad')?1:simdi()+ARA[0]*60);bek=!ILR.esya('cirokad')&&kalan()>0;dunya();let i=Math.min(ILR.esya('cirokad'),bn<B.length?B[bn].adim.length-1:0);const a=bn<B.length&&B[bn].adim[i];if(a&&a.don!==undefined)i=a.don;an=0;if(!bek)gir(i,true);o.yeni()}}
+   if(bek&&o.serbest()&&(bT-=dt)<0){bT=1;if(!kalan()){bek=false;gir(0,true);o.hazir&&o.hazir(B[bn].ad)}}
    AGL.gun(dt,zm,cam);
    if(kar_){kar_.t+=dt;if(kar_.f===0&&kar_.t>1){kar_.f=1;o.hepsiYerine();kar_.fn();o.saatAtla()}if(kar_.f===1&&kar_.t>kar_.sn){kar_.f=2;kar_.e.style.opacity=0}if(kar_.t>kar_.sn+.9){kar_.e.remove();kar_=null}P.hiz=0;if(kar_)return}
    const a=A();if(!acik()||!a)return;s.t+=dt;if(s.fn&&(s.is-=dt)<0){const f=s.fn;s.fn=null;f()}if(s.kd){if((s.kd-=dt)<=0){s.kd=0;const f=a.sonra;if(f&&f(s))return;ileri()}return}if(a.gun&&a.gun(dt,s))ileri()}};

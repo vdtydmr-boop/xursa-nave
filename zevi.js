@@ -132,7 +132,7 @@ export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,
   // tohum degistir (dukkandan son alinan ya da sayi ile)
   secim(){const L=tohum();sec=L[(L.indexOf(sec)+1)%Math.max(1,L.length)]||1},
   // gorev kutusunun alt satiri; serbestte ana gorev
-  satir:()=>serbest()?sonY:'',
+  satir:()=>sonY,
   // hedef: once bahce kapisi, sonra isin yeri; satista dukkan
   hedef(dukkan){if(!D[0]||!D[XK+3]){const n=kisi('imo');return [n.x,n.y+2.1*n.b,n.z]}if(!hdf)return null;if(!hdf[1])return dukkan();const [q,o]=hdf[1],[x,z]=o?O_(...(odada()||uzO(...KP)<1.3?q:KP)):W(...q);return [x,H(x,z)+1.5,z]},
   sifirla(){D=BOS();koy()},
