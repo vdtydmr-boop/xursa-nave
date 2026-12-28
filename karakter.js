@@ -3,7 +3,7 @@ import * as T from 'three';
 import {insanYap,poz,parcaVar,parcaYukle,turet} from 'kisi';
 const $=i=>document.getElementById(i),kis=(v,a,b)=>v<a?a:v>b?b:v;
 // yuzler: [parca adi, cins]
-const YUZ=[['e1',1],['e2',1],['e3',1],['e4',1],['e5',1],['e6',1],['ea',1],['eb',1],['ec',1],['e8',1],['k1',2],['k2',2],['k4',2],['k5',2],['k6',2],['k7',2]];
+const YUZ=[['e1',1],['e2',1],['e3',1],['e4',1],['e5',1],['ea',1],['eb',1],['ec',1],['e8',1],['k1',2],['k2',2],['k4',2],['k5',2],['k6',2],['k7',2]];
 const TEN=['#e3bd98','#d3a47c','#c08a62','#a9744e','#8c5c3e','#6d4630'],SAC=['#14100d','#2b1c13','#4a3122','#74502f','#a27a45','#8f8a82'];
 const KOYU=['#2b3140','#3a3f45','#46513f','#5b4a3a','#23201d','#5a2430'];
 // giysiler: ad, cins (0 herkes), fiyat, ust ve alt renk secenekleri, m govde (kadininki m2), k(ust, alt) boyalar. Internette sirasi gider: yenisi sona eklenir
@@ -27,7 +27,7 @@ export const GIYSI=[
 export const BASLIK=[{ad:'Bê kefî',c:0,f:0},{ad:'Kefiya reş',c:1,f:60,p:'pusi',r:['#efeae0','#2b2b2e']},{ad:'Kefiya sor',c:1,f:60,p:'pusi',r:['#efe6da','#8d2222']},{ad:'Kefiya spî',c:1,f:60,p:'pusi2',r:['#efe9da','#cbbfa6']},{ad:'Kefiya kesk',c:1,f:60,p:'pusi',r:['#e6e6d4','#2f5a3a']},
  {ad:'Laçika spî',c:2,f:0,p:'ortu',r:['#f1ead9','#c9b48a']},{ad:'Laçika sor',c:2,f:40,p:'ortu',r:['#a8323a','#e8c257']},{ad:'Laçika şîn',c:2,f:40,p:'ortu',r:['#3f6a8c','#efe0c0']}];
 // g: [cins 1 erkek 2 kadin, yuz, ten, sac, giysi, ust renk, alt renk, baslik, forma numarasi]
-const EN=[2,YUZ.length-1,TEN.length-1,SAC.length-1,GIYSI.length-1,5,5,BASLIK.length-1,99],ILK=[1,0,2,0,0,0,0,0,47],ILKK=[2,11,1,1,10,0,0,0,21];
+const EN=[2,YUZ.length-1,TEN.length-1,SAC.length-1,GIYSI.length-1,5,5,BASLIK.length-1,99],ILK=[1,0,2,0,0,0,0,0,47],ILKK=[2,10,1,1,10,0,0,0,21];
 const uy=(L,i,c)=>L[i].c===0||L[i].c===c;
 // yabanci ya da eski veri: araligi tutmayan kabul edilmez
 export const gorOku=g=>Array.isArray(g)&&g.length>=9&&g.slice(0,9).every((v,i)=>Number.isInteger(v)&&v>=(i===0?1:0)&&v<=EN[i])&&YUZ[g[1]][1]===g[0]&&uy(GIYSI,g[4],g[0])&&uy(BASLIK,g[7],g[0])?g.slice(0,9):null;
@@ -39,7 +39,7 @@ const formaDoku=(gv,ad,no)=>{const k=gv+'|'+ad+'|'+no;if(FD.has(k))return FD.get
   t=new T.CanvasTexture(c);t.flipY=M.flipY;t.colorSpace=M.colorSpace;t.wrapS=M.wrapS;t.wrapT=M.wrapT;t.anisotropy=M.anisotropy;return {t}});FD.set(k,t);return t};
 export const AD_=()=>{let a='';try{a=String(window.GEC&&GEC.hsAd||localStorage.getItem('xursa-nav')||'').trim().slice(0,16)}catch{}return a};
 // gorunusun parcalari: gorHazir hepsi indi mi (0 iniyor, 1 hazir, -1 inmedi), gorYukle indirir
-const suGov=c=>c===2?'k4':'e6',govde=(g,yuzer)=>yuzer?suGov(g[0]):g[0]===2&&GIYSI[g[4]].m2||GIYSI[g[4]].m,parca=(g,yuzer)=>['k_'+govde(g,yuzer),'y_'+YUZ[g[1]][0]],YK=new Map();
+const suGov=c=>c===2?'k4':'sort2',govde=(g,yuzer)=>yuzer?suGov(g[0]):g[0]===2&&GIYSI[g[4]].m2||GIYSI[g[4]].m,parca=(g,yuzer)=>['k_'+govde(g,yuzer),'y_'+YUZ[g[1]][0]],YK=new Map();
 export const gorYukle=(g,iki=false)=>parcaYukle([...parca(g),...(iki?parca(g,true):[])]);
 export const gorHazir=(g,yuzer=false)=>{const L=parca(g,yuzer);if(parcaVar(L))return 1;const k=L.join(),t=YK.get(k);if(t===0)return 0;if(t&&performance.now()-t<15e3)return -1;YK.set(k,0);parcaYukle(L).then(()=>YK.delete(k),()=>YK.set(k,performance.now()));return 0};
 // g'den kisi kurar (parcalar inmis olmali). yuzer: suda giyilen
@@ -56,7 +56,7 @@ export const karakterKur=({sc,H,P,cam,ILR,PARA,uyari,oyn,takKoy,panel,ses})=>{le
  const st=document.createElement('style');st.textContent=`#krk{position:fixed;inset:0;z-index:6;touch-action:none}#krk[hidden]{display:none}#krk .k{position:absolute;left:0;top:0;bottom:0;width:min(430px,48vw);box-sizing:border-box;padding:clamp(12px,3vh,30px) clamp(14px,2vw,28px);padding-left:max(clamp(14px,2vw,28px),env(safe-area-inset-left));overflow:auto;background:linear-gradient(90deg,#17140ff2 82%,#17140f00);touch-action:pan-y}
 #krk h2{margin:0 0 6px;font:400 clamp(24px,3vw,36px)/1.15 var(--bas)}#krk p{margin:0 0 8px;font-size:15px;color:var(--soluk)}#krk h3{margin:12px 0 6px;font:600 15px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--altin)}#krk .s{display:flex;flex-wrap:wrap;gap:8px}
 #krk .s button{min-height:42px;min-width:44px;padding:0 13px;font-size:15px;background:#fffaf014;color:var(--krem);box-shadow:inset 0 0 0 1px #fffaf02e}#krk .s button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--altin);background:#e0b87833}#krk .s button.r{padding:0;width:44px;border-radius:50%;background:var(--r)}#krk .s button.r[aria-pressed=true]{box-shadow:0 0 0 2px #17140f,0 0 0 5px var(--altin)}
-#krk .s small{margin-left:7px;color:var(--altin2);font-weight:700}#krk .n{display:flex;align-items:center;gap:12px;font:700 21px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}#krk .n span{min-width:34px;text-align:center}#krk .a{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;margin:16px -30px 0;padding:10px 30px 4px;background:#17140f}#krk .a button{min-height:48px}#krk .a p{flex-basis:100%;margin:0;color:var(--altin2)}
+#krk .s small{margin-left:7px;color:var(--altin2);font-weight:700}#krk .n{display:flex;align-items:center;gap:12px;font:700 21px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}#krk .n span{min-width:34px;text-align:center}#krk .a{position:sticky;bottom:calc(-1*clamp(12px,3vh,30px));display:flex;flex-wrap:wrap;gap:10px;margin:16px -30px 0;padding:10px 30px 4px;background:#17140f}#krk .a button{min-height:48px}#krk .a p{flex-basis:100%;margin:0;color:var(--altin2)}
 @media(orientation:portrait){#krk .k{top:44%;width:100%;padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(0deg,#17140ff7 90%,#17140f00)}#krk h2{font-size:23px}}`;document.head.append(st);
  const kt=document.createElement('div');kt.id='krk';kt.hidden=true;kt.innerHTML='<div class="k" role="dialog" aria-modal="true"></div>';document.body.append(kt);const ic=kt.firstChild;
  let sr=null;kt.addEventListener('pointerdown',e=>{if(e.target!==kt)return;sr=e.clientX;try{kt.setPointerCapture(e.pointerId)}catch{}});kt.addEventListener('pointermove',e=>{if(sr===null)return;donH+=(e.clientX-sr)*.011;sr=e.clientX});for(const o of ['pointerup','pointercancel'])kt.addEventListener(o,()=>sr=null);kt.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'&&acik&&acik.mod!=='yeni')kapat(false)});
