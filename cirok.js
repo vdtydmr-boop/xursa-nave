@@ -1,8 +1,8 @@
-// Cirok: alisveristen sonra baslayan sekiz bolumluk hikaye. Kurtlar oyuncu icin degil koyunlar icin gelir; oldurulmez, kovulur.
+// Cirok: alisveristen sonra baslayan sekiz bolumluk hikaye. Kurtlar oyuncu icin degil koyunlar icin gelir; oyuncu surunun onunde durur.
 // Bolum = adimlar. Adim: yazi, hedef(), kisi + soz (konusma adimi), el() (E dugmesi), gir(), gun(dt) (true donunce biter), saat, don (yarida kalinca donulecek adim)
 import {agilBolum} from './cirok-agil.js';import {geceBolum} from './cirok-gece.js';
 const kis=(v,a,b)=>v<a?a:v>b?b:v,$=i=>document.getElementById(i);
-export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL,KUC,cam,gecer,poz}=o;let bn=-1,an=0,s={},anh='',zm=0,kar_=null;const TUT=new Set(),yer0=new Map();
+export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL,KUC,CAN,cam,gecer,poz}=o;let bn=-1,an=0,s={},anh='',zm=0,kar_=null;const TUT=new Set(),yer0=new Map();
  // ---------------- yardimcilar (bolumler de kullanir)
  const ses=()=>o.ses(),uz=(x,z)=>Math.hypot(P.x-x,P.z-z),nok=(x,z,h=1.5)=>[x,H(x,z)+h,z],basi=n=>[n.x>4e3?n.x-5e3:n.x,n.y+2.1*n.b,n.z];
  const Y={o,uz,nok,basi,kis,get zm(){return zm},get s(){return s},
@@ -22,18 +22,23 @@ export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL
   yap(x,z,fn,sn=.75){P.topla=sn;P.hy=Math.atan2(x-P.x,z-P.z);s.is=sn*.55;s.fn=fn},
   konus(L,bek=0){let t=bek;for(const [ben,kim,y,sn] of L){soyle(ben?P:kisi(kim),y,sn||3.2,t);if(!ben)kisi(kim).el=Math.max(kisi(kim).el,t+3);t+=(sn||3.2)+.1}return t},
   ileri:()=>ileri(),tekrar:()=>gir(an),adimaGit:i=>gir(i),yaz:()=>o.yaz()};
+ // gercek dovus adimi. q: yer() nerede baslar, r yaricap, suru() -> [sayi, KRT.gel ayari], geri: bayilinca ayilinan yer, bek, sonra soylenen
+ Y.savas=q=>({kavga:1,...q,gir(s){s.f=0;s.bk=q.bek??1.2;if(!P.gopal)o.gopalVer();q.gir&&q.gir(s)},hedef:s=>s.f?null:nok(...q.yer()),
+  gun(dt,s){q.gun&&q.gun(dt,s);if(P.bay||kar_)return false;if(!s.f){if(uz(...q.yer())<(q.r||18)&&(s.bk-=dt)<0){if(P.bin)o.inDir();const [n,a]=q.suru();/* her yenilgide biraz kolaylasir */if(KRT.gel(n,{...a,zor:(a.zor||1)*.85**(s.yn||0)})){s.f=1;q.basla&&q.basla(s)}else s.bk=1}return false}
+   /* uzaklasip dagitirsan yeniden gelirler */if(!KRT.f){if(KRT.sonuc==='bitirdi')return (s.son=(s.son||0)+dt)>1.8;s.f=0;s.bk=3}return false},
+  bayil(s){Y.karart('…',()=>{P.kov=false;KRT.bit();CAN.dol();const [x,z,a]=q.geri;o.koyB(x,z,a||0);s.f=0;s.bk=3.5;s.yn=(s.yn||0)+1;q.ayil&&q.ayil(s)},2);return true},cik(){if(KRT.f)KRT.kac();q.cik&&q.cik()}});
  // ---------------- bolumler
  const B=[...agilBolum(Y),...geceBolum(Y)];
  const A=()=>bn>=0&&bn<B.length?B[bn].adim[an]:null,acik=()=>o.serbest()&&!!A();
  const hazir=()=>{const a=A();if(!a)return;for(const ad of a.kisiler||(a.kisi?[a.kisi]:[])){const n=kisi(ad);TUT.add(n);o.evden(n);if(!(s.kt&&s.kt.has(ad)))n.selam=false}};
  const gir=(i,sus)=>{const e=A();if(e&&e.cik)e.cik();for(const n of [...TUT])if(!yer0.has(n))TUT.delete(n);an=i;s={t:0,kt:new Set()};const a=A();if(!a)return;ILR.esyaKoy('cirokad',an);hazir();if(a.gir)a.gir(s);if(!sus){o.yeni();if(a.baslik||i===0)o.baslik()}};
- const ileri=()=>{const b=B[bn];if(an+1<b.adim.length){const y=b.adim[an+1],g=y.saat||b.saat,h=o.saat(),f=an===0&&g&&!(h>=g[0]-.6&&h<=g[1]+.6);ses()&&ses().tamam();if(f||y.karart)Y.karart(y.karart||b.vakit||'',()=>gir(an+1),2);else gir(an+1)}else bitir()};
+ const ileri=()=>{const b=B[bn];if(an+1<b.adim.length){const y=b.adim[an+1],g=y.saat||b.saat,h=o.saat(),/* ayni gun icinde kararma yok: saat gozle gorulur akar */f=an===0&&g&&(h>g[1]+.6||h<g[0]-8);ses()&&ses().tamam();if(f||y.karart)Y.karart(y.karart||b.vakit||'',()=>gir(an+1),2);else gir(an+1)}else bitir()};
  const bitir=()=>{const b=B[bn],e=A();if(e&&e.cik)e.cik();ILR.bitir(b.kod,b.xp);ILR.esyaKoy('cirok',bn+1);ILR.esyaKoy('cirokad',0);bn++;an=0;dunya();if(b.son)b.son();if(bn<B.length)gir(0);else{for(const n of [...TUT])if(!yer0.has(n))TUT.delete(n);o.yeni()}ses()&&ses().muzik.vur('z1')};
  // kayda gore dunya: agil, surunun yeri, kopek, mesale
- const dunya=()=>{const n=ILR.esya('cirok');AGL.kur(n>=4?3:0,1);AGL.yigin(n>=4?6:22);AGL.iz(n>=1?1e3:0);AGL.yuk(0);AGL.ates.forEach((_,i)=>{if(n>=2&&i===0||n>=5)AGL.atesKoy(i,1);else AGL.atesKoy(i,0)});KUC.koy(n>=5?2:0);if(MSL.var)MSL.esya();const sv=kisi('sivan');if(n>=3&&n<=8)Y.tasi(sv,...o.yerler.sivan);else if(yer0.has(sv))Y.geri(sv);if(n>=5)o.suruAgil(true);else o.suruAgil(false)};
+ const dunya=()=>{const n=ILR.esya('cirok');AGL.kur(n>=4?3:0,1);AGL.yigin(n>=4?6:22);AGL.iz(n>=1?1e3:0);AGL.yuk(0);AGL.ates.forEach((_,i)=>{if(n>=2&&i===0||n>=5)AGL.atesKoy(i,1);else AGL.atesKoy(i,0)});KUC.koy(n>=8?2:n>=5?1:0);if(MSL.var)MSL.esya();const sv=kisi('sivan');if(n>=3&&n<=8&&n!==7)Y.tasi(sv,...o.yerler.sivan);else if(yer0.has(sv)&&n!==7)Y.geri(sv);if(n>=4)o.suruAgil(true);else o.suruAgil(false)};
  const S={B,Y,get var(){return acik()},get bolum(){return bn},get adim(){return an},get s(){return s},bitti:()=>bn>=B.length,
   // yonetici: bolume git
-  git(i,j=0){const e=A();if(e&&e.cik)e.cik();if(KRT.f)KRT.bit();P.kov=false;Y.geriHepsi();TUT.clear();ILR.esyaKoy('cirok',i);ILR.esyaKoy('cirokad',0);if(i>=4&&!MSL.var)MSL.ver();bn=i;an=0;dunya();gir(j)},
+  git(i,j=0){const e=A();if(e&&e.cik)e.cik();for(const b of B)if(b.birak)b.birak();if(KRT.f)KRT.bit();P.kov=false;Y.geriHepsi();TUT.clear();ILR.esyaKoy('cirok',i);ILR.esyaKoy('cirokad',0);if(i>=4&&!MSL.var)MSL.ver();bn=i;an=0;dunya();gir(j)},
   tut:n=>TUT.has(n)&&acik()||yer0.has(n),
   kod:()=>{const a=A();if(!acik())return null;const b=B[bn];return an===0&&!a.saat?null:a.saat||b.saat||null},
   yazi(){const a=A();return a&&o.serbest()?[`Çîrok ${bn+1}/${B.length} · ${B[bn].ad}`,typeof a.yazi==='function'?a.yazi(s):a.yazi]:null},
@@ -47,6 +52,6 @@ export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL
   bayildi(){const a=A();return !!(acik()&&a&&a.bayil&&a.bayil(s))},kavga:()=>{const a=A();return !!(acik()&&a&&a.kavga)},
   gun(dt){if(!(dt>0))return;zm+=dt;const h=ILR.esya('cirok')+'|'+o.serbest();if(h!==anh){const yeni=!anh.endsWith('true');anh=h;if(o.serbest()&&(bn!==ILR.esya('cirok')||yeni)){const e=A();if(e&&e.cik)e.cik();bn=ILR.esya('cirok');dunya();let i=Math.min(ILR.esya('cirokad'),bn<B.length?B[bn].adim.length-1:0);const a=bn<B.length&&B[bn].adim[i];if(a&&a.don!==undefined)i=a.don;an=0;gir(i,true);o.yeni()}}
    AGL.gun(dt,zm,cam);
-   if(kar_){kar_.t+=dt;if(kar_.f===0&&kar_.t>1){kar_.f=1;o.hepsiYerine();kar_.fn()}if(kar_.f===1&&kar_.t>kar_.sn){kar_.f=2;kar_.e.style.opacity=0}if(kar_.t>kar_.sn+.9){kar_.e.remove();kar_=null}P.hiz=0;if(kar_)return}
+   if(kar_){kar_.t+=dt;if(kar_.f===0&&kar_.t>1){kar_.f=1;o.hepsiYerine();kar_.fn();o.saatAtla()}if(kar_.f===1&&kar_.t>kar_.sn){kar_.f=2;kar_.e.style.opacity=0}if(kar_.t>kar_.sn+.9){kar_.e.remove();kar_=null}P.hiz=0;if(kar_)return}
    const a=A();if(!acik()||!a)return;s.t+=dt;if(s.fn&&(s.is-=dt)<0){const f=s.fn;s.fn=null;f()}if(s.kd){if((s.kd-=dt)<=0){s.kd=0;const f=a.sonra;if(f&&f(s))return;ileri()}return}if(a.gun&&a.gun(dt,s))ileri()}};
  return S};

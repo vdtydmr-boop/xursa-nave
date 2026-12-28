@@ -23,7 +23,7 @@ const Z=[
 const GS={a0:[7.4,8],a2:[7.6,8.4],a3:[7.8,8.6],b:[8,9.4],v0:[9,10.2],v1:[9.4,10.6],v2:[9.8,11],v3:[10,11.4],v4:[10.6,13],v5:[12,14],v6:[12.6,14.6],v8:[13,15],v9:[14,15.6],v10:[14.6,15.8],v11:[14.8,16],e0:[15.6,17.4],e3:[16.4,17.6],e4:[16.8,18],e5:[17.4,18.4],e6:[17.8,18.5],e7:[18,18.8],e8:[18.3,19],e9:[18.5,19.1],e10:[18.7,19.4]};
 const KN='xursa-saat';
 export const zamanKur=({sc,L,hem,camlar=[],lambalar=[]})=>{
- const V=new Float32Array(24),d={saat:8,dak:0,gece:0,aksam:0,sabit:null};
+ const V=new Float32Array(24),d={saat:8,dak:0,gece:0,aksam:0,sabit:null,/* ekran karanlikken saat kaymaz, atlar */atla:false};
  // kay: bu cihazin saati ile herkesin ortak saati (gercek saatten) arasindaki dakika farki. Serbest gezerken yavasca erir: birlikte oynayanlar ayni saate varir
  let kay=0,serb=null,hiz=0,son=-1;try{const k=+localStorage.getItem(KN);if(isFinite(k))kay=k}catch{}
  const ort=()=>Date.now()/6e4%24,yazK=()=>{try{localStorage.setItem(KN,kay.toFixed(2))}catch{}},sar=x=>((x+12)%24+24)%24-12;
@@ -48,8 +48,8 @@ export const zamanKur=({sc,L,hem,camlar=[],lambalar=[]})=>{
   gun(dt,kod,P,birlikte){const srb=kod==='son';
    if(d.sabit!==null)d.saat=d.sabit;
    else if(srb){if(serb===false){/* hikaye bitti: saat kaldigi yerden akar */kay=sar(dakOf(d.saat)-ort());yazK()}if(kay){const e=kay;kay-=Math.sign(kay)*Math.min(Math.abs(kay),birlikte?dt*(.12+Math.abs(kay)*.12):dt/60*.25);if(Math.floor(e*4)!==Math.floor(kay*4))yazK()}d.saat=saatOf(ort()+kay)}
-   else{const g=Array.isArray(kod)?kod:GS[kod]||[9,16];if(serb!==false&&!(Array.isArray(kod)&&d.saat>=g[0]&&d.saat<=g[1])||d.saat<g[0]-2.2||d.saat>g[1]+1)d.saat=g[0];else if(d.saat<g[0]){/* yeni gorev daha gec saatte: zaman gozle gorulur ama yumusak ilerler */d.saat=Math.min(g[0],d.saat+dt*.22)}else if(d.saat<g[1])d.saat=Math.min(g[1],saatOf(dakOf(d.saat)+dt/60))}
-   serb=d.sabit!==null&&serb===null?null:srb;if(Math.abs(d.saat-son)>.0004){son=d.saat;uygula()}lamba(dt,P)},
+   else{const g=Array.isArray(kod)?kod:GS[kod]||[9,16];if(serb!==false&&!(Array.isArray(kod)&&d.saat>=g[0]&&d.saat<=g[1]||!d.atla&&d.saat>=g[0]-8&&d.saat<g[0]&&Array.isArray(kod))||d.saat<g[0]-(Array.isArray(kod)&&!d.atla?8:d.atla?0:2.2)||d.saat>g[1]+1)d.saat=g[0];else if(d.saat<g[0]){/* yeni gorev daha gec saatte: zaman gozle gorulur ama yumusak ilerler */d.saat=Math.min(g[0],d.saat+dt*(.22+.30*Math.max(0,g[0]-d.saat-.5)))}else if(d.saat<g[1])d.saat=Math.min(g[1],saatOf(dakOf(d.saat)+dt/60))}
+   d.atla=false;serb=d.sabit!==null&&serb===null?null:srb;if(Math.abs(d.saat-son)>.0004){son=d.saat;uygula()}lamba(dt,P)},
   // serbest gezerken saati degistirir (uyumak)
   ayarla(s){kay=sar(dakOf(s)-ort());yazK();d.saat=s;son=-1},yazi:()=>{const s=d.saat,h=Math.floor(s);return String(h).padStart(2,'0')+':'+String(Math.floor((s-h)*60)).padStart(2,'0')}});
  return d};
