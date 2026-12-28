@@ -40,7 +40,7 @@ export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&F
  $('hspO').onclick=sifre;$('hspN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sifre()}};
  // ---------------- oyun surerken: gorev degistikce yaz
  const bak=()=>{if(!basladi||AC&&!ot)return;const k=O.gorevKod();if(k&&(!kayit||kayit.k!==k)){kayit={k,t:Date.now()};yaz(yerK(ot&&ot.uid),kayit);if(ot){kirli=true;yolla()}}};setInterval(bak,1500);setInterval(()=>{yolla();ilY()},15000);addEventListener('pagehide',()=>{bak();yolla();ilY()});document.addEventListener('visibilitychange',()=>{if(document.hidden){bak();yolla()}});
- const H={AC,bak,kayit:()=>kayit,yonetici:()=>yetkili,notcu:()=>notcu,
+ const H={AC,bak,/* notyol.js: notu yollayan hesap */jeton:async()=>{if(!ot)return null;await taze();return ot.jet},ad:()=>ot?ot.ad:'',kayit:()=>kayit,yonetici:()=>yetkili,notcu:()=>notcu,
   // menuden baslama: kayit varsa oradan
   basla(){if(basladi)return false;basladi=true;const k=!yeni()&&kayit.k;if(!k||!O.gorevGit(k))O.uyan();else if(O.kopYer)O.kopYer(k);goster();return true},
   git(k){basladi=true;O.gorevGit(k);bak();goster()},sil(){kayit={k:'a0',t:Date.now()};yaz(yerK(ot&&ot.uid),kayit);if(ot){kirli=true;return yolla()}}};

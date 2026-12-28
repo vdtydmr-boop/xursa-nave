@@ -89,7 +89,7 @@ const git=()=>{const p=es((parseFloat(b.style.width)||0)/100);if(p<=v)return;v=p
 (()=>{const DOSYA=`a-dunya ag arazi arkadas b-dunya b-insan b-oyun b-ses carsi baglama bati buyukkaya can degirmen dikan dogu dovus
   dokun ev gok gol gopal grafik halef harita hayvan hesap hesap-ayar heval ilerleme kaya kisi kopek kurt mal kurt-ag meydan muzik rota selmagara sesler silah
   seyrek sikisci sikistir sis su tutun uzak yilan yetenek yonet yurus zevi zaman zerre kemik kara kisayol cirok cirok-agil cirok-gece cirok-yer agil mesale kucik sohbet mevsim fer
-  hafiflet notcu ogret nexse batiyol kucikbak karakter para axaftin`.split(/\s+/),
+  hafiflet notcu ogret nexse batiyol kucikbak karakter para axaftin notyol`.split(/\s+/),
  KISA='grafik a-dunya b-dunya b-insan kisi b-ses b-oyun gok kaya su ev hayvan'.split(' '),v=/^https?:/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname)?'?v='+Date.parse(document.lastModified)/1000:'',I={three:'./three.js'};
  for(const d of DOSYA){I['./'+d+'.js']='./'+d+'.js'+v;if(KISA.includes(d))I[d]='./'+d+'.js'+v}
  const e=document.createElement('script');e.type='importmap';e.textContent=JSON.stringify({imports:I});document.currentScript.after(e)})();
@@ -134,7 +134,9 @@ const nefes=()=>new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTime
  let notcuKur=null,YNT=null,NTC=null,HS=null;/* yetki sonradan da gelebilir: sahibin hesabiyla girilince (hesap.js) */const anahtar=GEC.sahip;GEC.yetki=(v,n)=>{GEC.sahip=anahtar||v;const a=GEC.sahip;GEC.notcu=!a&&!!n;$('bes').hidden=!a;$('hevT').hidden=!a;$('notS').hidden=!a&&!n&&!window.claude;
   if(HS&&GEC.notcu&&!NTC)NTC=notcuKur({O:OYUN,H:HS});if(NTC)NTC.yetki(GEC.notcu);
   if(a&&HS&&!YNT)YNT=yonetKur({O:OYUN,GEC,H:HS});if(YNT)YNT.yetki(a)};
- const {hesapKur}=await import('./hesap.js'),{yonetKur,notYaz}=await import('./yonet.js'),{notcuKur:nk}=await import('./notcu.js');notcuKur=nk;GEC.notYaz=notYaz;HS=await hesapKur({O:OYUN,GEC});GEC.HS=HS;GEC.yetki(HS.yonetici(),HS.notcu());
+ const {hesapKur}=await import('./hesap.js'),{yonetKur,notYaz}=await import('./yonet.js'),{notcuKur:nk}=await import('./notcu.js');notcuKur=nk;GEC.notYaz=notYaz;HS=await hesapKur({O:OYUN,GEC});GEC.HS=HS;
+ /* yazilan notlar kendiliginden gider */if(!window.claude){const {notYolKur}=await import('./notyol.js');GEC.notYol=notYolKur({H:HS});setTimeout(GEC.notYol.gonder,6000)}
+ GEC.yetki(HS.yonetici(),HS.notcu());
  $('sesA').after(OYUN.ILR.kutu);{const b=$('serD'),y=()=>b.setAttribute('aria-pressed',OYUN.PVP.ac);y();b.onclick=()=>{OYUN.PVP.koy(!OYUN.PVP.ac);y()}}
  $('serbest').onclick=()=>{if(!GEC.sahip)return;const s=GEC.serbest=!GEC.serbest;$('serbest').setAttribute('aria-pressed',s);$('serbestD').textContent=s?'vekirî':'girtî'};
  const konum=()=>{const P=OYUN.P;const e=$('yer');if(e.hidden===!!GEC.serbest)e.hidden=!GEC.serbest;if(GEC.serbest){const m=`H harita · N not · ${Math.round(P.x)} / ${Math.round(P.z)} · ${(Math.round(P.yon*180/Math.PI)%360+360)%360}°`;if(e.textContent!==m)e.textContent=m}requestAnimationFrame(konum)};konum();
@@ -163,7 +165,7 @@ document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElemen
 for(const t of ['keydown','keyup'])$('not').addEventListener(t,e=>{e.stopPropagation();if(t==='keydown'&&e.key==='Escape')kapat()});
 $('notV').onclick=kapat;
 $('notK').onclick=async()=>{const metin=$('notM').value.trim();if(!metin||mesgul)return;mesgul=true;$('notD').textContent='Kaydediliyor…';
- if(!window.claude){/* web sitesi: not bu cihazda durur, yonetici panelinde listelenir */if(GEC.notYaz({...yer,gorev:OYUN.gorevKod(),metin,tarih:new Date().toISOString()})){$('notM').value='';kapat()}else $('notD').textContent='Kaydedilemedi. Yazınız kutuda duruyor, kopyalayabilirsiniz.';mesgul=false;return}
+ if(!window.claude){/* web sitesi: not bu cihazda durur, yonetici panelinde listelenir */if(GEC.notYaz({...yer,gorev:OYUN.gorevKod(),metin,tarih:new Date().toISOString()})){$('notM').value='';kapat();GEC.notYol&&GEC.notYol.gonder()}else $('notD').textContent='Kaydedilemedi. Yazınız kutuda duruyor, kopyalayabilirsiniz.';mesgul=false;return}
  try{const db=window.claude&&await window.claude.use('db');if(!db)throw 0;
   await db.doc('notlar/'+Date.now()).set({...yer,metin,tarih:new Date().toISOString()});$('notM').value='';kapat()}
  catch{$('notD').textContent='Kaydedilemedi. Yazınız kutuda duruyor, kopyalayabilirsiniz.'}
