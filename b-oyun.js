@@ -678,6 +678,7 @@ PARA=paraKur({ILR,uyari,ses:()=>ses,panel});KRK=karakterKur({sc,H,P,cam,ILR,PARA
  MAL=malKur({sc,H,AV,TX:D.TX,P,ILR,PARA,KRK,KUC,CAN,ISL,ZV,serbest:sb,evde:()=>evdeMi(),koy:koyB,uzan:g=>uzan(g),engel:ev,soyle,uyari,ses:()=>ses,yaz:()=>erkY()})}
 // ---------------- hikaye: kurtlar ve agil
 /* ogrenme puanlari */FRB=ferKur({ILR,PARA,uyari,ses:()=>ses,panel,oyun:()=>oyun&&!uy,kavga:()=>DVS.kavga||!!P.kov||!!P.bay||!!P.otur||CRK&&CRK.Y.karanlik,gopal:()=>GP.hazir()||GP.v});DVS.ucuz=()=>1-.15*FRB.sev('behn');
+HVL.axaftin&&HVL.axaftin.ders(FRB);
 /* telefonda baslangic ogreticisi */OGR=ogretKur({P,cam,V3:T.Vector3,AV,kisi,soyle,FRB,ses:()=>ses,durum:()=>({ilk,fisD}),hiz:()=>P.hiz});KVO=kavgaOgretKur({P,FRB,DVS,GP,ses:()=>ses,tek:()=>!HVL.kisiler().size});
 YTN=yetenekKur({sc,P,H,cam,GP,DVS,KRT,ILR,CAN,PARA,FRB,ses:()=>ses,ZR,soyle,uyari,oyun:()=>oyun&&!uy});KRT.carp=YTN.carp;KRT.krit=YTN.krit;
 CRK=cirokKur({adla:hitap,adN:k=>ADLAR[k]||'',sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,CAN,GP,SLH,AGL,MSL,KUC,cam,gecer:kurtGec,poz,O:()=>O,ses:()=>ses,yerler:YER,bakY:()=>bakY,bakKoy:a=>{bakY=a;bakX=-.10},serbest:()=>gorevKod()==='son',saat:()=>ZMN.saat,saatAtla:()=>{ZMN.atla=true},yaz:()=>erkY(),yeni:()=>gorevYeni(),baslik:()=>{if(NXS&&NXS.sec==='cr')gorevBas()},bak:()=>BAK,basladi:()=>NXS&&NXS.basladi(),bitti:()=>NXS&&NXS.bitti(),hazir:ad=>NXS&&NXS.hazir(ad),

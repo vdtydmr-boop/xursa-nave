@@ -30,7 +30,8 @@ export const sesKur=()=>{const sz=calar(),TEL=matchMedia('(pointer:coarse)').mat
  // muzik kendi yolundan gider: buyuk vuruslarda oteki sesleri bastirmaz. Ikisi menuden ayri ayri kapanir
  const mz=C.createGain();mz.gain.value=MZ;mz.connect(C.destination);S.muzik=muzikKur(C,mz);seslerKur(S,C,ana);
  const A=S.ayar={muzik:true,deng:true};try{Object.assign(A,JSON.parse(localStorage.getItem('xursa-ses')||'{}'))}catch{}
- let sus=false;const uy=()=>{const t=C.currentTime;ana.gain.setTargetAtTime(sus||!A.deng?0:.9,t,.06);mz.gain.setTargetAtTime(sus||!A.muzik?0:MZ,t,sus?.12:.3)};uy();
+ let sus=false,kon=false;const uy=()=>{const t=C.currentTime;ana.gain.setTargetAtTime(sus||!A.deng?0:kon?.55:.9,t,.06);mz.gain.setTargetAtTime(sus||!A.muzik?0:kon?MZ*.3:MZ,t,sus?.12:.3)};uy();
+ /* arkadas konusurken (axaftin.js) muzik ve sesler kisilir */S.konus=v=>{if(kon!==v){kon=v;uy()}};
  // arama, kilit ekrani ya da baska uygulama sesi durdurunca (iPhone 'interrupted') ilk dokunusta yeniden acilir
  const uyandir=()=>{if(sus||document.hidden)return;if(C.state!=='running'){const p=C.resume();p&&p.catch&&p.catch(()=>{})}if(sz&&sz.paused){const p=sz.play();p&&p.catch&&p.catch(()=>{})}};
  for(const o of ['touchend','click','keydown'])addEventListener(o,uyandir,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)sz&&sz.pause();else uyandir()});
