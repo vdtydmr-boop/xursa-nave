@@ -6,14 +6,14 @@ export const ESIK=[0,80,190,330,500,700,930,1190,1480,1800],UESIK=[0,20,60,130,2
 export const USTA=[['sopa','Gopal'],['coban','Şivantî'],['cift','Cotkarî'],['tic','Bazirganî'],['day','Taqet']];
 const seviye=x=>{let i=0;while(i<9&&x>=ESIK[i+1])i++;return i+1},usev=p=>{let i=0;while(i<5&&p>=UESIK[i+1])i++;return i};
 const BOS=()=>({s:1,xp:0,u:{sopa:0,coban:0,cift:0,tic:0,day:0},g:[],e:{},x:{},t:0});
-// ek kayitlar: kr karakter, pr para, zv bostan ve tutun, ev ev. Hepsi kucuk sayi dizisi
-const EKAD=['kr','pr','zv','ev'],ekOku=v=>Array.isArray(v)&&v.length<=160&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<1e14)?v.slice():null;
+// ek kayitlar: kr karakter, pr para, zv bostan ve tutun, ev ev, yt ogrenilen yetenekler. Hepsi kucuk sayi dizisi
+const EKAD=['kr','pr','zv','ev','yt'],ekOku=v=>Array.isArray(v)&&v.length<=160&&v.every(n=>Number.isFinite(n)&&Math.abs(n)<1e14)?v.slice():null;
 // yabanci ya da eski veri: yalniz beklenen turde ve aralikta olan alinir
 const oku=s=>{let q=s;if(typeof s==='string')try{q=JSON.parse(s)}catch{return null}if(!q||typeof q!=='object'||q.s!==1)return null;const r=BOS(),n=(v,m)=>Number.isFinite(v)?kis(Math.round(v*10)/10,0,m):0;r.xp=n(q.xp,99999);for(const k in r.u)r.u[k]=n(q.u&&q.u[k],9999);if(Array.isArray(q.g))r.g=[...new Set(q.g.filter(v=>typeof v==='string'&&/^[a-z0-9]{1,8}$/.test(v)))].slice(0,150);if(q.e&&typeof q.e==='object')for(const k of Object.keys(q.e).slice(0,30))if(/^[a-z]{1,10}$/.test(k))r.e[k]=n(q.e[k],999);if(q.x&&typeof q.x==='object')for(const k of EKAD){const v=ekOku(q.x[k]);if(v)r.x[k]=v}r.t=n(q.t,1e14);return r};
-export const ilerlemeKur=({can,uyari,ses,sira,oyun})=>{let D=BOS(),uid='',yaz_=0,kd=null,atla=true,ilk=true,kov=0,kovT=0,zm=0;
+export const ilerlemeKur=({can,uyari,ses,sira,oyun})=>{let D=BOS(),uid='',yaz_=0,kd=null,atla=true,ilk=true,kov=0,kovT=0,zm=0,/* ogrenilen ek can */cE=0;
  const yer=()=>'xursa-iler'+(uid?'-'+uid:''),deg=[],
   tut=()=>{D.t=Date.now();S.kirli=true;try{localStorage.setItem(yer(),JSON.stringify(D))}catch{}},
-  canN=()=>{const l=seviye(D.xp);return 5+(l>2)+(l>5)+(l>8)},
+  canN=()=>{const l=seviye(D.xp);return 5+(l>2)+(l>5)+(l>8)+cE},
   koy=()=>{can().boy(canN());const e=$('sev');if(e)e.textContent=seviye(D.xp);ciz();for(const f of deg)f()};
  // menude durum: seviye ve ustaliklar
  const kt=document.createElement('details');kt.id='pes';kt.hidden=true;const st=document.createElement('style');
@@ -22,6 +22,7 @@ export const ilerlemeKur=({can,uyari,ses,sira,oyun})=>{let D=BOS(),uid='',yaz_=0
  const S={kirli:false,kat:1,get sev(){return seviye(D.xp)},get xp(){return D.xp},usta:k=>usev(D.u[k]),esya:k=>D.e[k]||0,veri:()=>JSON.stringify(D),kutu:kt,
   // ek kayit: oku / yaz. dinle: baska hesap ya da buluttan yeni kayit gelince haber verir
   al:k=>D.x[k]?D.x[k].slice():null,koy(k,v){const y=ekOku(v);if(!y||JSON.stringify(y)===JSON.stringify(D.x[k]))return;D.x[k]=y;tut()},dinle(f){deg.push(f);f()},
+  canEk(n){if(n===cE)return;cE=n;can().boy(canN())},
   esyaKoy(k,n){if((D.e[k]||0)===n)return;D.e[k]=n;tut()},
   // deneyim ver; seviye atlayinca haber ver
   ver(n){const a=seviye(D.xp),c=canN();/* kat: dinlenmis oyuncu daha cok ogrenir */D.xp+=n*S.kat;const b=seviye(D.xp);tut();koy();if(b>a){const y=canN()>c;can().dol();uyari(`Ast ${b}`+(y?' · Canê te zêde bû':''));const s=ses();if(s){s.tamam();s.muzik&&s.muzik.vur&&s.muzik.vur('z1')}}},

@@ -22,7 +22,7 @@ export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL
   pan(x,z){const dx=x-cam.position.x,dz=z-cam.position.z,e=cam.matrixWorld.elements,u=Math.hypot(dx,dz);return [u,kis((dx*e[0]+dz*e[2])/Math.max(1,u),-1,1)*.85]},
   // is yapma: egil, ses cikar, sonra
   yap(x,z,fn,sn=.75){P.topla=sn;P.hy=Math.atan2(x-P.x,z-P.z);s.is=sn*.55;s.fn=fn},
-  konus(L,bek=0){let t=bek;for(const [ben,kim,y,sn] of L){soyle(ben?P:kisi(kim),y,sn||3.2,t);if(!ben)kisi(kim).el=Math.max(kisi(kim).el,t+3);t+=(sn||3.2)+.1}return t},
+  konus(L,bek=0){let t=bek;for(const [ben,kim,y,sn_] of L){/* okunacak kadar dursun */const sn=Math.max(sn_||3.2,1.6+.075*y.length);soyle(ben?P:kisi(kim),y,sn,t);if(!ben)kisi(kim).el=Math.max(kisi(kim).el,t+3);t+=sn+.1}return t},
   ileri:()=>ileri(),tekrar:()=>gir(an),adimaGit:i=>gir(i),yaz:()=>o.yaz()};
  // gercek dovus adimi. q: yer() nerede baslar, r yaricap, suru() -> [sayi, KRT.gel ayari], geri: bayilinca ayilinan yer, bek, sonra soylenen
  Y.savas=q=>({kavga:1,...q,gir(s){s.f=0;s.bk=q.bek??1.2;if(!P.gopal)o.gopalVer();q.gir&&q.gir(s)},hedef:s=>s.f?null:nok(...q.yer()),
