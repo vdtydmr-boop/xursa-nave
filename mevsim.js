@@ -2,7 +2,7 @@
 // Bir mevsim 50 dakika, bir yil 200 dakika: 24 saate tam bolunmez, her gun ayni saatte giren hep ayni mevsime denk gelmez
 export const SURE=3000;
 const AD=['Bihar','Havîn','Payîz','Zivistan'],kis=(v,a,b)=>v<a?a:v>b?b:v;
-export const HABER=['Bihar hat: wextê çandinê ye','Havîn hat: wextê avdanê ye','Payîz hat: wextê berhevkirinê ye','Zivistan hat: wextê hûrkirinê ye'];
+export const HABER=['Bihar hat: wextê çandinê ye','Havîn hat: wextê paqijkirina giya ye','Payîz hat: wextê berhevkirinê ye','Zivistan hat: wextê hûrkirinê ye'];
 export const mevsim=()=>{const y=Date.now()/1000/SURE%4,i=Math.floor(y);return {i,t:y-i,ad:AD[i],/* sonraki bahara kalan saniye */bahar:(4-y)*SURE}};
 // cevredeki tutunler: boy, renk; ek ve kes 0..1 arasi, bitkiler tek tek ekilir ve tek tek kesilir
 export const BITKI={boy:1,ek:1,kes:0,r:1,g:1,b:1};

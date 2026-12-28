@@ -9,7 +9,7 @@ export const nexseKur=({P,H,ILR,ZV,CRS,KUC,BAK,HVL,CRK,yerler,panel,oyun,serbest
  // ---------------- isler ve yerler
  const isler=()=>{const O=[],c=CRK();if(!serbest()){const h=anaHedef();O.push({k:'erk',ad:'Karê te',not:anaYazi(),r:R.erk,h})}else{
    if(c&&!c.bitti()){const a=c.ara,y=c.yazi();O.push({k:'cr',ad:`Çîrok: ${c.ad}`,not:a?`Paşê ${c.bolum?'dom':'dest pê'} dike · ${Math.ceil(a/60)} deqe`:y?String(y[1]).replace(/<[^>]*>/g,''):'',r:R.cr,h:a?null:c.hedef(),yok:!!a})}
-   if(ZV){const y=ZV.satir();if(y)O.push({k:'bx',ad:'Bostan û titûn',not:y,r:R.bx,h:ZV.hedef(CRS.hedef)})}}
+   if(ZV){const y=ZV.satir();if(y)O.push({k:'bx',ad:'Titûn',not:y,r:R.bx,h:ZV.hedef(CRS.hedef)})}}
   if(KUC.boy)O.push({k:'kp',ad:BAK.ad()||'Kûçikê te',not:BAK.satir(),r:R.kp,h:[KUC.x,KUC.y,KUC.z]});return O},
   cihler=()=>yerler().map(([ad,x,z,t],i)=>({k:'c'+i,ad,not:'',r:R[t||'ci'],h:[x,0,z],yer:1})),heval=()=>[...HVL.kisiler().values()].map((a,i)=>({k:'h'+i,ad:a.h&&a.h.ad||'Heval',not:'Li vir dilîze',r:R.ark,h:[a.x,0,a.z],yer:1,ark:1})),uz=q=>q.h?Math.hypot(q.h[0]-P.x,q.h[2]-P.z):0,uzY=q=>q.h?`${Math.max(5,Math.round(uz(q)/5)*5)} m`:'';
  // ---------------- gorunus
@@ -59,7 +59,7 @@ export const nexseKur=({P,H,ILR,ZV,CRS,KUC,BAK,HVL,CRK,yerler,panel,oyun,serbest
  const S={get sec(){return serbest()?sec:null},get acik(){return acik},
   /* isaretin yeri; yoksa null */get nisan(){return nis?[nis.x,H(nis.x,nis.z)+1.6,nis.z]:null},
   // gorev kutusu: '' ise kutu gizlenir
-  yazi(){if(nis)return ['Rê',nis.ad];if(!serbest())return null;const c=CRK();if(sec==='cr'){const y=c&&c.yazi();return y||['','']}if(sec==='bx')return ['Bostan',ZV.satir()];return ['','']},
+  yazi(){if(nis)return ['Rê',nis.ad];if(!serbest())return null;const c=CRK();if(sec==='cr'){const y=c&&c.yazi();return y||['','']}if(sec==='bx')return ['Titûn',ZV.satir()];return ['','']},
   basladi(){if(serbest())secKoy('cr')},bitti(){if(sec==='cr')secKoy(null);uyari('Çîrok paşê dom dike')},hazir(ad){yeni=1;uyari(`Li nexşeyê karekî nû heye: ${ad}`)},
   isaret(x,z,ad='Nîşana te'){nis={x,z,ad,yer:0};yaz()},sil(){nis=null;yaz()},secKoy,nok:()=>nokL,
   ac(){if(acik||!oyun()||!hr())return;acik=true;yeni=0;B.hidden=true;FRB&&FRB.dersBit(16);panel(true);k.hidden=false;/* harita ekrani kaplar: arkada sahne cizilmez */window.CIZME=1;V.x=P.x;V.z=P.z;V.s=1.1;sc=null;mars=0;lst.scrollTop=0;olc();tazele();k.querySelector('[data-x]').focus({preventScroll:true})},kapat,

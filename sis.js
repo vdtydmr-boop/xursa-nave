@@ -89,6 +89,8 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
   yazi4:()=>`Pelan bi şîşan ve bike <i>şîş ${Math.min(s,PRC)}/${PRC}</i> <i>dar ${Math.max(1,d)}/3</i>`,yazi5:n=>DAR?`Darê bibe ser banî, têxe mağê <i>${n}/3</i>`:`Darekî titûnê hilgire <i>${n}/3</i>`,
   // bohcanin icindekiler ortaya dokulur: k 0-2
   dok:k=>{yH=k/2;YG.visible=true},
+  // hikayeden sonra (zevi.js): y hasirdaki yiginin boyu 0-1, n sise gecmis hazir sopa. Magdakileri zevi.js cizer
+  serbest(y,n){if(S_.aktif())return;yH=y;for(let i=0;i<3;i++){const v=i<n;S[i].visible=v;if(v){S[i].dol(PRC);S[i].koy(...YAN[i])}}},
   otYer:OT,darYer:n=>YAN[Math.min(2,n)][0],magYer:n=>MYR[Math.min(2,n)],aktif:()=>!!(P.otur&&P.otur.sis),elde:()=>!!DAR,
   // Imo'nun yeri: hasirin karsi kosesi, oyuncuya bakar
   imoYer:[IO.x,IO.z,YON+Math.PI],

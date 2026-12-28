@@ -20,7 +20,7 @@ export const paraKur=({ILR,uyari,ses,panel})=>{let D=null,gT=0,acik=null;const r
   if(d.r){const q=raf[+d.r];if(q.gec){/* baska pencereye gecilir: oyun arada baslamaz */acik=null;kt.hidden=true;return q.al()}const f=q.fiyat instanceof Function?q.fiyat():q.fiyat;if(q.uygun&&q.uygun()||!S.harca(f))return;q.al();if(acik)ciz();return}
   if(d.s){const q=satis[+d.s],n=q.adet(),f=q.fiyat instanceof Function?q.fiyat():q.fiyat;if(!n)return;q.sat(n);D[5]++;S.ver(n*f);ILR.calis('tic',Math.max(3,Math.round(n*f/18)));if(acik)ciz()}});
  const S={get var(){return D[0]},get borc(){return D[1]},get toplam(){return D[2]},raf:q=>raf.push(q),sat:q=>satis.push(q),goster,get acik(){return !!acik},
-  alet:b=>!!(D[4]&b),aletKoy(b){D[4]|=b;yaz()},
+  alet:b=>!!(D[4]&b),aletKoy(b,v=1){D[4]=v?D[4]|b:D[4]&~b;yaz()},
   ver(n){n=Math.round(n);if(!n)return;D[0]+=n;D[2]+=n;yaz();goster(n);const s=ses();s&&s.bozuk&&s.bozuk()},
   harca(n){if(D[0]<n)return false;if(n){D[0]-=n;yaz();goster(-n);const s=ses();s&&s.bozuk&&s.bozuk()}return true},
   // Mahsuni'nin defteri: ekmek, makarna ve yagin parasi hikayede yazdirilir

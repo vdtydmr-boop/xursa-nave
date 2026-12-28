@@ -65,8 +65,8 @@ export const araziKur=({YOL_,TP,DR_,enY,egri,KS,KS0})=>{
  // taracalardaki tarlalar: [s0,s1,q0,q1,tur]; uzun kenarlari patikaya paralel
  let TA_=null;const TAR=()=>{if(TA_)return TA_;const o=[],L=LD();for(const [a,b] of [[5.2,14],[15.2,24.6],[25.8,34]])for(let s=-8.8;s+8<L-7;s+=13)o.push([s,Math.min(L-7,s+12),a,b,1]);for(const e of [-15.3,-21.3])o.push([e,e+4.6,4.2,13,1],[e,e+4.6,14.2,23,1]);
    for(let k=0;k<TB.length;k++){const a=L0+EB*k+.95,b=L0+EB*(k+1)-.75,ok=(s,q)=>{const [x,z]=nokta(P[2],s,-q);return TP.izd(x,z)[1]<-3.2&&TP.yolD(x,z)>8.2};let s=-24;while(s<20&&!(ok(s,a)&&ok(s,b)))s+=.5;for(let i=0;s+7<50;i++){const e=s+13+4*kr(k*5+i);o.push([s,Math.min(50,50-e<7?50:e),-b,-a,[1,3,1,2,1][Math.floor(kr(k*7+i*3+2)*5)]]);if(50-e<7)break;s=e+1}}for(let i=o.length-1;i>=0;i--){const a=o[i],e=a[2]<6?2.1:1.55,x0=RP.s-e,x1=RP.s+e;if(a[2]<5||a[1]<x0||a[0]>x1)continue;const L=[];if(x0-a[0]>2)L.push([a[0],x0,...a.slice(2)]);if(a[1]-x1>2)L.push([x1,a[1],...a.slice(2)]);o.splice(i,1,...L)}
-   // oyuncunun bahcesi (zevi.js): yokustan cikinca sagda bir bahce gecilir, yolun sonunda kosedeki. Surulmus toprak, cevre tutunu ekilmez
-   for(const a of o)if(a[2]===25.8&&a[0]>30&&a[0]<31)a[4]=3;return TA_=o};
+   // oyuncunun tarlalari (zevi.js): taracanin basindaki iki sira, alti parca. Surulmus toprak, cevre tutunu ekilmez
+   for(const a of o)if(a[2]>5&&a[0]>-9&&a[0]<5)a[4]=3;return TA_=o};
  const tut=(x,z)=>{const t=tac(x,z);if(!t)return -1;if(t===3)return 0;const [s,q]=yz2(x,z);if(t===1)return Math.abs(q)<W2+.05||q>CQ-.3?9:0;if(s>30&&(armut(x,z)<1.7||q>RP.q&&Math.abs(s-RP.s)<.7))return 0;const a=TAR().find(a=>s>a[0]&&s<a[1]&&q>a[2]&&q<a[3]);return a?a[4]:0},W2=.46,
   /* tutun mevsimlik: altindaki toprak surulmus gorunur */tarlalar=()=>TAR().map(([a,b,c,d,t])=>[t===1?3:t,(u,w)=>nokta(P[2],a+(b-a)*u,c+(d-c)*w).slice(0,2),b-a,d-c,(x,z)=>{const t=tac(x,z);return t===2||t===4?Math.max(-1,Math.min(1,(armut(x,z)-1.6)*1.5)):-1},(u,w)=>[(c+(d-c)*w)/5.04,(a+(b-a)*u)/5.04]]),
   // tutun siralari patikaya paralel

@@ -1,4 +1,4 @@
-// Ev: dinlenmek, giysi degistirmek ve eve alinan seyler (su hortumu, avlu lambalari, soba, kopek kulubesi, incir agaci).
+// Ev: dinlenmek, giysi degistirmek ve eve alinan seyler (avlu lambalari, soba, kopek kulubesi, incir agaci).
 // Hepsi yuklemede sahnededir ve gizli durur; dukkandan alininca gorunur. Kayit ILR 'ev'
 import * as T from 'three';
 import {ortak,yaprakM,tacG,govdeG,govdeM} from 'grafik';
@@ -14,9 +14,6 @@ export const malKur=({sc,H,AV,TX,P,ILR,PARA,KRK,KUC,CAN,ISL,ZV,serbest,evde,koy,
  const EN=[],kutu=(b,u,v,g,d,h)=>{const [x,z]=W(u,v),y=b===SOBE?Y0:H(x,z),e=[x,y,z,g,d,Math.atan2(UZ,UX),'ev',-1e9];engel.push(e);EN.push([b,e,y+h])};
  const goster=()=>{for(const b in G)G[b].visible=var_(+b);/* alinmayan esya yol kesmez */for(const [b,e,y] of EN)e[7]=var_(b)?y:-1e9;const [x,z]=W(1.5,5.4);CIRA.x=x;CIRA.z=z;CIRA.y=var_(LAMBA)?H(x,z)+2.1:-900},oku=()=>{const v=ILR.al('ev'),j=JSON.stringify(v);if(j===son)return;son=j;D=[0,0,0,0,0];if(v)for(let i=0;i<5;i++)D[i]=v[i]||0;goster();ILR.kat=1;yaz()};
  const ahsap=TX['d_ahsap.jpg']||TX['kaya.jpg'],bin=W(1,0),b0=W(0,0),UX=bin[0]-b0[0],UZ=bin[1]-b0[1];
- // ---------------- hortum: bahcedeki bidondan tirhlarin sira aralarina
- {const g=grup(LULE),m=lam({color:'#23282b'}),tup=(L,r)=>{const P_=[];for(let i=1;i<L.length;i++){const [a,b]=[L[i-1],L[i]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.45));for(let k=i>1?1:0;k<=n;k++){const u=a[0]+(b[0]-a[0])*k/n,v=a[1]+(b[1]-a[1])*k/n,[x,z]=ZV.W(u+.03*Math.sin(v*5),v+.04*Math.sin(u*3));P_.push(new T.Vector3(x,H(x,z)+(a[2]||b[2]?.125:.035),z))}}ek(g,new T.TubeGeometry(new T.CatmullRomCurve3(P_),P_.length*2,r,5),m)};
-  tup([[2.0,2.4],[2.95,1.2],[2.95,-3.7]],.017);for(const [,v] of [ZV.YT[0],ZV.YT[2]])for(const d of [-.52,.52])tup([[2.95,v+d+.2,1],[-2.7,v+d+.2,1]],.011)}
  // ---------------- lambalar: bahce duvarindan asma direklerine, oradan evin duvarina
  const ampul=[];let aM=null,hM=null;{const g=grup(LAMBA),L=[[-4.0,4.9,2.2],[-1.81,6.2,2.62],[1.49,6.2,2.62],[4.79,6.2,2.62],[8.3,2.36,2.75]],m=lam({color:'#1d1b18'}),P_=[];for(let i=1;i<L.length;i++){const [a,b]=[L[i-1],L[i]],n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/.62);for(let k=i>1?1:0;k<=n;k++){const t=k/n,[x,z]=W(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t),y=Y0+a[2]+(b[2]-a[2])*t-.34*4*t*(1-t);P_.push(new T.Vector3(x,y,z));if(k&&k<n)ampul.push([x,y-.06,z])}}
   ek(g,new T.TubeGeometry(new T.CatmullRomCurve3(P_),P_.length*4,.008,4),m);aM=new T.MeshBasicMaterial({color:'#cfc8b4'});const im=new T.InstancedMesh(new T.SphereGeometry(.036,8,6).scale(1,1.25,1),aM,ampul.length),du=new T.InstancedMesh(new T.CylinderGeometry(.016,.020,.05,7),m,ampul.length);ampul.forEach(([x,y,z],i)=>{im.setMatrixAt(i,m1.makeTranslation(x,y,z));du.setMatrixAt(i,m1.makeTranslation(x,y+.055,z))});im.frustumCulled=du.frustumCulled=false;g.add(im,du);
@@ -41,7 +38,7 @@ export const malKur=({sc,H,AV,TX,P,ILR,PARA,KRK,KUC,CAN,ISL,ZV,serbest,evde,koy,
  for(const b in G)G[b].traverse(e=>{e.updateMatrix()});
  // ---------------- dukkandaki ev raflari
  const mal=(b,ad,not,f,sart)=>PARA.raf({tur:'Ji bo malê',ad,not,fiyat:f,uygun:()=>var_(b)?1:sart&&!sart()?2:'',al(){D[0]|=b;if(b===HEJIR)D[1]=su()-INCIR*.5;if(b===MALIK)D[3]=su()-HEDIYE;kay();goster();yaz();uyari(ad+' li malê ye');ILR.ver(10)}});
- mal(LAMBA,'Lampeyên hewşê','Bi şev hewş ronî dibe',160);mal(MALIK,'Mala kûçik',()=>KUC.boy?'Kûçik carinan diyariyekê tîne':'Pêşî divê kûçikê te hebe',220,()=>KUC.boy>0);mal(HEJIR,'Dara hejîrê','Her heşt deqeyan hejîr digihîjin',280);mal(SOBE,'Sobeya germ','Bêhnvedan du caran xurttir dibe',320);mal(LULE,'Lûleya avê','Bexçe bi xwe tê avdan',500);
+ mal(LAMBA,'Lampeyên hewşê','Bi şev hewş ronî dibe',160);mal(MALIK,'Mala kûçik',()=>KUC.boy?'Kûçik carinan diyariyekê tîne':'Pêşî divê kûçikê te hebe',220,()=>KUC.boy>0);mal(HEJIR,'Dara hejîrê','Her heşt deqeyan hejîr digihîjin',280);mal(SOBE,'Sobeya germ','Bêhnvedan du caran xurttir dibe',320);
  PARA.sat({ad:'Hejîr',fiyat:3,adet:()=>D[2],sat(){D[2]=0;kay()}});
  // ---------------- isler
  const uz=(u,v)=>{const [x,z]=W(u,v);return Math.hypot(P.x-x,P.z-z)},ic=()=>P.y<Y0+1&&P.y>Y0-.6;
@@ -55,7 +52,7 @@ export const malKur=({sc,H,AV,TX,P,ILR,PARA,KRK,KUC,CAN,ISL,ZV,serbest,evde,koy,
   return null});
  ILR.dinle(oku);let bt=0;const bn=[];
  return {var:var_,LULE,LAMBA,SOBE,MALIK,HEJIR,dinlen,goster,get D(){return D},kay,
-  gun(dt){const g=kis(ortak.pc.value.x,0,1);if(G[LAMBA].visible)aM.color.setRGB(.50*(1-g)+1.55*g,.48*(1-g)+1.05*g,.40*(1-g)+.50*g),hM.color.setRGB(.30*g,.17*g,.065*g);if(G[SOBE].visible){const t=performance.now()*.004;kor.color.setRGB(1.1+.18*Math.sin(t)*Math.sin(t*2.3),.38+.08*Math.sin(t*1.7),.10)}
+  gun(dt){/* tarlada sulama kalkti: hortum alanin parasi geri */if(D[0]&LULE&&serbest()){D[0]&=~LULE;kay();PARA.ver(500);uyari('Lûleya avê êdî nayê bikaranîn: drav vegeriya')}const g=kis(ortak.pc.value.x,0,1);if(G[LAMBA].visible)aM.color.setRGB(.50*(1-g)+1.55*g,.48*(1-g)+1.05*g,.40*(1-g)+.50*g),hM.color.setRGB(.30*g,.17*g,.065*g);if(G[SOBE].visible){const t=performance.now()*.004;kor.color.setRGB(1.1+.18*Math.sin(t)*Math.sin(t*2.3),.38+.08*Math.sin(t*1.7),.10)}
    if((bt-=dt)>0)return;bt=1;if(var_(HEJIR))incirCiz();const k=D[4]>su()?var_(SOBE)?1.5:1.25:1;if(k!==ILR.kat){ILR.kat=k;if(k===1)uyari('Tu westiyayî: hinekî bêhna xwe vede')}
    // kopek evdeyken kulubesinin onunde yatar
    if(var_(MALIK)&&KUC.boy){const [u,v]=AV.yerel(P.x,P.z),i=u>-4.3&&u<15.6&&v>-7&&v<13.8;if(i&&!KUC.hedef){const [x,z]=W(KL[0]+1.15,KL[1]+.35);bn[0]=x;bn[1]=z;bn[2]=.5;KUC.hedef=bn}else if(!i&&KUC.hedef===bn)KUC.hedef=null}}}};
