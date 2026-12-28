@@ -1,6 +1,6 @@
 // Kisa yol: hikayede isaret uzaktaysa "Zû here" dugmesi (H tusu) ekrani karartip oyuncuyu esegiyle birlikte isaretin yakinina goturur.
-// Yururken gorulecek bir sey olan kisa yollar (iz surme, kuzuyu arama) yurunur: yalniz EN metreden uzun yolda cikar
-const EN=130,ONCE=24;
+// Yururken gorulecek bir sey olan kisa yollar (iz surme, kuzuyu arama) yurunur: yalniz EN metreden uzun yolda cikar (depo sahibi istedi: 500 m altinda hep yurunur)
+const EN=500,ONCE=24;
 export const kisaYolKur=({P,E,H,hedef,rota,uygun,karart,koy,gecer})=>{let t=0,hd=null,m=0,yz='';
  const e=document.createElement('button');e.id='kyol';e.type='button';e.tabIndex=-1;e.hidden=true;e.innerHTML='<span></span><b>H</b>';document.getElementById('hud').append(e);
  const st=document.createElement('style');st.textContent='#kyol{position:absolute;left:0;right:0;bottom:calc(var(--ke) + 64px);margin-inline:auto;width:max-content;min-height:48px;padding:0 18px;pointer-events:auto;font-size:17px;text-shadow:none;box-shadow:var(--golge);touch-action:none}#kyol[hidden]{display:none}#kyol b{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-left:12px;border-radius:7px;background:#20180a24}.dokun #kyol b{display:none}.gbk #kyol,.foto #kyol{visibility:hidden}@media(max-height:480px){#kyol{bottom:58px;min-height:44px}}';document.head.append(st);
