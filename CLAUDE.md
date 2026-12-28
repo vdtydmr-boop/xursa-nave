@@ -41,7 +41,7 @@ Yapma:
 | Karakter, giysi, para, dükkân | `karakter.js` `para.js` `carsi.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
 | Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` |
-| Gün ve gece | `zaman.js` |
+| Gün, gece, mevsim | `zaman.js` `mevsim.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `sohbet.js` `kurt-ag.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` `notcu.js` |
 | Telefon | `dokun.js` |
 
