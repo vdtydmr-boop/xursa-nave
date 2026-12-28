@@ -5,7 +5,7 @@ const $=i=>document.getElementById(i);
 // not once bu cihaza yazilir, sonra notyol.js yollar; false: yer yok
 export const notYaz=n=>koy([...oku(),n]);
 // [ad, x, z]
-export const YERLER=[['Imo’nun evi, avlu',-58,-329],['Köy meydanı',10,-347],['Köy girişi',87,-325],['Mahsunî’nin dükkânı',-155,-285],['Tandır',-96,-302],['Çoban, yol kenarı',318,190],['Apo Silêman, yol',436,-113],['Elîpaşa',66,494],['Balık tesisi',8,393],['Tütün tarlası',22,167],['Eski değirmen',23,98],['Göl ve şelale',3,122]];
+export const YERLER=[['Imo’nun evi, avlu',-58,-329],['Köy meydanı',10,-347],['Köy girişi',87,-325],['Xalo Mahsun’un dükkânı',-155,-285],['Tandır',-96,-302],['Çoban, yol kenarı',318,190],['Apo Silêman, yol',436,-113],['Elîpaşa',66,494],['Balık tesisi',8,393],['Tütün tarlası',22,167],['Eski değirmen',23,98],['Göl ve şelale',3,122]];
 const CIR=['Kayıp keçi','Kurt izleri','Şahmaran masalı','Ağılı kur','Bekçi köpek','Kurt gecesi','Şafakta kayıp kuzu','Senin hikâyen'];
 export const yonetKur=({O,GEC,H})=>{let acikMi=true,once=false,son='';
  const st=document.createElement('style');st.textContent=`#ynt{position:fixed;inset:0;z-index:12;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:16px;background:#0b0907d9}#ynt[hidden],#ynt [hidden]{display:none}#ynt>div{display:flex;flex-direction:column;gap:14px;width:min(900px,100%);height:min(640px,100%);padding:18px 20px;border-radius:18px;background:#1b1710;box-shadow:inset 0 0 0 1px #e0b87855}

@@ -22,7 +22,7 @@ export const kucikBakKur=({KUC,ILR,PARA,P,ISL,uyari,ses,panel,oyun,kavga,hikaye}
   // liste satiri: haritada
   satir(){return D[1]<=0?'Pir birçî ye':ac()?'Birçî ye':D[0]>=1000?'Têr û xurt e':'Têr e, mezin dibe'},
   adSor(son){oku();bitF=son||null;k.hidden=false;panel(true);g.value=ad();setTimeout(()=>{if(!matchMedia('(pointer:coarse)').matches)g.focus()},60)},
-  besle(){if(!D[2]){uyari('Xwarina kûçik nemaye: Mahsunî difiroşe');return false}D[2]--;D[1]=1000;D[3]++;KUC.ye=3.2;KUC.havla(.7);const s=ses();s&&s.tamam&&s.tamam();art(.015);yaz();return true},
+  besle(){if(!D[2]){uyari('Xwarina kûçik nemaye: Xalo Mahsun difiroşe');return false}D[2]--;D[1]=1000;D[3]++;KUC.ye=3.2;KUC.havla(.7);const s=ses();s&&s.tamam&&s.tamam();art(.015);yaz();return true},
   // hikayedeki ilk ekmek
   ilk(){D[1]=1000;D[2]=Math.max(D[2],3);yaz()},
   gun(dt){if(!D)oku();if(!KUC.boy||!oyun())return;bt+=dt;if(bt<1)return;const n=bt;bt=0;if(D[1]>0){D[1]=Math.max(0,D[1]-n*1000/(TOK*60));if(D[0]<1000)art(n/(BUY*60))}/* ac kopek arada bir inler, yazi seyrek cikar */else if((acT-=n)<0){acT=420;KUC.havla(.5);uyari(`${ad()||'Kûçikê te'} birçî ye`)}if(kir&&(ht+=n)>25){ht=0;yaz()}}};
