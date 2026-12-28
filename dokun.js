@@ -17,7 +17,8 @@ body.dokun #gpV{right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(s
 body.dokun #dkB{right:calc(max(14px,env(safe-area-inset-right)) + 162px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 12px);width:58px;height:58px}body.dokun #nef{right:calc(max(14px,env(safe-area-inset-right)) + 160px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 78px);width:62px}
 /* canta: esyalar ve kamera ustte, kucuk bir tusun arkasinda */
 #dkC{position:absolute;top:max(12px,env(safe-area-inset-top));right:calc(max(14px,env(safe-area-inset-right)) + 182px);width:46px!important;height:46px!important}#dkC.v{background:#e0b878;color:#20180a}#dkT{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 54px);right:calc(max(14px,env(safe-area-inset-right)) + 182px);display:flex;gap:8px;padding:7px;border-radius:16px;background:#17140fd9;box-shadow:0 6px 20px #0007;pointer-events:auto}#dkT[hidden]{display:none}#dkT button{width:48px!important;height:48px!important}#dkT #dkV{border-radius:12px;border:0;background:#1b1710c9;color:#d6c9b0}body.dokun #dkT #env{position:static}
-@media(orientation:landscape){body.dokun #pra{right:calc(max(14px,env(safe-area-inset-right)) + 240px)}}.msl #dkC,.msl #dkT{visibility:hidden}`;document.head.append(st);
+@media(orientation:landscape){body.dokun #pra{right:calc(max(14px,env(safe-area-inset-right)) + 240px)}}.msl #dkC,.msl #dkT{visibility:hidden}
+.dokun .bal{max-width:min(290px,calc(100vw - 24px));padding:7px 13px 9px;font-size:15px}.dokun .bal small{font-size:12px}`;document.head.append(st);
  const h=$('hud'),A=document.createElement('div'),K=document.createElement('div'),D=document.createElement('div');A.id='dkA';K.id='dkK';D.id='dkD';K.innerHTML='<i></i>';h.prepend(A,K);const topuz=K.firstChild;
  const ev=()=>{K.classList.remove('b');K.style.left='92px';K.style.top='calc(100% - 92px)';topuz.style.transform='';G.cub=null};ev();
  let kol=null,bk=null;
