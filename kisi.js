@@ -232,6 +232,11 @@ export const parcaVar=L=>L.every(a=>P[a]||!gRe.test(a.slice(2))),
  parcaYukle=L=>Promise.all(L.filter(a=>gRe.test(a.slice(2))).map(a=>GY[a]=GY[a]||(async()=>{const ad=a.slice(2),gov=a[0]==='k',v=gVeri(ad),[map,nor]=await Promise.all([gDoku(ad,gov?'g':'y',1),gDoku(ad,gov?'gn':'yn')]),{h,l}=await v;
   if(gov)P[a]={h,map,nor,g:gGeo(l.gov),gercek:1};else P[a]={h,map,nor,yuz:gGeo(l.yuz),kil:[null,null],ek:l.kil?{map:await gDoku(ad,'k',1),g:gGeo(l.kil)}:null,gercek:1}})().catch(e=>{delete GY[a];delete GEOM[a.slice(2)];throw e})));
 export const insanKur=async url=>{ADR=url;const s=new Set(EKP);for(const [g,y,o] of Object.values(KIM)){s.add('k_'+g);s.add('y_'+y);if(o)s.add('k_'+o)}const L=[...s];await Promise.all([kisiKur(url,L.filter(a=>!gRe.test(a.slice(2)))),parcaYukle(L)])};
+// ozel gorunus (taybet.js): yuz ve govde boyasi ayri dosyada, istenince iner; govdenin sekli hazir bir govdeden gelir
+const OZ={};export const ozelVar=ad=>!!(P['k_'+ad]&&P['y_'+ad]),ozelYukle=(ad,taban)=>OZ[ad]=OZ[ad]||(async()=>{
+ const dk=async a=>{const t=await new T.TextureLoader().loadAsync(ADR(a));if(window.HAFIF>1){const m=t.image,c=document.createElement('canvas');c.width=m.width>>1;c.height=m.height>>1;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(m,0,0,c.width,c.height);t.image=c}t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
+ const [h,ym,km]=await Promise.all([fetch(ADR('y_'+ad+'.json')).then(r=>r.json()),dk('y_'+ad+'.webp'),dk('k_'+ad+'.webp')]),y={h,l:coz(h),map:ym,nor:null};h.b=null;y.yuz=yuzG(y);y.kil=kilG(y);
+ P['k_'+ad]={...P['k_'+taban],map:km};P['y_'+ad]=y})().catch(e=>{delete OZ[ad];throw e});
 // var olan parcalardan yeni parca turetir: f ortak araclari alir, {h,map,nor,g|yuz,kil,...} dondurur
 export const turet=(ad,f)=>P[ad]=P[ad]||f({P,OR,konumG,geoK,A_,oct,ekT,yuzG,kilG});
 export const insanYap=(sc,o)=>kisiYap(sc,{...o,m:o.m||KIM[o.kim]||KIM.sor,baston:o.kim==='imo'||o.kim==='sivan',zayif:o.kim==='pire',bagli:o.kim==='pire',kambur:{imo:.16,pire:.16,kal:.12,hesen:.07,v2:.08,v4:.14}[o.kim]||0});

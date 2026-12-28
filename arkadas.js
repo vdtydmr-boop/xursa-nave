@@ -1,7 +1,7 @@
 // ayni anda oyunu acik tutan davetli arkadaslar: yerleri canli odadan gelir. Baglanti yoksa oyun tek kisilik kalir.
 // Claude disinda hesapsiz baglanti (ag.js), Claude icinde platformun odasi kullanilir
 import * as T from 'three';import {insanYap,poz} from 'kisi';import {esekYap} from 'hayvan';import {oturB} from './bati.js';import {agKur} from './ag.js';import {sohbetKur} from './sohbet.js';import {KILIK,donOku,vurOku,donanimKur} from './heval.js';
-import {gorOku,gorYap,gorHazir} from './karakter.js';
+import {gorAgOku,gorYap,gorHazir} from './karakter.js';
 import {axaftinKur,sesVar} from './axaftin.js';
 // gorunusun ozeti: degisince kisi yeniden kurulur
 const gorA=h=>h.g?h.e[0]+'|'+h.g.join()+(h.g[4]===0&&!h.e[0]?'|'+h.ad:''):h.e[0];
@@ -20,7 +20,7 @@ export const arkadasKur=({sc,cam,P,E,G,nor,golgede,gun,acik,uyari,yanina,ust,gor
   // kisi havuza doner: giysisi degisince ya da oyundan cikinca
   birak=a=>{if(!a.k)return;a.k.goster(false);a.k.golge(yv,nr.set(0,1,0),gun,0);a.k.kok.visible=false;DON.gizle(a.k);bos.push({k:a.k,g:a.g});a.k=null;/* havuz buyumesin: en eskisi silinir */if(bos.length>5){const q=bos.shift().k;if(q.don&&q.don.poset)sc.remove(q.don.poset);q.sil()}};
  // gelen her sey yabanci veri: yalniz sinirlar icindeki sayilar ve duz yazi kabul edilir
- const oku=q=>{const p=q&&q.p;if(!Array.isArray(p)||p.length!==6||!p.every(Number.isFinite))return null;return {x:sinir(p[0],G.x0,G.x1),y:sinir(p[1],-60,900),z:sinir(p[2],G.z0,G.z1),yon:p[3],hiz:sinir(p[4],0,14),mod:p[5]|0,e:donOku(q.e),d:vurOku(q.d),g:gorOku(q.g),p,k:typeof q.k==='string'?q.k:'',v:typeof q.v==='string'?q.v:'',ad:(typeof q.n==='string'?q.n:'').replace(/[\p{C}]/gu,'').slice(0,16)||'Heval'}};
+ const oku=q=>{const p=q&&q.p;if(!Array.isArray(p)||p.length!==6||!p.every(Number.isFinite))return null;return {x:sinir(p[0],G.x0,G.x1),y:sinir(p[1],-60,900),z:sinir(p[2],G.z0,G.z1),yon:p[3],hiz:sinir(p[4],0,14),mod:p[5]|0,e:donOku(q.e),d:vurOku(q.d),g:gorAgOku(q.g),p,k:typeof q.k==='string'?q.k:'',v:typeof q.v==='string'?q.v:'',ad:(typeof q.n==='string'?q.n:'').replace(/[\p{C}]/gu,'').slice(0,16)||'Heval'}};
  const geldi=c=>{const var_=new Set();for(const p of c.peers){if(p.sameTab||p.kind!=='viewer')continue;const h=oku(p.presence);if(!h)continue;if(!L.has(p.peer)){if(L.size>=EN)continue;const et=document.createElement('div');et.className='hvl';et.hidden=true;$('hud').append(et);const g=gorA(h);if(acik()&&!gelen.has(p.peer)){gelen.add(p.peer);uyari(`${h.ad} hat`)}L.set(p.peer,{h,x:h.x,y:h.y,z:h.z,a:h.yon,t:Math.random()*9,g,v:0,gt:0,gk:0,et})}const a=L.get(p.peer);a.h=h;a.r=p.presence.r===1||p.presence.r===2?p.presence.r:0;SHB.al(a,p.presence.c);/* bana vurdu mu: sayac degisti ve hedef benim */if(a.vs===undefined)a.vs=h.d[1];else if(h.d[1]!==a.vs){a.vs=h.d[1];if(ben&&h.d[2]===ben&&h.d[3]&&vuruldu)vuruldu(a,h.d[3])}var_.add(p.peer)}for(const id of [...L.keys()])if(!var_.has(id))sil(id);yaz()};
  const koptu=()=>{oda=null;for(const id of [...L.keys()])sil(id);lb.hidden=true;yaz()};
  (async()=>{yaz();try{if(DIS){lb.hidden=false;const r=agKur();ben=r.ben;if(sesVar())AX=axaftinKur({L,ag:r,acik,P,uyari,ses:ses||(()=>null),dokun:()=>!!(window.GEC&&GEC.dokun)});setTimeout(()=>{gec=true;yaz()},25000);r.onPeers(geldi);r.onConnection(b=>{oda=b?r:null;son='';yaz()});return}const r=await claude.use('room');if(!r)return;r.onConnection(b=>{if(b&&!oda){oda=r;son='';lb.hidden=false;yaz()}},koptu);r.onPeers(geldi,koptu)}catch{koptu()}})();

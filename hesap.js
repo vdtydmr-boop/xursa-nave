@@ -1,6 +1,7 @@
 // Kayit ve hesap: her oyuncu kaldigi gorevden surer. Hesap yoksa kayit yalniz bu cihazda; hesap varsa Firebase'de durur.
 // Sifre burada saklanmaz: Firebase'e gider, orada geri cozulemeyecek bicimde tutulur. Ad tektir: ayni adla ikinci hesap acilamaz
 import {FB} from './hesap-ayar.js';
+import {taybetNo} from './taybet.js';
 const $=i=>document.getElementById(i),oku=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},yaz=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 export const duzAd=s=>s.normalize('NFC').replace(/[\p{C}]/gu,'').replace(/\s+/g,' ').trim().slice(0,16);
 const posta=async ad=>{const b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xursa:'+ad.replace(/[İIı]/g,'i').toLowerCase())));return 'x'+[...b].slice(0,20).map(v=>v.toString(16).padStart(2,'0')).join('')+'@xursa-nave.example'};
@@ -12,7 +13,7 @@ export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&F
  const iste=async(u,g,tur='POST',bas={})=>{const c=new AbortController(),z=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{method:tur,headers:{'Content-Type':'application/json',...bas},body:g&&JSON.stringify(g),signal:c.signal,keepalive:tur==='PATCH'}),j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error&&(j.error.message||j.error.status)||'HTTP'),{kod:r.status});return j}finally{clearTimeout(z)}},
   kimlik=(is,g)=>iste(`https://identitytoolkit.googleapis.com/v1/accounts:${is}?key=${FB.anahtar}`,{...g,returnSecureToken:true}),
   ayar=(j,ad)=>{ot={uid:j.localId||j.user_id,ad,jet:j.idToken||j.id_token,yen:j.refreshToken||j.refresh_token,son:Date.now()+(+(j.expiresIn||j.expires_in||3600)-120)*1000};yaz('xursa-hesap',{uid:ot.uid,ad:ot.ad,yen:ot.yen});
-   /* yonetici mi: Firebase'in verdigi kimlikteki hesap, listedeki ozetlerden biri mi */let e='';try{e=JSON.parse(atob(ot.jet.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{}const oz=e.split('@')[0];yetkiKoy(YON.includes(oz),NOTCU.includes(oz))},
+   /* yonetici mi: Firebase'in verdigi kimlikteki hesap, listedeki ozetlerden biri mi */let e='';try{e=JSON.parse(atob(ot.jet.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email||''}catch{}const oz=e.split('@')[0];/* ozel gorunus: yalniz bu hesaba */{const n=taybetNo(oz);if(n!==(GEC.taybet|0)){GEC.taybet=n;if(O.KRK)O.KRK.uygula()}}yetkiKoy(YON.includes(oz),NOTCU.includes(oz))},
   yetkiKoy=(v,n=false)=>{if(v!==yetkili||n!==notcu){yetkili=v;notcu=n;if(GEC.yetki)GEC.yetki(v,n)}},
   taze=async()=>{if(ot.jet&&Date.now()<ot.son)return;ayar(await iste(`https://securetoken.googleapis.com/v1/token?key=${FB.anahtar}`,{grant_type:'refresh_token',refresh_token:ot.yen}),ot.ad)},
   belge=()=>`https://firestore.googleapis.com/v1/projects/${FB.proje}/databases/(default)/documents/oyuncular/${ot.uid}`,
@@ -32,7 +33,7 @@ export const hesapKur=async({O,GEC})=>{const AC=!window.claude&&!!(FB.anahtar&&F
  fr.onsubmit=async e=>{e.preventDefault();if(mesgul)return;const ad=duzAd($('hspA').value),s=$('hspS').value,bt=fr.querySelector('button');if(ad.length<2){uy.textContent='Nav pir kurt e.';return}if(s.length<6){uy.textContent='Şîfre divê herî kêm 6 tîp be.';return}bt.disabled=true;uy.textContent='Bisekine…';
   try{const p=await posta(ad);let j;try{j=await kimlik('signInWithPassword',{email:p,password:s})}catch(x){if(!/INVALID_LOGIN|EMAIL_NOT_FOUND|INVALID_PASSWORD/.test(x.message))throw x;/* hesap yok ya da sifre yanlis: ad bossa hesap acilir */try{j=await kimlik('signUp',{email:p,password:s})}catch(z){if(/EMAIL_EXISTS/.test(z.message)){uy.textContent='Ev nav hatiye girtin, an jî şîfre şaş e.';bt.disabled=false;return}throw z}}
    ayar(j,ad);$('hspS').value='';uy.textContent='';await girdi()}catch(x){uy.textContent=/TOO_MANY/.test(x.message)?'Gelek caran hat ceribandin. Piştî çend deqeyan dîsa biceribîne.':'Girêdan çênebû. Dîsa biceribîne.'}bt.disabled=false};
- $('hspC').onclick=()=>{ot=null;yetkiKoy(false);O.ILR&&O.ILR.hesap('');$('hspG').hidden=true;kayit=null;kirli=false;yaz('xursa-hesap',null);goster()};
+ $('hspC').onclick=()=>{ot=null;GEC.taybet=0;yetkiKoy(false);O.ILR&&O.ILR.hesap('');$('hspG').hidden=true;kayit=null;kirli=false;yaz('xursa-hesap',null);goster()};
  // sifre degistirme: yeni sifre dogrudan Firebase'e gider
  $('hspD').onclick=()=>{$('hspG').hidden=!$('hspG').hidden;uy.textContent='';if(!$('hspG').hidden)$('hspN').focus()};
  const sifre=async()=>{const s=$('hspN').value,b=$('hspO');if(!ot||b.disabled)return;if(s.length<6){uy.textContent='Şîfre divê herî kêm 6 tîp be.';return}b.disabled=true;uy.textContent='Bisekine…';

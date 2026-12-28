@@ -1,6 +1,7 @@
 // Karakter: herkes bir kez kendi adamini kurar, hep onunla surer. Hesabin ilerlemesiyle saklanir, internette dokuz sayiyla gider, gorev kaydina dokunmaz
 import * as T from 'three';
 import {insanYap,poz,parcaVar,parcaYukle,turet} from 'kisi';
+import {taybetG,taybetVar,taybetHazir,taybetYukle,taybetYap} from './taybet.js';
 const $=i=>document.getElementById(i),kis=(v,a,b)=>v<a?a:v>b?b:v;
 // yuzler: [parca adi, cins]
 const YUZ=[['e1',1],['e2',1],['e3',1],['e4',1],['e5',1],['ea',1],['eb',1],['ec',1],['e8',1],['k1',2],['k2',2],['k4',2],['k5',2],['k6',2],['k7',2]];
@@ -31,6 +32,8 @@ const EN=[2,YUZ.length-1,TEN.length-1,SAC.length-1,GIYSI.length-1,5,5,BASLIK.len
 const uy=(L,i,c)=>L[i].c===0||L[i].c===c;
 // yabanci ya da eski veri: araligi tutmayan kabul edilmez
 export const gorOku=g=>Array.isArray(g)&&g.length>=9&&g.slice(0,9).every((v,i)=>Number.isInteger(v)&&v>=(i===0?1:0)&&v<=EN[i])&&YUZ[g[1]][1]===g[0]&&uy(GIYSI,g[4],g[0])&&uy(BASLIK,g[7],g[0])?g.slice(0,9):null;
+// arkadastan gelen gorunus: onuncu sayi ozel gorunusun sirasi (taybet.js)
+export const gorAgOku=g=>{const q=gorOku(g);return q&&g.length===10&&taybetVar(g[9])?taybetG(g[9]):q};
 // ---------------- forma: sirtta oyuncunun adi ve numarasi, gogsunde kucuk numara. Doku saydamligi boya payidir, yazi onu bozmaz (source-atop)
 const FD=new Map(),yaziTipi='Anton,Impact,"Haettenschweiler","Arial Narrow",sans-serif';
 const formaDoku=(gv,ad,no)=>{const k=gv+'|'+ad+'|'+no;if(FD.has(k))return FD.get(k);let t=null;turet('k_formaAd'+k,({P})=>{const M=P['k_'+gv].map,m=M.image,W=m.width,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),o=W/750,er=gv==='ec',Y0=er?355:308;x.drawImage(m,0,0,W,W);x.globalCompositeOperation='source-atop';
@@ -40,18 +43,19 @@ const formaDoku=(gv,ad,no)=>{const k=gv+'|'+ad+'|'+no;if(FD.has(k))return FD.get
 export const AD_=()=>{let a='';try{a=String(window.GEC&&GEC.hsAd||localStorage.getItem('xursa-nav')||'').trim().slice(0,16)}catch{}return a};
 // gorunusun parcalari: gorHazir hepsi indi mi (0 iniyor, 1 hazir, -1 inmedi), gorYukle indirir
 const suGov=c=>c===2?'k4':'sort2',govde=(g,yuzer)=>yuzer?suGov(g[0]):g[0]===2&&GIYSI[g[4]].m2||GIYSI[g[4]].m,parca=(g,yuzer)=>['k_'+govde(g,yuzer),'y_'+YUZ[g[1]][0]],YK=new Map();
-export const gorYukle=(g,iki=false)=>parcaYukle([...parca(g),...(iki?parca(g,true):[])]);
-export const gorHazir=(g,yuzer=false)=>{const L=parca(g,yuzer);if(parcaVar(L))return 1;const k=L.join(),t=YK.get(k);if(t===0)return 0;if(t&&performance.now()-t<15e3)return -1;YK.set(k,0);parcaYukle(L).then(()=>YK.delete(k),()=>YK.set(k,performance.now()));return 0};
+export const gorYukle=(g,iki=false)=>g[9]?taybetYukle(g[9]):parcaYukle([...parca(g),...(iki?parca(g,true):[])]);
+export const gorHazir=(g,yuzer=false)=>{const L=g[9]?['tb'+g[9]]:parca(g,yuzer);if(g[9]?taybetHazir(g[9]):parcaVar(L))return 1;const k=L.join(),t=YK.get(k);if(t===0)return 0;if(t&&performance.now()-t<15e3)return -1;YK.set(k,0);(g[9]?taybetYukle(g[9]):parcaYukle(L)).then(()=>YK.delete(k),()=>YK.set(k,performance.now()));return 0};
 // g'den kisi kurar (parcalar inmis olmali). yuzer: suda giyilen
-export const gorYap=(sc,g,yuzer=false,ad='')=>{const [c,yz,ten,sac,gi,a,b,ba,no]=g,B=BASLIK[ba],G=GIYSI[gi],gv=govde(g,yuzer),y=YUZ[yz][0],s=SAC[sac],ort=B.p&&!yuzer;
+export const gorYap=(sc,g,yuzer=false,ad='')=>{if(g[9])return taybetYap(sc,g[9],ad);const [c,yz,ten,sac,gi,a,b,ba,no]=g,B=BASLIK[ba],G=GIYSI[gi],gv=govde(g,yuzer),y=YUZ[yz][0],s=SAC[sac],ort=B.p&&!yuzer;
  return insanYap(sc,{kim:'oyuncu',m:[gv,y,ort?B.p:undefined],kadin:c===2,...(yuzer?{alt:'#24456e'}:G.k(G.a?G.a[a]:0,G.b[b])),ten:TEN[ten],kisa:s,...(ort?c===2?{ort:B.r[0],ort2:B.r[1]}:{pusi:B.r[0],pusi2:B.r[1]}:{}),...(!yuzer&&gi===0||gv==='k4'?{harita:formaDoku(gv,ad||'XURSA',no)}:{})})};
 export const karakterKur=({sc,H,P,cam,ILR,PARA,uyari,oyn,takKoy,panel,ses})=>{let g=null,kur='',sira=0,acik=null,don=.35,donH=0,yak=0,yakH=0,tm=0;
+ const /* bu hesabin ozel gorunusu varsa sirasi */ozel=()=>window.GEC&&GEC.taybet|0;
  const kayit=()=>ILR.al('kr'),sahip=()=>{const q=kayit()||[];return [q[9]|0,q[10]|0]},var_=(L,i,m)=>L[i].f===0||!!(sahip()[m]>>i&1),
   yaz=(y,sg,sb)=>{const [a,b]=sahip();ILR.koy('kr',[...y,sg??a,sb??b])},
   anahtar=q=>q?q.join()+'|'+(q[4]===0?AD_():''):'',
   // oyuncunun iki bedeni de (giysili, suda) yeniden kurulur. Karakteri olmayan eskisi gibi kalir
   giydir=q=>{const k=anahtar(q);if(k===kur)return;kur=k;const n=++sira;if(!q)return takKoy(null,null);gorYukle(q,true).then(()=>{if(n===sira)takKoy(gorYap(sc,q,false,AD_()),gorYap(sc,q,true,AD_()))},()=>{if(n===sira){kur='?';if(!acik)setTimeout(uygula,15e3)}})},
-  uygula=()=>{if(acik)return;g=gorOku(kayit());giydir(g)};
+  uygula=()=>{if(acik)return;g=taybetG(ozel())||gorOku(kayit());giydir(g)};
  // ---------------- pencere
  const st=document.createElement('style');st.textContent=`#krk{position:fixed;inset:0;z-index:6;touch-action:none}#krk[hidden]{display:none}#krk .k{position:absolute;left:0;top:0;bottom:0;width:min(430px,48vw);box-sizing:border-box;padding:clamp(12px,3vh,30px) clamp(14px,2vw,28px);padding-left:max(clamp(14px,2vw,28px),env(safe-area-inset-left));overflow:auto;background:linear-gradient(90deg,#17140ff2 82%,#17140f00);touch-action:pan-y}
 #krk h2{margin:0 0 6px;font:400 clamp(24px,3vw,36px)/1.15 var(--bas)}#krk p{margin:0 0 8px;font-size:15px;color:var(--soluk)}#krk h3{margin:12px 0 6px;font:600 15px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--altin)}#krk .s{display:flex;flex-wrap:wrap;gap:8px}
@@ -79,8 +83,8 @@ export const karakterKur=({sc,H,P,cam,ILR,PARA,uyari,oyn,takKoy,panel,ses})=>{le
  ILR.dinle(uygula);
  return {get acik(){return !!acik},get g(){return g},yol:()=>g,uygula,
   // ilk kez: karakteri olmayan hesap (gorevleri aynen durur)
-  gerek:()=>!gorOku(kayit()),
-  ac(mod,bit){acik={mod,y:(g||ILK).slice(),bit};kt.hidden=false;don=donH=.35;yak=yakH=0;ic.scrollTop=0;panel(true);dene();ic.querySelector('button').focus({preventScroll:true})},
+  gerek:()=>!ozel()&&!gorOku(kayit()),
+  ac(mod,bit){if(ozel()){/* ozel gorunus degismez */uyari('Ev cil yên te yên taybet in, nayên guhertin');if(bit)bit(false);return}acik={mod,y:(g||ILK).slice(),bit};kt.hidden=false;don=donH=.35;yak=yakH=0;ic.scrollTop=0;panel(true);dene();ic.querySelector('button').focus({preventScroll:true})},
   // kamera: kisi panelin yaninda durur, yuz secerken yaklasir, surukleyince doner
   kam(dt){const O=oyn(),d1=1-Math.exp(-dt*7);don+=(donH-don)*d1;yak+=(yakH-yak)*(1-Math.exp(-dt*4));tm+=dt;const a=P.yon,dk=innerHeight>innerWidth,u=dk?4.5-2.6*yak:3.5-2.3*yak,hy=.93+.67*yak;O.kok.position.set(P.x,P.y,P.z);O.kok.rotation.y=a+don;poz.dur(O,tm);O.uygula(dt);O.goster(true,1);
    const f=Math.tan(cam.fov*Math.PI/360)*u,sx=dk?0:f*cam.aspect*.42,sy=dk?-f*.55:0,sn=Math.sin(a),cs=Math.cos(a),h0=P.y+hy;cam.position.set(P.x+sn*u-cs*sx,Math.max(h0+.12+sy,H(P.x+sn*u,P.z+cs*u)+.25),P.z+cs*u+sn*sx);cam.lookAt(P.x-cs*sx,h0+sy,P.z+sn*sx)}}};

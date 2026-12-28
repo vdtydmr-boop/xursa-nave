@@ -14,6 +14,7 @@ import {ZAYIFK,sabitOlcek,hafiflet} from './hafiflet.js';
 import {karaKur} from './kara.js';
 import {kisaYolKur} from './kisayol.js';
 import {karakterKur} from './karakter.js';
+import {taybetCocuk} from './taybet.js';
 import {paraKur} from './para.js';
 import {yetenekKur} from './yetenek.js';import {ferKur} from './fer.js';import {nexseKur} from './nexse.js';import {batiYolKur} from './batiyol.js';import {kucikBakKur} from './kucikbak.js';import {ogretKur,kavgaOgretKur} from './ogret.js';import {carsiKur} from './carsi.js';import {zeviKur} from './zevi.js';import {malKur,CIRA} from './mal.js';
 import {sikistir} from './sikistir.js';import {seyrekKur} from './seyrek.js';import {kadinB,oturB} from './bati.js';
@@ -270,7 +271,7 @@ const desBos=()=>{const b=BY[0],a=Math.atan2(b.x-P.x,b.z-P.z),X=b.x-Math.sin(a)*
   DSO.visible=des>0&&!goz&&!P.bin&&!P.yuzer;for(const S of SLK){if(S.npc)S.uz=Math.hypot(cam.position.x-S.x,cam.position.z-S.z);S.gun(dt)}};
 // sigara: agizdayken kor parlar, inerken duman uflenir
 const cv1=V(),cv2=V(),cixGun=(n,k,t)=>{const [u,q]=poz.cixare(k,t),c=cixareTak(k),z=Math.min(1,Math.hypot(cam.position.x-n.x,cam.position.z-n.z)/14);c.kor.color.setRGB(1.2+2.2*u,.30+.5*u,.05+.08*u);if(z>=1)return;if(q>3.35&&q<4.7&&(n.cz=(n.cz||0)-1)<0){n.cz=5;c.agiz(cv1);c.yon(cv2);ZR.duman(cv1.x+cv2.x*.02,cv1.y,cv1.z+cv2.z*.02,cv2.x*.62,cv2.y*.4+.02,cv2.z*.62,1,2)}else if(q>4.7&&(n.cy=(n.cy||0)-1)<0){n.cy=22;c.uc(cv1);ZR.duman(cv1.x,cv1.y,cv1.z,0,.16,0,.34,1)}},
- cixOtur=()=>{const q=MG.otur[3],y=H(q.x,q.z);P.otur={t:0,kev:1,cix:1,b:1e9,x:P.x,z:P.z,y:P.y,ky:y,h:q.h,t0:zm};cixareTak(O).g.visible=true;kaydir(P.x-q.x,P.z-q.z,P.y-y);P.x=q.x;P.z=q.z;P.y=y;P.yon=q.yon;P.hiz=0;P.vy=0;ses&&ses.kopar()};
+ cixOtur=()=>{const q=MG.otur[3],y=H(q.x,q.z);const cc=taybetCocuk(window.GEC&&GEC.taybet);P.otur={t:0,kev:1,cix:cc?0:1,b:1e9,x:P.x,z:P.z,y:P.y,ky:y,h:q.h,t0:zm};if(!cc)cixareTak(O).g.visible=true;kaydir(P.x-q.x,P.z-q.z,P.y-y);P.x=q.x;P.z=q.z;P.y=y;P.yon=q.yon;P.hiz=0;P.vy=0;ses&&ses.kopar()};
 // eski degirmende giysi degistirme: perde kararir, giysi karanlikta degisir
 const DG={x:DV.gx+22.6,z:DV.gz-22.4},PRD=document.createElement('div');PRD.style.cssText='position:fixed;inset:0;background:#0b0907;opacity:0;pointer-events:none;transition:opacity .42s;z-index:3';$('c').after(PRD);const GY=giysiYap(sc,H,DV);let sortlu=false;
 const bedenGec=b=>{const a=O;if(a!==b){for(const c of [...a.bel.children])b.bel.add(c);for(const [o,i] of EL_)b.K[i].add(o);b.J.set(a.J);b.faz=a.faz;a.goster(false);a.kok.visible=false;a.golge(yv,n1,gun,0);if(a.cg)a.cg.g.visible=false;b.kok.visible=true;b.goster(true);O=b}},giyDeg=()=>{sortlu=!sortlu;bedenGec(sortlu?OS:O1);GY.visible=sortlu},giyin=()=>{P.gec=1.5;P.hiz=0;PRD.style.opacity=1;ses&&ses.kopar();setTimeout(()=>{giyDeg();setTimeout(()=>{PRD.style.opacity=0},260)},520)};
