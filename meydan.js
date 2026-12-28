@@ -22,9 +22,9 @@ const KM=[
  ['m10','Rozerîn',['kadin','cocuk1'],KZ('#a83a5a','#3a3a62','#e4dccb','#c4916b','#1d130d'),.74,'i',1],
  ['m11','Zana',['cocuk2','cocuk1'],C2('#6a7a3a','#39322c','#b27a52','#20160f'),.84,'m',0],
  ['m12','Jiyan',['cocuk2','cocuk2'],C2('#c9c2b4','#2f4a6a','#c08a62','#3a281b'),.80,'m',1],
- ['m13','Kalê Xalid',['dede','dede2','pusi2'],{gomlek:'#d8cdb4',yelek:'#4b4239',alt:'#5a5346',kusak:'#7a2f2a',pusi:'#efeae0',pusi2:'#33465a',biyik:'#cfc9bf',sakal:'#cfc9bf',ten:'#b88560'},.96,'s',0],
- ['m14','Xaltî Gulîstan',['kadin','kadin2','ortu'],{...KZ('#7d3b57','#33405a','#e9dfcc','#c08a68'),ort2:'#8a5a3a',serit:'#b08a3c'},1.0,'s',1,0,[[1,'Roj baş, xaltîkê!'],[0,'Roj baş, lawo! Haya te ji topê hebe!']]],
- ['m15','Xalê Cemal',['adam','adam1','pusi'],{gomlek:'#cfd6c4',yelek:'#3f3a36',alt:'#4b463c',kusak:'#6b3a2a',pusi:'#8d2f2a',pusi2:'#e8e0d0',biyik:'#2a211b',ten:'#b57f58'},1.0,'s',2,0,[[1,'Roj baş, xalo!'],[0,'Roj baş! Were, temaşe bike, zarok pir xweş dilîzin.']]]];
+ ['m13','Kalê Xalid',['dede','e8','pusi2'],{gomlek:'#d8cdb4',yelek:'#4b4239',alt:'#5a5346',kusak:'#7a2f2a',pusi:'#efeae0',pusi2:'#33465a',biyik:'#cfc9bf',sakal:'#cfc9bf',ten:'#b88560'},.96,'s',0],
+ ['m14','Xaltî Gulîstan',['kadin','k2','ortu'],{...KZ('#7d3b57','#33405a','#e9dfcc','#c08a68'),ort2:'#8a5a3a',serit:'#b08a3c'},1.0,'s',1,0,[[1,'Roj baş, xaltîkê!'],[0,'Roj baş, lawo! Haya te ji topê hebe!']]],
+ ['m15','Xalê Cemal',['adam','e3','pusi'],{gomlek:'#cfd6c4',yelek:'#3f3a36',alt:'#4b463c',kusak:'#6b3a2a',pusi:'#8d2f2a',pusi2:'#e8e0d0',biyik:'#2a211b',ten:'#b57f58'},1.0,'s',2,0,[[1,'Roj baş, xalo!'],[0,'Roj baş! Were, temaşe bike, zarok pir xweş dilîzin.']]]];
 export const MEYDAN_AD=Object.fromEntries(KM.map(q=>[q[0],q[1]]));
 const SOZ={f:[[0,'Were, em bi hev re bilîzin!'],[1,'Paşê! Niha karê min heye.']],g:[[1,'Hûn bi çi dilîzin?'],[0,'Em bi gogokî dilîzin!']],i:[[1,'Aferîn! Tu pir xweş dilîzî.'],[0,'Spas, Qawreş!']],m:[[1,'Kî bi ser ket?'],[0,'Hê neqediya!']],s:[[1,'Roj baş, apo!'],[0,'Roj baş, lawo! Zarok çiqas xweş dilîzin.']]};
 // ---------------- duruslar: kisi.js'teki olculerle, H acilari dogrudan yazilir

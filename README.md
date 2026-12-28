@@ -19,5 +19,6 @@ Oyunu birkaç kişi, herkes kendi Claude'uyla geliştirebilir. Kurallar `CLAUDE.
 - Ehmedê Xanî resmi: Bedî Babacan / Zheen Archive Center, CC BY-SA 4.0
 - Yer ve duvar dokuları: ambientCG, CC0
 - İnsan gövdeleri: MakeHuman, CC0
+- İnsan yüzleri ve günlük giysiler: Microsoft Rocketbox, MIT (Copyright (c) 2020 Microsoft)
 - Yazı tipleri: Marcellus ve Anton, SIL OFL 1.1
 - three.js, MIT

@@ -29,7 +29,7 @@ Yapma:
 
 | Bölüm | Dosyalar |
 |---|---|
-| Kişiler, yürüyüş, giysi | `kisi.js` `yurus.js` `bibi.js` `halef.js` `a-insan.js` `b-insan.js` |
+| Kişiler, yürüyüş, giysi | `kisi.js` `yurus.js` `halef.js` `a-insan.js` `b-insan.js` |
 | Çocuklar ve oyunlar | `meydan.js` `gol.js` |
 | Hayvanlar | `hayvan.js` `kopek.js` `kurt.js` `yilan.js` |
 | Köy, evler, dükkân | `b-dunya.js` `ev.js` `bati.js` `dogu.js` `dikan.js` `baglama.js` |
@@ -38,6 +38,7 @@ Yapma:
 | Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` `hafiflet.js` `kemik.js` `kara.js` |
 | Harita ve yol tarifi | `harita.js` `rota.js` `kisayol.js` |
 | Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `gopal.js` `silah.js` |
+| Karakter, giysi, para | `karakter.js` `para.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
 | Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` |
 | Gün ve gece | `zaman.js` |

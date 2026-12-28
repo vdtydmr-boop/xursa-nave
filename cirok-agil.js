@@ -27,7 +27,7 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
     s.g+=dt;const q=YR.reis;n.yv=0;n.a0=Math.atan2(q[0]-n.x,q[1]-n.z);if(s.g>3.2&&!s.b){s.b=1;Y.konus([[1,'','Wey… Çi qas mezin e!',2.4],[0,'kal','Ew reîsê wan e. Tu jê re bibî dîwar, ew ê vegere.',4]])}if(s.g>6.5||uz(...q)<13)KRT.gozBit();return s.g>10.5},cik(){KRT.gozBit()}},
   {kisi:'kal',yazi:'Bi Apo Silêman re biaxive',gir(){Y.tasi(apo(),apo().x,apo().z,apo().a)},soz:[[1,'Apo, em ê çi bikin?'],[0,'Axilek divê, Qawreş. Dîwar, êgir û çend dil.'],[0,'Lê axil bi destekî nayê avakirin.'],[0,'Îşev cîranan li ber êgir kom bike. Ez ê çîrokekê bêjim.']]}]};
  // ---------------- 3. ates basinda Mir Mih masali
- const OT=YR.oturma,F=()=>AGL.ates[0],yuzu=(x,z)=>Math.atan2(F().x-x,F().z-z),DN=[['kal',0],['g1',1],['sor',2],['bibi',3],['sivan',4]];
+ const OT=YR.oturma,F=()=>AGL.ates[0],yuzu=(x,z)=>Math.atan2(F().x-x,F().z-z),DN=[['kal',0],['g1',1],['sor',2],['sivan',4]];
  const meclis=()=>{for(const [ad,i] of DN){const [x,z]=OT[i];Y.tasi(kisi(ad),x,z,yuzu(x,z),true)}AGL.atesKoy(0,2,0)},
   oturt=()=>{const [x,z]=OT[5];P.otur={t:0,kev:1,b:1e9,x:x-Math.sin(yuzu(x,z))*.1,z:z-Math.cos(yuzu(x,z))*.1,y:H(x,z),ky:H(x,z),h:.27};P.x=x;P.z=z;P.y=H(x,z);P.yon=yuzu(x,z);P.hiz=0;P.vy=0;o.bakKoy(P.yon);ses()&&ses().kopar()};
  // masal surerken kalkan yeniden oturabilir
@@ -36,7 +36,7 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  const CR=[['kal','Guh bidin min. Îşev ez ê çîroka Mîr Mih bêjim. Çîrokeke kevn a Êzîdiyan e.',4.8],
   ['kal','Mîr Mih rojekê miriyek dît. Pirsî: «Ev çi ye?» Gotin: «Mirin e. Wê were ser me hemûyan.»',5.6],
   ['kal','Got: «Ez naxwazim bimirim. Ez ê herim cihekî ku mirin lê tune be.» Û da rê.',5.2],
-  ['bibi','Ma cihekî wisa heye?',2.2],
+  ['sor','Ma cihekî wisa heye?',2.2],
   ['kal','Gelek geriya. Rojekê xezalek derket pêşiya wî. Da dû wê… û gihîşt geliyekî wek bihiştê.',5.6],
   ['kal','Li wir Felek hebû. Got: «Li vir bimîne, tu namirî. Lê tu carî dernekeve ser Girê Nalînan!»',5.6],
   ['g1','Derket, ne wisa?',2],
@@ -51,7 +51,7 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  let sozE=null;const sozY=q=>{if(!sozE){sozE=document.createElement('div');sozE.id='sozC';document.getElementById('hud').append(sozE);const st=document.createElement('style');st.textContent='#sozC{position:absolute;left:0;right:0;bottom:clamp(84px,19vh,170px);margin-inline:auto;width:max-content;max-width:min(92vw,900px);text-align:center;font:400 clamp(21px,2.6vw,34px)/1.3 var(--bas);color:#ffe9c4;text-shadow:0 2px 10px #000c,0 0 2px #000;transition:opacity .5s;pointer-events:none;white-space:pre-line}@media(max-height:480px){#sozC{bottom:64px}}';document.head.append(st)}const y=q?o.adla(q.join('\n')):'';if(sozE.y===y)return;sozE.y=y;sozE.style.opacity=0;setTimeout(()=>{if(sozE.y!==y)return;sozE.textContent=y;sozE.style.opacity=y?1:0},y?260:0)};
  Y.sozY=sozY;Y.meclis=meclis;Y.oturt=oturt;Y.otYer=OT[5];
  const B3={kod:'c3',ad:'Çîroka Mîr Mih',xp:60,saat:[17.2,18.4],vakit:'Ber êvarê',adim:[
-  {kisiler:['g1','sor','bibi'],saat:[17,18.4],yazi:s=>`Gazî cîranan bike <i>${s.kt?s.kt.size:0}/3</i>`,sozler:{g1:[[1,'Serhat, îşev were ber êgir!'],[0,'Çîrok heye? Ez ê bêm!']],sor:[[1,'Mihammet, îşev em li ber êgir kom dibin.'],[0,'Baş e, ez ê çayê bînim.']],bibi:[[1,'Bibi, îşev Apo Silêman çîrokan dibêje.'],[0,'Ax, ew deng… Ez ê bêm, berxê min.']]}},
+  {kisiler:['g1','sor'],saat:[17,18.4],yazi:s=>`Gazî cîranan bike <i>${s.kt?s.kt.size:0}/2</i>`,sozler:{g1:[[1,'Serhat, îşev were ber êgir!'],[0,'Çîrok heye? Ez ê bêm!']],sor:[[1,'Mihammet, îşev em li ber êgir kom dibin.'],[0,'Baş e, ez ê çayê bînim.']]}},
   {yazi:'Li rojhilatê gund, here ber êgir',gir(){AGL.atesKoy(0,1);const m=ses()&&ses().muzik;m&&m.hazirla('g1')},hedef:()=>nok(F().x,F().z,1.4),gun:()=>uz(F().x,F().z)<13},
   {yazi:'Li ber êgir rûne',karart:'Şev',don:1,saat:[20.6,21.6],gir(){if(P.bin)o.inDir();meclis();const a=yuzu(...OT[5]);o.koyB(OT[5][0]-Math.sin(a)*2.6,OT[5][1]-Math.cos(a)*2.6,a);const m=ses()&&ses().muzik;m&&m.hazirla('g1')},hedef:()=>nok(...OT[5],1),el:()=>uz(...OT[5])<1.9?['Li ber êgir rûne',()=>{oturt();Y.ileri()}]:null},
   // E sonraki soze gecer; masalin sonunda gercek kurtlar ulur, ates sinip yeniden parlar
