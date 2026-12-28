@@ -26,31 +26,31 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
    gun(dt,s){const h=IY[2],n=apo();if(!s.g){apoGun(dt,s,h);if(uz(...h)<7){s.g=.01;const q=YR.reis,k=KRT.goz(...q);s.k=k;n.el=0;Y.konus([[0,'kal','Hişş! Li wir binêre…',2.6]]);const [,p]=Y.pan(...q);ses()&&ses().kurtSes(1.1,.9,p)}return false}
     s.g+=dt;const q=YR.reis;n.yv=0;n.a0=Math.atan2(q[0]-n.x,q[1]-n.z);if(s.g>3.2&&!s.b){s.b=1;Y.konus([[1,'','Wey… Çi qas mezin e!',2.4],[0,'kal','Ew reîsê wan e. Tu jê re bibî dîwar, ew ê vegere.',4]])}if(s.g>6.5||uz(...q)<13)KRT.gozBit();return s.g>10.5},cik(){KRT.gozBit()}},
   {kisi:'kal',yazi:'Bi Apo Silêman re biaxive',gir(){Y.tasi(apo(),apo().x,apo().z,apo().a)},soz:[[1,'Apo, em ê çi bikin?'],[0,'Axilek divê, Qawreş. Dîwar, êgir û çend dil.'],[0,'Lê axil bi destekî nayê avakirin.'],[0,'Îşev cîranan li ber êgir kom bike. Ez ê çîrokekê bêjim.']]}]};
- // ---------------- 3. ates basinda Sahmaran masali
+ // ---------------- 3. ates basinda Mir Mih masali
  const OT=YR.oturma,F=()=>AGL.ates[0],yuzu=(x,z)=>Math.atan2(F().x-x,F().z-z),DN=[['kal',0],['g1',1],['sor',2],['bibi',3],['sivan',4]];
  const meclis=()=>{for(const [ad,i] of DN){const [x,z]=OT[i];Y.tasi(kisi(ad),x,z,yuzu(x,z),true)}AGL.atesKoy(0,2,0)},
   oturt=()=>{const [x,z]=OT[5];P.otur={t:0,kev:1,b:1e9,x:x-Math.sin(yuzu(x,z))*.1,z:z-Math.cos(yuzu(x,z))*.1,y:H(x,z),ky:H(x,z),h:.27};P.x=x;P.z=z;P.y=H(x,z);P.yon=yuzu(x,z);P.hiz=0;P.vy=0;o.bakKoy(P.yon);ses()&&ses().kopar()};
  // masal surerken kalkan yeniden oturabilir
  Y.yerine=()=>!P.otur&&uz(...OT[5])<1.9?['Li ber êgir rûne',oturt]:null;
- // Apo Sileman'in anlattigi: Sahmaran. [kim, soz, saniye, olay]
- const CR=[['kal','Guh bidin min. Îşev ez ê çîroka Şahmaranê bêjim.',3.6],
-  ['kal','Xortekî feqîr hebû, navê wî Cemşab. Hevalên wî ew di bîreke kûr de hiştin û çûn.',5.2],
-  ['kal','Di binê bîrê de ronahiyek dît. Kevirek rakir… û ket nav hezar maran.',5],
-  ['bibi','Ya Xwedê!',1.8],
-  ['kal','Di nav wan de yek hebû: serê wê jin, laşê wê mar. Şahmaran, şaha maran.',5],
-  ['kal','Wê ew nekuşt. Hingiv da wî, got: «Here mala xwe. Lê cihê min ji kesî re nebêje.»',5.4],
-  ['g1','Got, an negot?',2],
-  ['kal','Bi salan negot. Lê paşa nexweş ket. Wezîr got: «Dermanê te goştê Şahmaranê ye.»',5.2],
-  ['kal','Kî Şahmaran dîtibe, pişta wî bi pûlan dibiriqe. Wezîr her kes şand hemamê…',5],
-  ['sor','Û pişta Cemşab biriqî!',2.4],
-  ['kal','Erê. Şahmaran anîn. Wê bi dizî jê re got: «Ava pêşî bide wezîr, ya duyem tu vexwe.»',5.4],
-  ['kal','Wezîr vexwar û mir. Cemşab vexwar, zimanê hemû giya û ajalan fêm kir.',4.8],
-  ['kal','Lê mar hîn nizanin ku şaha wan miriye. Roja ku bizanibin…',4.6,1],
+ // Apo Sileman'in anlattigi: Mir Mih, olumsuz yer arayan genc (eski bir Ezidi Kurt masali; ana cizgisi kaynaktan, sozler bizim). [kim, soz, saniye, olay]
+ const CR=[['kal','Guh bidin min. Îşev ez ê çîroka Mîr Mih bêjim. Çîrokeke kevn a Êzîdiyan e.',4.8],
+  ['kal','Mîr Mih rojekê miriyek dît. Pirsî: «Ev çi ye?» Gotin: «Mirin e. Wê were ser me hemûyan.»',5.6],
+  ['kal','Got: «Ez naxwazim bimirim. Ez ê herim cihekî ku mirin lê tune be.» Û da rê.',5.2],
+  ['bibi','Ma cihekî wisa heye?',2.2],
+  ['kal','Gelek geriya. Rojekê xezalek derket pêşiya wî. Da dû wê… û gihîşt geliyekî wek bihiştê.',5.6],
+  ['kal','Li wir Felek hebû. Got: «Li vir bimîne, tu namirî. Lê tu carî dernekeve ser Girê Nalînan!»',5.6],
+  ['g1','Derket, ne wisa?',2],
+  ['kal','Kes nizane çend sal derbas bûn. Rojekê derket ser gir… û bîra mala xwe kir.',5.2],
+  ['kal','Felek sê sêv dan wî, got: «Heke tu herî, van sêvan nede tu kesî.»',4.8],
+  ['kal','Vegeriya gundê xwe. Kesî ew nas nedikir. Lê sêvek da zarokekî birçî, yek da kalekî nexweş…',5.6],
+  ['sor','Û ya sêyem?',2],
+  ['kal','Ya sêyem jî da. Hingê mirin hat. Mîr Mih got: «Cihê bê mirin, cihê bê mirov bû.»',5.6],
+  ['kal','Loma em îşev li ber êgir bi hev re ne. Mirov bi tenê…',4,1],
   ['sor','Ev… ev çi deng bû?',2.4],
-  ['kal','Bêdeng bin. Ev ne mar e. Ev gur in, û nêzîk in.',4]];
+  ['kal','Bêdeng bin. Ev gur in, û nêzîk in.',3.6]];
  let sozE=null;const sozY=q=>{if(!sozE){sozE=document.createElement('div');sozE.id='sozC';document.getElementById('hud').append(sozE);const st=document.createElement('style');st.textContent='#sozC{position:absolute;left:0;right:0;bottom:clamp(84px,19vh,170px);margin-inline:auto;width:max-content;max-width:min(92vw,900px);text-align:center;font:400 clamp(21px,2.6vw,34px)/1.3 var(--bas);color:#ffe9c4;text-shadow:0 2px 10px #000c,0 0 2px #000;transition:opacity .5s;pointer-events:none;white-space:pre-line}@media(max-height:480px){#sozC{bottom:64px}}';document.head.append(st)}const y=q?o.adla(q.join('\n')):'';if(sozE.y===y)return;sozE.y=y;sozE.style.opacity=0;setTimeout(()=>{if(sozE.y!==y)return;sozE.textContent=y;sozE.style.opacity=y?1:0},y?260:0)};
  Y.sozY=sozY;Y.meclis=meclis;Y.oturt=oturt;Y.otYer=OT[5];
- const B3={kod:'c3',ad:'Çîroka Şahmaranê',xp:60,saat:[17.2,18.4],vakit:'Ber êvarê',adim:[
+ const B3={kod:'c3',ad:'Çîroka Mîr Mih',xp:60,saat:[17.2,18.4],vakit:'Ber êvarê',adim:[
   {kisiler:['g1','sor','bibi'],saat:[17,18.4],yazi:s=>`Gazî cîranan bike <i>${s.kt?s.kt.size:0}/3</i>`,sozler:{g1:[[1,'Serhat, îşev were ber êgir!'],[0,'Çîrok heye? Ez ê bêm!']],sor:[[1,'Mihammet, îşev em li ber êgir kom dibin.'],[0,'Baş e, ez ê çayê bînim.']],bibi:[[1,'Bibi, îşev Apo Silêman çîrokan dibêje.'],[0,'Ax, ew deng… Ez ê bêm, berxê min.']]}},
   {yazi:'Li rojhilatê gund, here ber êgir',gir(){AGL.atesKoy(0,1);const m=ses()&&ses().muzik;m&&m.hazirla('g1')},hedef:()=>nok(F().x,F().z,1.4),gun:()=>uz(F().x,F().z)<13},
   {yazi:'Li ber êgir rûne',karart:'Şev',don:1,saat:[20.6,21.6],gir(){if(P.bin)o.inDir();meclis();const a=yuzu(...OT[5]);o.koyB(OT[5][0]-Math.sin(a)*2.6,OT[5][1]-Math.cos(a)*2.6,a);const m=ses()&&ses().muzik;m&&m.hazirla('g1')},hedef:()=>nok(...OT[5],1),el:()=>uz(...OT[5])<1.9?['Li ber êgir rûne',()=>{oturt();Y.ileri()}]:null},

@@ -24,4 +24,11 @@ const ac=()=>{if(G.dokun)return;G.dokun=true;document.body.classList.add('dokun'
  const el=$('el'),gor=()=>E.classList.toggle('v',!el.hidden);new MutationObserver(gor).observe(el,{attributes:true,attributeFilter:['hidden']});gor();el.addEventListener('pointerdown',e=>{e.preventDefault();tk('keydown','e','KeyE');tk('keyup','e','KeyE')});
  new MutationObserver(()=>{if(h.hidden){kol=bk=null;ev()}}).observe(h,{attributes:true,attributeFilter:['hidden']});addEventListener('contextmenu',e=>e.preventDefault());
  const d=document.querySelector('.dok');if(d)d.textContent='Bi tiliya çepê bimeşe, bi ya rastê binêre.'};
+// iPhone: cift dokunma ve kistirma sayfayi yakinlastirir, oyun icinde geri donulemez. Ikisi de kapali; bir yoldan yine yakinlasirsa kucultme serbest kalir
+{const st=document.createElement('style');st.textContent='html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{touch-action:pan-y}button,a,label,summary,input,textarea{touch-action:manipulation}#c,#hud{touch-action:none}.zum,.zum *{touch-action:pinch-zoom!important}';document.head.append(st);
+ const VV=window.visualViewport,yakin=()=>!!VV&&VV.scale>1.02,YZ='input,textarea,select,button,a,label,summary',mt=document.querySelector('meta[name=viewport]'),duz='width=device-width,initial-scale=1';let son=0,sx=0,sy=0;
+ document.addEventListener('touchend',e=>{const t=e.changedTouches[0],z=performance.now();if(!t)return;const cift=z-son<400&&Math.hypot(t.clientX-sx,t.clientY-sy)<60;son=z;sx=t.clientX;sy=t.clientY;if(cift&&!yakin()&&e.cancelable&&!(e.target.closest&&e.target.closest(YZ)))e.preventDefault()},{passive:false});
+ document.addEventListener('dblclick',e=>{if(!(e.target.closest&&e.target.closest(YZ)))e.preventDefault()});
+ for(const o of ['gesturestart','gesturechange'])document.addEventListener(o,e=>{if(!yakin())e.preventDefault()},{passive:false});
+ const olc=()=>{const v=yakin();document.documentElement.classList.toggle('zum',v);/* sayfa kendiliginden asil boyuna donsun */if(v){mt.content=duz+',minimum-scale=1,maximum-scale=1';setTimeout(()=>{mt.content=duz},300)}};if(VV){let z=0;VV.addEventListener('resize',()=>{clearTimeout(z);z=setTimeout(olc,250)})}}
 if(matchMedia('(pointer:coarse)').matches)ac();else addEventListener('touchstart',ac,{once:true,passive:true});
