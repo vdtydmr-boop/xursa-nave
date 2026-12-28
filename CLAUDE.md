@@ -43,7 +43,7 @@ Yapma:
 | Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` |
 | Gün, gece, mevsim | `zaman.js` `mevsim.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `sohbet.js` `kurt-ag.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` `notcu.js` |
-| Telefon | `dokun.js` |
+| Telefon, başlangıç öğreticisi | `dokun.js` `ogret.js` |
 
 `b-oyun.js` (görevler, oyuncu, ana döngü) ve `index.html` (menü, stil) ortak dosyalardır, en çok burada çakışılır. Yeni bir özelliği kendi yeni dosyasına yaz, bu ikisine yalnız bağlayan birkaç satırı ekle ve hemen gönder. `three.js` kütüphanedir, dokunma.
 

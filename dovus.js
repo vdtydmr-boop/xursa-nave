@@ -21,7 +21,7 @@ export const dovusKur=({P,tus,GP,ses,soyle,oyun,bakY,ILR,ZR,olmez})=>{
   // saldiri geldi: 'kac' bosa gitti, 'tam' tam zamaninda savuruldu, 'sav' savuruldu, 'vur' isabet
   gelen(x,z){if(kT>=0&&kT<KS*.95||olmez())return kT>=0?'kac':'vur';const a=Math.abs(acf(Math.atan2(x-P.x,z-P.z)-P.yon));if(sav&&GP.elde&&sq>.35&&a<1.35){const t=savT<.30;if(!t){if(ne<.12){ne=0;sav=false;yor=.6;return 'vur'}ne-=.26}bek=.5;const s=ses();s&&s.tok(t?1.1:.8,1);GP.sars(t?1.1:.7);D.yavas(t?.09:.05);ipN++;ILR.calis('sopa',1);return t?'tam':'sav'}return 'vur'},
   // carpma aninda kisa duraksama
-  yavas(s){yv=Math.max(yv,s)},dt(dt){if(yv<=0)return dt;yv-=dt;return dt*.10},
+  yavas(s){yv=Math.max(yv,s)},/* ders surerken dunya agirlasir (ogret.js) */agir:1,dt(dt){dt*=D.agir;if(yv<=0)return dt;yv-=dt;return dt*.10},
   // yaya yuruyusunun ustune: donen deger varsa hiz ve yon ondan alinir
   yuru(dt,ix,iz){if(kT>=0){const q=kis(kT/KS,0,1);P.hiz=7.4*(1-q*q*.75);P.git=kY;return true}/* Bager: govde doner, yavasca yurunur */if(GP.donus){P.yon+=dt*15;P.hiz=Math.min(P.hiz,2.4);return true}if(sq>.3&&sav){const a=D.nisan(bakY(),9,1.3);P.hiz=Math.min(P.hiz,1.25);P.yon+=acf(a-P.yon)*Math.min(1,dt*10);return true}return false},
   // kosu kavgada nefes yer
@@ -29,7 +29,7 @@ export const dovusKur=({P,tus,GP,ses,soyle,oyun,bakY,ILR,ZR,olmez})=>{
   gun(dt,kavga){D.kavga=kavga;if(kT>=0&&(kT+=dt)>KS){kT=-1;P.hiz=Math.min(P.hiz,2)}kB-=dt;yor-=dt;if(sav){savT+=dt;if(!GP.gopalVar()||P.bin||P.yuzer||P.otur||P.bay||!oyun())sav=false}sq+=((sav?1:0)-sq)*Math.min(1,dt*(sav?16:9));D.kos(dt);
    if((bek-=dt)<0)ne=Math.min(1,ne+dt*(sav?.16:.34)*(1+.08*ILR.usta('day')));
    const g=oyun()&&(kavga||ne<.98&&sav);if(kavga)kvT=1.2;else kvT-=dt;const a=g||kvT>0&&oyun();if(el.hidden===a)el.hidden=!a;if(a){cu.style.transform=`scaleX(${ne.toFixed(3)})`;const z=ne<.2||yor>0;if(el.az!==z){el.az=z;el.className=z?'az':''}}
-   const i=a&&kavga&&ipN<3&&GP.elde&&!(window.GEC&&GEC.dokun)&&innerWidth>620;if(ip.hidden===i)ip.hidden=!i;if(dk){const v=!!(window.GEC&&GEC.dokun)&&(kavga||GP.elde)&&!P.bin&&oyun();if(dk.hidden===v){dk.hidden=!v;if(!v){dk.classList.remove('b');sav=false}}}},
+   const i=a&&kavga&&ipN<3&&GP.elde&&!(window.GEC&&GEC.dokun)&&innerWidth>620&&!D.ders;if(ip.hidden===i)ip.hidden=!i;if(dk){const v=!!(window.GEC&&GEC.dokun)&&(kavga||GP.elde)&&!P.bin&&oyun();if(dk.hidden===v){dk.hidden=!v;if(!v){dk.classList.remove('b');sav=false}}}},
   sifirla(){ne=1;sav=false;kT=-1;yv=0}};
  // tuslar: Q ya da farenin sag dugmesi savunur, X kacar; savunurken yone basmak da kacirir
  const yonu=()=>{const cb=window.GEC&&GEC.cub;let x=(tus.KeyD||tus.ArrowRight?1:0)-(tus.KeyA||tus.ArrowLeft?1:0),z=(tus.KeyW||tus.ArrowUp?1:0)-(tus.KeyS||tus.ArrowDown?1:0);if(cb){x=cb.x;z=cb.y}return x||z?bakY()+Math.atan2(-x,z):null};

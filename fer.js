@@ -10,7 +10,7 @@ export const FER=[
  {k:'can',ad:'Canê saxlem',sv:[2,5],ik:'<path d="M12 20C5 15 3 11.500 3 8a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 7-9 12z"/>',y:['Canekî zêde','Du canên zêde']},
  {k:'cav',ad:'Çavê tûj',sv:[3,6],ik:'<path d="M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',y:['Lêdana giran pirtir dibe','Hê pirtir']}];
 const NO=Object.fromEntries(FER.map((q,i)=>[q.k,i])),TUS=['R','Z','C'],BEDEL=60;
-// son sayi (DR): gosterilen dersler, bit bit: 1 2 4 uc vurus, 8 pencere, 16 harita
+// son sayi (DR): gosterilen dersler, bit bit: 1 2 4 uc vurus, 8 pencere, 16 harita, 32 64 128 ogret.js
 const DR=FER.length;
 export const ferKur=({ILR,PARA,uyari,ses,panel,oyun,kavga,gopal})=>{let D=[...FER.map(()=>0),0],son=-1,ac_=false,hb=0;
  const topla=()=>D.reduce((a,b,i)=>i<DR?a+b:a,0),puan=()=>Math.max(0,ILR.sev-1-topla()),yaz=()=>ILR.koy('yt',D),
@@ -37,7 +37,7 @@ export const ferKur=({ILR,PARA,uyari,ses,panel,oyun,kavga,gopal})=>{let D=[...FE
  ic.addEventListener('click',v=>{const b=v.target.closest('button');if(!b||b.disabled||!ac_)return;const d=b.dataset;if(d.k)return kapat();if(d.s){if(!PARA.harca(BEDEL))return;D.fill(0,0,DR)}else{const i=+d.i,q=FER[i];if(!puan()||D[i]>=q.sv.length||ILR.sev<q.sv[D[i]])return;D[i]++;const s=ses();s&&s.tamam&&s.tamam();if(i<3&&D[i]===1)dBek=0}
   yaz();ILR.canEk(D[NO.can]);ciz();(ic.querySelector(`button[data-i="${d.i}"]:not([disabled])`)||ic.querySelector('[data-k]')).focus({preventScroll:true})});
  addEventListener('keydown',e=>{if(e.code!=='KeyK'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!oyun()||kavga()||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;S.ac()});
- const S={/* klavyenin harfleri: yetenek.js yazar */tus:TUS,sev:k=>D[NO[k]],puan,/* yetenek.js: ders suren vurus (yoksa -1); vurus yapildi */ders:()=>dn&&dn.i!==undefined?dn.i:-1,yapti(i){if(bitti(1<<i))uyari('Baş e! Di şer de jî wisa bike')},dersKoy:q=>DL.push(q),dersBit:bitti,
+ const S={/* klavyenin harfleri: yetenek.js yazar */tus:TUS,sev:k=>D[NO[k]],puan,/* yetenek.js: ders suren vurus (yoksa -1); vurus yapildi */ders:()=>dn&&dn.i!==undefined?dn.i:-1,yapti(i){if(bitti(1<<i))uyari('Baş e! Di şer de jî wisa bike')},dersKoy:q=>DL.push(q),dersBit:bitti,dersVar:b=>!!(D[DR]&b),
   ac(){if(ac_)return;oku();ac_=true;bitti(8);kt.hidden=false;panel(true);ic.scrollTop=0;ciz();ic.querySelector('button').focus({preventScroll:true})},get acik(){return ac_},
   gun(dt){if((hb+=dt)<.4)return;const g=hb;hb=0;cip();dersGun(g);const n=puan();/* yeni puan: bir kez haber ver; kavga bitince */if(n&&n>son&&!kavga()){uyari(n>1?`${n} xalên fêrbûnê yên te hene`:'Xalek fêrbûnê: hilbijêre bê çi fêr bibî');son=n}else if(n<son)son=n}};
  ILR.dinle(oku);return S};
