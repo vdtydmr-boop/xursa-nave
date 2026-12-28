@@ -352,7 +352,7 @@ const yaya=dt=>{const [ix,iz,kos]=yon4(),var_=ix||iz,x0=P.x,z0=P.z;const W=suY(P
 // c: cikilan basamak (kesirli), w: damin kenarini asma. Ileri tusu yukari, geri tusu asagi; tus yoksa baslanan yonde surer
 const MR={dh:3.35/12.3,ust:2.8,v:h=>9.78+.59*h/3.35,u:10.63},MC=MR.ust/MR.dh,mrKok=y=>MR.v(y+.95)-.43,mrSon=10.98,mrYer=m=>{const y=Math.min(m.c,MC)*MR.dh,v=mrKok(y);return [v+(mrSon-v)*m.w,y]},
  // merdivenin tam dibi (yuzu merdivene donuk) 1, damdaki basi -1; kosenin ardindan ya da duvarin otesinden cikilmaz
- merYer=()=>{const [u,v]=AV.yerel(P.x,P.z),d=Math.abs(u-MR.u);if(P.y<AV.Y0+1)return d<.65&&v>8.6&&v<10.5&&(SIS.elde()||Math.cos(P.yon-Math.atan2(AV.W(0,1)[0]-AV.W(0,0)[0],AV.W(0,1)[1]-AV.W(0,0)[1]))>.25)?1:0;return P.y>AV.Y0+2&&d<.6&&v>10.4&&v<11.5?-1:0},
+ merYer=()=>{const [u,v]=AV.yerel(P.x,P.z),d=Math.abs(u-MR.u);if(P.y<AV.Y0+1)return SIS.elde()&&u<MR.u+.3&&u>8.95&&v>7.8&&v<10.3/* elde odun: merdivenin onu genis sayilir, yanasmak zor geliyordu */?1:d<.65&&v>8.6&&v<10.5&&(SIS.elde()||Math.cos(P.yon-Math.atan2(AV.W(0,1)[0]-AV.W(0,0)[0],AV.W(0,1)[1]-AV.W(0,0)[1]))>.25)?1:0;return P.y>AV.Y0+2&&d<.6&&v>10.4&&v<11.5?-1:0},
  tirBas=yon=>{const m={yon,c:yon>0?0:MC,w:yon>0?0:1,t:0,hz:0,gh:0};const [v]=mrYer(m),q=AV.W(MR.u,v);kaydir(P.x-q[0],P.z-q[1],0);P.x=q[0];P.z=q[1];P.hiz=0;P.vy=0;P.tir=m;
   // basarken zaten tutulan yon tusu birakilana kadar sayilmaz: ileri basili inmek isteyen hep geri cikiyordu
   m.tut=Math.sign(Math.round(yon4()[1]))},
