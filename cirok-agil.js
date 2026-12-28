@@ -66,17 +66,19 @@ export const agilBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
  const cak=(n,yazi,el,yer,bit,ses_,as=0)=>({yazi:s=>`${yazi} <i>${s.n||0}/${n}</i>`,gir(s){AGL.kur(as,1);s.n=0;s.v=0},hedef(s){const q=yer(s.n);return q&&nok(q[0],q[1],1.4)},el(s){const q=yer(s.n);return q&&!s.v&&!P.bin&&uz(q[0],q[1])<2?[el,()=>{s.v=.01;s.q=q;s.vn=0}]:null},
   // uc vurus: her vurusta egilir, ses cikar
   gun(dt,s){if(!s.v)return s.n>=n;s.v+=dt;if(s.v>s.vn*.62){s.vn++;if(s.vn>3){s.v=0;s.n++;bit(s.n/n);o.yaz();return s.n>=n}P.topla=.55;P.hy=Math.atan2(s.q[0]-P.x,s.q[1]-P.z);const q=ses();q&&ses_(q)}return false}});
+ /* yuk esegin sirtinda: oyuncu yayaysa ve esek yerine varmadiysa isaret esektedir, yoksa yer isaretli ama is bitmiyordu */
+ const esekAx=()=>Math.hypot(E.x-AGL.x,E.z-AGL.z)<15,tasi=(ad,don)=>({yazi:()=>P.bin||esekAx()?ad:esekYak(9)?'Li kerî siwar be':'Kerê xwe bibîne (F bang lê dike)',don,hedef:()=>P.bin||esekAx()?nok(...kapi):[E.x,E.y+1.9,E.z],gun(dt,s){const y=P.bin||esekAx()?2:esekYak(9)?1:0;if(s.y!==y){s.y=y;o.yaz()}return esekAx()&&uz(AGL.x,AGL.z)<16}});
  const B4={kod:'c4',ad:'Axil',xp:80,saat:[7.6,12],vakit:'Sibeha din',adim:[
   {kisi:'sivan',yazi:'Li rojhilatê gund, here cem Şivan',soz:[[0,'Rojbaş, kuro! Erd baş e, em ê axilê li vir ava bikin.'],[0,'Pêşî stûn. Apê Hesen darên hişk hene.'],[0,'Bi kerê xwe here, giran in!']]},
   {kisi:'hesen',yazi:'Bi kerî here cem Apê Hesen',soz:[[1,'Apê Hesen, ji bo axilê stûn divên.'],[0,'Ez bihîstim. Darên min amade ne.'],[0,'Kerê xwe bîne vir û bar bike.']]},
   /* esek uzaktaysa isaret onu degil gidilecek yeri gosterir: esegin ustundeyken Hesen, yayayken esek */
   {yazi:()=>esekHesen()?'Stûnan li kerî bar bike':P.bin?'Kerê xwe bîne cem Apê Hesen':'Kerê xwe bibîne (F bang lê dike)',don:1,hedef:()=>P.bin&&!esekHesen()?basi(HK()):[E.x,E.y+1.9,E.z],gun(dt,s){const y=(esekHesen()?1:0)+(P.bin?2:0);if(s.y!==y){s.y=y;o.yaz()}return false},el:()=>!P.bin&&esekYak(2.4)&&Math.hypot(E.x-HK().x,E.z-HK().z)<32?['Stûnan li kerî bar bike',()=>Y.yap(E.x,E.z,()=>{AGL.yukN=6;const q=ses();q&&q.tok(.7);Y.ileri()},1)]:null},
-  {yazi:'Stûnan bibe cihê axilê',don:1,hedef:()=>nok(...kapi),gun:()=>Math.hypot(E.x-AGL.x,E.z-AGL.z)<15&&uz(AGL.x,AGL.z)<16},
+  tasi('Stûnan bibe cihê axilê',1),
   {yazi:'Stûnan dayne',don:1,hedef:()=>[E.x,E.y+1.9,E.z],el:()=>!P.bin&&esekYak(2.4)?['Stûnan dayne erdê',()=>Y.yap(E.x,E.z,()=>{AGL.yukN=0;const q=ses();q&&(q.tok(.9),setTimeout(()=>q.tok(.7),130));Y.ileri()},1)]:null},
   Object.assign(cak(4,'Stûnan bikute','Stûnê bikute',n=>DP[n],k=>AGL.kur(1,k),q=>q.tok(1,1)),{don:5}),
   // esek uzaktaysa isaret esektedir; eskiden tasa 9 m kala isaret esege, uzaklasinca yine tasa atliyordu
   {yazi:()=>esekTas()?'Keviran li kerî bar bike':P.bin||esekYak(9)?'Kerê xwe bibe cem keviran':'Kerê xwe bibîne (F bang lê dike)',don:6,gir(){AGL.kur(1,1)},hedef:()=>esekTas()||P.bin||esekYak(9)?nok(...YR.tasY,1.2):[E.x,E.y+1.9,E.z],gun(dt,s){const y=esekTas()?2:P.bin||esekYak(9)?1:0;if(s.y!==y){s.y=y;o.yaz()}return false},el:()=>!P.bin&&uz(...YR.tasY)<2.3?[Math.hypot(E.x-YR.tasY[0],E.z-YR.tasY[1])<13?'Keviran li kerî bar bike':'Ker dûr e, wî bîne vir',()=>{if(Math.hypot(E.x-YR.tasY[0],E.z-YR.tasY[1])>=13)return uyari('Ker dûr e, wî bîne vir');Y.yap(...YR.tasY,()=>{AGL.yigin(6);AGL.yukT=8;const q=ses();q&&(q.tok(1,1),setTimeout(()=>q.tok(.8,1),200));Y.ileri()},1)}]:null},
-  {yazi:'Keviran bibe axilê',don:6,hedef:()=>nok(...kapi),gun:()=>Math.hypot(E.x-AGL.x,E.z-AGL.z)<15&&uz(AGL.x,AGL.z)<16},
+  tasi('Keviran bibe axilê',6),
   Object.assign(cak(4,'Dîwêr lê bike','Dîwêr lê bike',n=>DP[n],k=>{AGL.yukT=k<1?Math.round(8*(1-k)):0;AGL.kur(2,k)},q=>q.tok(.9,1),1),{don:8}),
   Object.assign(cak(4,'Ben û pertalan girê bide','Benî girê bide',n=>DP[n],k=>AGL.kur(3,k),q=>q.adim('yaprak'),2),{don:9}),
   {kisi:'sivan',yazi:'Bi Şivan re biaxive',gir(){AGL.kur(3,1)},soz:[[0,'Li axila me binêre! Ez qet ewqas bextewar nebûme.'],[1,'Pertal ji bo çi ne, Şivano?'],[0,'Gur ji tiştên ku li ber bayê dihejin ditirse.'],[0,'Ha ji te re meşaleyek. Tu yê şevê hewceyî wê bibî.']],sonra(){o.MSL.ver();uyari('Meşale di destê te de ye')}}],son(){}};
