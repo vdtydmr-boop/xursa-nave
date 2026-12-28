@@ -10,7 +10,7 @@ const YT=[[-6.75,11.0],[-6.75,13.7],[-9.75,11.0],[-9.75,13.7]],EN=2.5,BY=2.1,SR=
 // urun: ad, buyume sureleri (saniye), kac kez toplanir, toplamada kac tane
 export const URUN=[null,{ad:'Titûn',t:[150,210],n:3,v:1},{ad:'Bacan',t:[110,150],n:2,v:4},{ad:'Îsot',t:[110,150],n:2,v:4}],KURU=240;
 const SAYI=6,SIRIK=4,ILK=12;// yatak sayilari ve sirik kayitlari ILK'ten sonra
-export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,damla=()=>false,mesgul=()=>false})=>{
+export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,damla=()=>false,mesgul=()=>false,engel})=>{
  const W=(u,v)=>AV.W(u,v),A0=AV.A0,m1=new T.Matrix4(),q1=new T.Quaternion(),e1=new T.Euler(),v1=new T.Vector3(),v2=new T.Vector3(),v3=new T.Vector3(),YE=new T.Vector3(0,1,0),C=new T.Color(),bos=new T.Matrix4().makeScale(0,0,0),su=()=>Date.now()/1000;
  // ---------------- kayit: [basladi, titun fidesi, bacan tohumu, isot tohumu, yas yaprak, yas kalite toplami, kuru yaprak, kuru kalite toplami, denk, denk kalite toplami, bacan, isot, 4 x [urun, evre, zaman, is, kalite], 4 x [evre, zaman, kalite]]
  // tirh evresi: 0 bos, 1 ilk suyu bekler, 2 buyur, 3 ot ve su ister (is: 1 su, 2 ot), 4 buyur, 5 toplanir (is: kac kez toplandi). Sirik evresi: 0 bos, 1 kurur, 2 yumusak
@@ -37,6 +37,8 @@ export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,
  const RH=1.86,rY=Math.max(...[-1.6,0,1.6].map(k=>{const [x,z]=W(SR[0],SR[1]+k);return H(x,z)}))+RH,ray=k=>[-1.62,1.62].map(d=>{const [x,z]=W(SR[0]+k,SR[1]+d);return new T.Vector3(x,rY,z)});
  for(const k of [-.80,.80]){const [a,b]=ray(k);for(const q of [a,b])cub(new T.Vector3(q.x,H(q.x,q.z)-.25,q.z),new T.Vector3(q.x,rY+.10,q.z),.045);const y=v3.copy(b).sub(a).normalize().multiplyScalar(.22).clone();cub(a.clone().sub(y),b.clone().add(y),.036)}
  for(const d of [-1.62,1.62])cub(P3(SR[0]-.8,SR[1]+d,.35),P3(SR[0]+.8,SR[1]+d,1.35),.026);
+ // icinden gecilmesin: aski direkleri, mengene, denkler
+ {const o=W(0,0),b=W(1,0),a=Math.atan2(b[1]-o[1],b[0]-o[0]),kt=(u,v,g,d,h)=>{const [x,z]=W(u,v),y=H(x,z);engel.push([x,y,z,g,d,a,'ev',y+h])};for(const k of [-.8,.8])for(const d of [-1.62,1.62])kt(SR[0]+k,SR[1]+d,.12,.12,2.1);kt(MN[0],MN[1],.6,1.42,1.8);kt(MN[0]-.15,MN[1]+1.22,.9,.5,.6)}
  const [mx,mz]=W(...MN),TB=H(mx,mz);dk(MN[0],MN[1],.09,1.42,.18,.62);dk(MN[0],MN[1]-.56,.86,.13,1.5,.17);dk(MN[0],MN[1]+.56,.86,.13,1.5,.17);dk(MN[0],MN[1],1.56,1.42,.19,.24);dk(MN[0],MN[1]-.56,.06,.18,.12,.95,'#9c7752');dk(MN[0],MN[1]+.56,.06,.18,.12,.95,'#9c7752');
  // hareketli parcalar: vida ile kolu, baski tahtasi, yaprak kumesi
  const vd=new T.Group(),oM=lam({map:ahsap,color:'#c9a07a'}),tk=(g,m,x=0,y=0,z=0)=>{const e=new T.Mesh(g,m);e.position.set(x,y,z);e.castShadow=e.receiveShadow=true;return e};vd.add(tk(new T.CylinderGeometry(.045,.045,1.15,10),oM,0,.42),tk(new T.CylinderGeometry(.020,.020,1.05,7).rotateZ(Math.PI/2),oM,0,.86));{const y=[];for(let i=0;i<=90;i++){const a=i/90*TAU*9;y.push(new T.Vector3(Math.cos(a)*.047,-.1+i/90*.86,Math.sin(a)*.047))}vd.add(tk(new T.TubeGeometry(new T.CatmullRomCurve3(y),110,.009,4),oM))}
