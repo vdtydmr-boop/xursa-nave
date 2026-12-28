@@ -102,7 +102,8 @@ export const gopalKur=o=>{const {sc,P,kisiO,cam,golgeYap,ses,ZR,zemin,dolu,suY,d
   if(yak(E.x,E.z,2.0))return 'h';for(const k of SR)if(yak(k.x,k.z,1.8))return 'h';if(!P.kov)for(const k of KPK.K)if(yak(k.x,k.z,2.0))return 'h';return null};
  // iki el gerektiren islerde sopa sirttadir
  const bosEl=()=>{const m=kisiO().mod,d=durum();if(P.bin||P.yuzer||P.tir||P.dal||P.otur||P.as>0||P.bk>0||P.topla>0||P.selam>0||d.uy||d.mesgul||(d.ev||d.dolu)&&!P.kov)return false;if((P.tasi||P.rist>0)&&!(P.kov||d.ve>=11&&d.ilk===3))return false;return m==='dur'||m==='yuru'||m==='havada'};
- S.vur=()=>{const d=durum();if(!P.gopal||!d.oyun||alt>=0||P.bin||oz)return false;if(!ist||!elde){if(P.kov)S.cek();return false}if(!bosEl())return false;if(vt>=0){if(vt>.16)vk=true;return true}const c=can();if(c){if(zm-soyT>4){soyT=zm;if(c==='h')soyle(P,'Na, guneh e!',1.6);else if(c.k)soyle(c,'Hêdî, kuro!',2)}return false}
+ /* sopa simdi cekilebilir mi */S.hazir=()=>P.gopal&&(elde||bosEl());
+S.vur=()=>{const d=durum();if(!P.gopal||!d.oyun||alt>=0||P.bin||oz)return false;if(!ist||!elde){if(P.kov)S.cek();return false}if(!bosEl())return false;if(vt>=0){if(vt>.16)vk=true;return true}const c=can();if(c){if(zm-soyT>4){soyT=zm;if(c==='h')soyle(P,'Na, guneh e!',1.6);else if(c.k)soyle(c,'Hêdî, kuro!',2)}return false}
   if(zm-son>1.1){vn=0;vi=0}else vi=vn>=2?2:vi===0?1:0;bas();return true};
  // ozel vurus: bager doner (uc temas), erdhej yere iner, qerin sopa havada bagirir. f(kod, kacinci temas)
  let oz=null;S.ozel=(k,f)=>{if(oz||!elde||alt>=0||!bosEl())return false;vt=-1;vk=false;oz={k,f,t:0,n:0};gecAl(.12);if(k!=='bager')P.yon=o.DVS()?o.DVS().nisan(durum().bakY,4.4,1.2):durum().bakY;return true};
