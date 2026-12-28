@@ -16,6 +16,8 @@ export const cirokKur=o=>{const {sc,H,P,E,KT,SR,kisi,soyle,uyari,ILR,KRT,AGL,MSL
   geriHepsi(){for(const n of [...yer0.keys()])Y.geri(n)},
   yuru(n,x,z,v,dt,dur=.4){const dx=x-n.x,dz=z-n.z,l=Math.hypot(dx,dz);if(l<dur){n.yv=0;return true}const m=Math.min(l,v*dt),a=Math.atan2(dx,dz);for(const [q,w] of [[0,1],[.6,.8],[-.6,.8],[1.2,.6],[-1.2,.6]]){const X=n.x+Math.sin(a+q)*m*w,Z=n.z+Math.cos(a+q)*m*w;if(gecer(X+Math.sin(a+q)*.35,Z+Math.cos(a+q)*.35)||!gecer(n.x,n.z)){n.x=X;n.z=Z;n.yh=n.a0=a+q;break}}n.yv=v;n.y=H(n.x,n.z);n.k.kok.position.set(n.x,n.y,n.z);return false},
   // suruden bir hayvan (x,z)'ye yurur; donen: hiz
+  /* oyuncunun pesinden gelen hayvan bir engele takildi mi: uzakta ve bes saniyedir yerinde */
+  takildi(k,s,dt){if(Math.hypot(k.x-P.x,k.z-P.z)<7||Math.hypot(k.x-(s.tkX??1e9),k.z-(s.tkZ??1e9))>.8){s.tkX=k.x;s.tkZ=k.z;s.tkT=0;return false}s.tkT+=dt;if(s.tkT<5)return false;s.tkT=0;return true},
   hayvan(k,x,z,v,dt,dur=.5){const dx=x-k.x,dz=z-k.z,l=Math.hypot(dx,dz);if(l<dur)return 0;const a=Math.atan2(dx,dz),m=v*dt;let f=Math.atan2(Math.sin(a-k.yon),Math.cos(a-k.yon));k.yon+=f*Math.min(1,dt*6);if(Math.abs(f)>1.6)return .4;for(const q of [0,.6,-.6,1.2,-1.2]){const X=k.x+Math.sin(k.yon+q)*m,Z=k.z+Math.cos(k.yon+q)*m;if(gecer(X,Z)||!gecer(k.x,k.z)){k.x=X;k.z=Z;return v}}return 0},
   pan(x,z){const dx=x-cam.position.x,dz=z-cam.position.z,e=cam.matrixWorld.elements,u=Math.hypot(dx,dz);return [u,kis((dx*e[0]+dz*e[2])/Math.max(1,u),-1,1)*.85]},
   // is yapma: egil, ses cikar, sonra
