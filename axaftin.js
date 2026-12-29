@@ -55,7 +55,7 @@ export const axaftinKur=({L,ag,acik,P,uyari,ses,dokun})=>{
 
  // ---------------- calma. iPhone'da ses duzeyi yalniz ses motorundan kisilabilir; otekilerde <audio>, yanki giderme en iyi oyle calisir
  const cal=k=>{const e=k.el=new Audio();e.srcObject=k.akis;e.autoplay=true;e.setAttribute('playsinline','');e.muted=IOS;const p=e.play();if(p&&p.catch)p.catch(()=>addEventListener('click',()=>k.el===e&&e.play().catch(()=>{}),{once:true}));const a=L.get(k.id);if(a)seviye(k,a)};
- const seviye=(k,a)=>{const S=ses(),v=SUS.has(k.id)?0:uzSes(uzk(a));k.duy=v>.03;if(!k.el)return;if(k.iz)k.iz.enabled=v>0;if(!IOS){if(Math.abs(k.el.volume-v)>.01)k.el.volume=v;return}
+ const seviye=(k,a)=>{const S=ses(),v=SUS.has(k.id)?0:uzSes(uzk(a))*(S&&S.der?S.der('heval'):1);k.duy=v>.03;if(!k.el)return;if(k.iz)k.iz.enabled=v>0;if(!IOS){if(Math.abs(k.el.volume-v)>.01)k.el.volume=v;return}
   if(!S)return;if(!k.kay)try{k.kay=S.C.createMediaStreamSource(k.akis);k.kz=S.C.createGain();k.kz.gain.value=v;k.kay.connect(k.kz).connect(S.C.destination)}catch{k.kay=null;k.el.muted=v===0;return}k.kz.gain.setTargetAtTime(v,S.C.currentTime,.12)};
  // konusuyor mu: gelen sesin duzeyi; susan taraf paket yollamaz, son olcum eskide kalir
  const duy=(k,t)=>{if(!k.rc||!k.duy)return false;let s;try{s=k.rc.getSynchronizationSources()[0]}catch{}if(s&&s.rtpTimestamp!==k.rt){k.rt=s.rtpTimestamp;if(s.audioLevel>.012)k.kon=t}return t-k.kon<450};
