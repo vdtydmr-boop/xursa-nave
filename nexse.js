@@ -55,7 +55,7 @@ export const nexseKur=({P,H,ILR,ZV,CRS,KUC,BAK,HVL,CRK,yerler,panel,oyun,serbest
  // ---------------- kucuk harita: dokununca acilir; yeni is varsa kosesinde sayi
  const hrt=$('hrt'),B=document.createElement('span'),Mt=document.createElement('b');B.id='nxB';B.hidden=true;Mt.id='nxM';Mt.textContent='M';hrt.append(B,Mt);hrt.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();S.ac()});
  addEventListener('keydown',e=>{if((e.key||'').toLowerCase()!=='m'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||acik||/^(INPUT|TEXTAREA)$/.test(e.target.tagName||''))return;S.ac()});
- if(FRB)FRB.dersKoy({on:1,b:16,v:()=>serbest()&&!sec&&!nis,t:()=>dok()?'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>':'M',y:()=>dok()?'Li nexşeya biçûk bixe':'Pêl M bike',a:()=>'Kar û cih li wir in. Yekî hilbijêre û here'});
+ if(FRB)FRB.dersKoy({on:1,b:16,v:()=>serbest()&&!sec&&!nis&&!(window.RHB&&RHB.acik),t:()=>dok()?'<svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>':'M',y:()=>dok()?'Li nexşeya biçûk bixe':'Pêl M bike',a:()=>'Kar û cih li wir in. Yekî hilbijêre û here'});
  const S={get sec(){return serbest()?sec:null},get acik(){return acik},
   /* isaretin yeri; yoksa null */get nisan(){return nis?[nis.x,H(nis.x,nis.z)+1.6,nis.z]:null},
   // gorev kutusu: '' ise kutu gizlenir

@@ -14,7 +14,7 @@ export const dovusKur=({P,tus,GP,ses,soyle,oyun,bakY,ILR,ZR,olmez})=>{
   kacis(yon){if(kT>=0||kB>0||!P.yerde||P.bin||P.yuzer||P.otur||P.bay||P.topla>0||!(D.kavga||GP.elde))return false;if(ne<.18){yor=.5;return false}ne-=.24*(1-.08*ILR.usta('day'))*D.ucuz();bek=.45;kT=0;kB=.55;kY=yon;sav=false;const s=ses();s&&s.adim('toprak',true);if(ZR)ZR.duman(P.x,P.y+.05,P.z,0,.3,0,.5,3);ipN++;return true},
   // sallamanin bedeli; nefes bitince vurus zayiflar. Ustalik ucuzlatir
   vurus(){if(!D.kavga)return 1;const g=ne<.08?.6:1;ne=Math.max(0,ne-.10*(1-.08*ILR.usta('sopa'))*D.ucuz());bek=.4;if(g<1)yor=.5;return g},
- harca(n){ne=Math.max(0,ne-n*D.ucuz());bek=.5},
+ doldur(){ne=1},harca(n){ne=Math.max(0,ne-n*D.ucuz());bek=.5},
   /* ogrenilen Behna direj: nefes bedeli ucuzlar (b-oyun.js baglar) */ucuz:()=>1,
   // onundeki en yakin dusmana yumusak donus (50 derece icinde)
   nisan(b,uz=3.6,ac=.9){let m=1e9,r=b;for(const f of D.dus)for(const d of f()){const u=Math.hypot(d.x-P.x,d.z-P.z);if(u>uz)continue;const a=acf(Math.atan2(d.x-P.x,d.z-P.z)-b);if(Math.abs(a)>(u<1.3?1.5:ac))continue;const k=u+Math.abs(a)*1.6;if(k<m){m=k;r=b+a}}return r},

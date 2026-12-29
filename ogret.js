@@ -49,6 +49,7 @@ export const kavgaOgretKur=({P,FRB,DVS,GP,ses,tek})=>{
  const AD=[
   {b:256,e:'gpV',y:'Lê bixe!',a:()=>dok()?'Li nîşana gopal bixe':'<kbd>Mişka çepê</kbd> yan <kbd>G</kbd>',ol:()=>!!GP.v},
   {b:512,e:'dkB',y:'Xwe biparêze!',a:()=>(dok()?'Mertal bigire û bernede':'<kbd>Mişka rastê</kbd> yan <kbd>'+(window.HARF&&HARF('KeyQ')||'Q')+'</kbd> bigire')+'. Xeta şîn bêhna te ye',ol:()=>DVS.savun},
+  /* Bager: kopek kavgasinin ikinci dalgasinda ogretilir (fer.js bit 1). sn: ne kadar beklenir */{b:1,e:'gpV',s:1,sn:26,v:()=>FRB.sev('bager')>0,y:'Li dora xwe bizivire: Bager!',a:()=>dok()?'Li nîşana gopal bigire, tiliya xwe ber bi çepê ve bikişîne û berde':'Pêl <kbd>'+(window.HARF&&HARF('KeyR')||'R')+'</kbd> bike: tu bi carekê li hemûyan dixî',ol:()=>FRB.dersVar(1)},
   {b:1024,e:'dkB',s:1,y:'Xwe bide alî!',a:()=>dok()?'Tiliya xwe ji mertal ber bi aliyekî ve bikişîne':'Pêl <kbd>X</kbd> bike',ol:()=>DVS.kac}];
  let q=null,t=0,ok=0,bek=.5;
  const yakin=()=>{let m=99;for(const f of DVS.dus)for(const d of f())m=Math.min(m,Math.hypot(d.x-P.x,d.z-P.z));return m},
@@ -58,6 +59,6 @@ export const kavgaOgretKur=({P,FRB,DVS,GP,ses,tek})=>{
  return {get acik(){return q?q.b:0},gun(dt0){const dt=dt0/(DVS.agir||1);if(q){
     if(!ok&&!uygun())return kapa();halka();t+=dt;
     if(ok){if((ok-=dt)<=0){kapa();bek=1.1}return}
-    if(t>.25&&q.ol()||t>9){FRB.dersBit(q.b);ok=.7;DVS.agir=1;k.classList.add('ok');bs.textContent='Aferin!';ac.textContent='';H.hidden=true;const s=ses();s&&s.tamam&&s.tamam()}return}
-   if((bek-=dt)>0)return;bek=.12;if(!uygun())return;const n=AD.find(a=>!FRB.dersVar(a.b));if(!n||yakin()>(n.b===256?4.2:5.5)||n.ol())return;
+    if(t>.25&&q.ol()||t>(q.sn||9)){FRB.dersBit(q.b);ok=.7;DVS.agir=1;k.classList.add('ok');bs.textContent='Aferin!';ac.textContent='';H.hidden=true;const s=ses();s&&s.tamam&&s.tamam()}return}
+   if((bek-=dt)>0)return;bek=.12;if(!uygun())return;const n=AD.find(a=>!FRB.dersVar(a.b)&&(!a.v||a.v()));if(!n||yakin()>(n.b===256?4.2:n.b===1?3.2:5.5)||n.ol())return;
    q=n;t=ok=0;bs.textContent=n.y;ac.innerHTML=n.a();k.classList.remove('ok');k.hidden=false;h.classList.add('kvd');DVS.ders=true;/* baskalariyla birlikteyken zaman agirlasmaz */DVS.agir=tek()?.16:1;halka()}}};

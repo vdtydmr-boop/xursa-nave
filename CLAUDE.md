@@ -29,21 +29,21 @@ Yapma:
 
 | Bölüm | Dosyalar |
 |---|---|
-| Kişiler, yürüyüş, giysi | `kisi.js` `yurus.js` `halef.js` `a-insan.js` `b-insan.js` |
+| Kişiler, yürüyüş, giysi | `kisi.js` `yurus.js` `halef.js` `a-insan.js` `b-insan.js` `boyun.js` |
 | Çocuklar ve oyunlar | `meydan.js` `gol.js` |
 | Hayvanlar | `hayvan.js` `kopek.js` `kurt.js` `yilan.js` |
-| Köy, evler, dükkân | `mal.js` `b-dunya.js` `ev.js` `bati.js` `dogu.js` `dikan.js` `baglama.js` |
+| Köy, evler, dükkân | `mal.js` `uyku.js` `b-dunya.js` `ev.js` `bati.js` `dogu.js` `dikan.js` `baglama.js` |
 | Vadi, göl, değirmen, mağara | `a-dunya.js` `arazi.js` `degirmen.js` `selmagara.js` `buyukkaya.js` `kaya.js` |
 | Tütün işi, bostan | `tutun.js` `sis.js` `zevi.js` |
 | Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` `hafiflet.js` `kemik.js` `kara.js` |
-| Harita, görev seçimi ve yol tarifi | `nexse.js` `harita.js` `rota.js` `batiyol.js` `kisayol.js` |
+| Harita, görev seçimi ve yol tarifi | `nexse.js` `harita.js` `rota.js` `batiyol.js` `koyyol.js` `kisayol.js` |
 | Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `yetenek.js` `fer.js` `gopal.js` `silah.js` |
 | Karakter, giysi, para, dükkân | `karakter.js` `taybet.js` `para.js` `carsi.js` |
 | Sesler, müzik | `a-ses.js` `b-ses.js` `sesler.js` `muzik.js` `ortak/muzik` `ortak/ses` |
 | Kurt hikâyesi (ağıl, ateş, köpek) | `cirok.js` `cirok-agil.js` `cirok-gece.js` `cirok-yer.js` `agil.js` `mesale.js` `kucik.js` `kucikbak.js` |
 | Gün, gece, mevsim | `zaman.js` `mevsim.js` |
 | Birlikte oynama, giriş | `arkadas.js` `heval.js` `sohbet.js` `axaftin.js` `kurt-ag.js` `ag.js` `hesap.js` `hesap-ayar.js` `yonet.js` `notcu.js` `notyol.js` `ortak/notlar.mjs` |
-| Telefon, ara menüsü, başlangıç öğreticisi | `menu.js` `dokun.js` `ogret.js` |
+| Telefon, ara menüsü, başlangıç öğreticisi | `menu.js` `dokun.js` `ogret.js` `rehber.js` |
 
 `b-oyun.js` (görevler, oyuncu, ana döngü) ve `index.html` (menü, stil) ortak dosyalardır, en çok burada çakışılır. Yeni bir özelliği kendi yeni dosyasına yaz, bu ikisine yalnız bağlayan birkaç satırı ekle ve hemen gönder. `three.js` kütüphanedir, dokunma.
 

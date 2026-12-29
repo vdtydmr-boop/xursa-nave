@@ -45,13 +45,14 @@ export const malKur=({sc,H,AV,TX,P,ILR,PARA,KRK,KUC,CAN,ISL,ZV,serbest,evde,koy,
  // dinlenince can dolar, bir sure deneyim daha cok gelir
  const dinlen=()=>{const s=var_(SOBE);D[4]=su()+(s?1200:600);ILR.kat=s?1.5:1.25;kay();CAN.dol()};
  ISL.push(()=>{if(!serbest()||P.tasi)return null;
-  if(ic()&&evde()){if(uz(6.15,1.45)<1.25)return {t:'is',y:'Cilan biguhere',/* oda dar: ayna yerine avluda bakilir */f(){const [x,z,a]=[P.x,P.z,P.yon];koy(...W(6.4,4.6),Math.atan2(W(0,1)[0]-b0[0],W(0,1)[1]-b0[1]));KRK.ac('dolap',()=>koy(x,z,a))}};
-   if(uz(2.9,1.25)<1.5&&D[4]<su())return {t:'is',y:'Hinekî bêhna xwe vede',f(){uzan(1)}}}
+  /* yataklar ve giysi degistirme yeri uyku.js'de */
   if(var_(HEJIR)&&uz(...AG)<1.9&&olgun()>5)return {t:'is',y:`Hejîran biçine <small>(${olgun()})</small>`,f(){const n=olgun(),[x,z]=W(...AG);P.topla=.8;P.hy=Math.atan2(x-P.x,z-P.z);const s=ses();s&&s.adim('yaprak');D[2]+=n;D[1]=su();kay();sonI=-1;ILR.calis('cift',3);uyari(`${n} hejîr`)}};
   if(var_(MALIK)&&uz(...KL)<1.7&&KUC.boy&&su()-D[3]>HEDIYE)return {t:'is',y:'Kûçik tiştek aniye!',f(){P.topla=.7;const [x,z]=W(...KL);P.hy=Math.atan2(x-P.x,z-P.z);D[3]=su();kay();const n=6+Math.floor(Math.random()*13);PARA.ver(n);soyle(P,['Kûçikê jîr! Te ev ji ku anî?','Aferîn ji te re!','Dîsa te tiştek dît, ha?'][n%3],2.6,.3);KUC.havla&&KUC.havla(.7)}};
   return null});
+ // oda dar: ayna yerine avluda bakilir, bitince ayni yere donulur
+ const dolap=()=>{const [x,z,a]=[P.x,P.z,P.yon];koy(...W(6.4,4.6),Math.atan2(W(0,1)[0]-b0[0],W(0,1)[1]-b0[1]));KRK.ac('dolap',()=>koy(x,z,a))};
  ILR.dinle(oku);let bt=0;const bn=[];
- return {var:var_,LULE,LAMBA,SOBE,MALIK,HEJIR,dinlen,goster,get D(){return D},kay,
+ return {dolap,var:var_,LULE,LAMBA,SOBE,MALIK,HEJIR,dinlen,goster,get D(){return D},kay,
   gun(dt){/* tarlada sulama kalkti: hortum alanin parasi geri */if(D[0]&LULE&&serbest()){D[0]&=~LULE;kay();PARA.ver(500);uyari('Lûleya avê êdî nayê bikaranîn: drav vegeriya')}const g=kis(ortak.pc.value.x,0,1);if(G[LAMBA].visible)aM.color.setRGB(.50*(1-g)+1.55*g,.48*(1-g)+1.05*g,.40*(1-g)+.50*g),hM.color.setRGB(.30*g,.17*g,.065*g);if(G[SOBE].visible){const t=performance.now()*.004;kor.color.setRGB(1.1+.18*Math.sin(t)*Math.sin(t*2.3),.38+.08*Math.sin(t*1.7),.10)}
    if((bt-=dt)>0)return;bt=1;if(var_(HEJIR))incirCiz();const k=D[4]>su()?var_(SOBE)?1.5:1.25:1;if(k!==ILR.kat){ILR.kat=k;if(k===1)uyari('Tu westiyayî: hinekî bêhna xwe vede')}
    // kopek evdeyken kulubesinin onunde yatar

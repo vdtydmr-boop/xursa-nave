@@ -43,6 +43,8 @@ export const rotaIzgara=({TX,TZ,yer,P,n})=>{const N=n*T*T,mal=new Uint8Array(N),
 const gerdir=(I,Z,es)=>{const X=k=>I.hx(k),Y=k=>I.hz(k),O=[[X(Z[0]),Y(Z[0])]];let i=0;const n=Z.length;while(i<n-1){let iyi=i+1,ad=2;const ax=X(Z[i]),az=Y(Z[i]),gi=I.g(Z[i]);const dene=j=>{const q=I.dogru(ax,az,X(Z[j]),Y(Z[j]),es);return q>=0&&q<=(gi-I.g(Z[j]))*1.015+.04};
   while(i+ad<n&&ad<96&&dene(i+ad)){iyi=i+ad;ad*=2}let a=iyi,b=Math.min(n-1,i+ad);while(b-a>1){const m=(a+b)>>1;if(dene(m))a=m;else b=m}iyi=Math.max(iyi,a);i=iyi;O.push([X(Z[i]),Y(Z[i])])}return O},
  yuvarla=(I,V,es)=>{const O=[V[0]];for(let i=1;i<V.length-1;i++){const p=O[O.length-1],q=V[i],r=V[i+1],a=Math.hypot(q[0]-p[0],q[1]-p[1]),b=Math.hypot(r[0]-q[0],r[1]-q[1]);let m=Math.min(2.6,a*.5,b*.5),ok=false;for(let t=0;t<3&&!ok&&m>.2;t++,m*=.5){const A=[q[0]+(p[0]-q[0])*m/a,q[1]+(p[1]-q[1])*m/a],B=[q[0]+(r[0]-q[0])*m/b,q[1]+(r[1]-q[1])*m/b],L=[];for(let k=0;k<=4;k++){const u=k/4;L.push([0,1].map(e=>A[e]*(1-u)*(1-u)+2*q[e]*u*(1-u)+B[e]*u*u))}ok=L.every((s,k)=>!k||I.dogru(L[k-1][0],L[k-1][1],s[0],s[1],es)>=0);if(ok)O.push(...L)}if(!ok)O.push(q)}O.push(V[V.length-1]);return O};
+// biten aramanin e'den hedefe duzgun cizgisi (koyyol.js)
+export const hucreYol=(I,e,es)=>{const V=gerdir(I,I.zincir(e),es);return V.length>1?yuvarla(I,V,es):V};
 // takip: rota bir kez bulunur, oyuncu yurudukce basi kisalir; yalniz yoldan cikilinca ya da hedef degisince yenilenir
 export const rotaKur=async(url,{engel}={})=>{const I=rotaIzgara(await oku(url));let L=null,S=null,i=0,hd=null,bekle=null,es=false,ara=0,sapma=0,den=0,RO=null,dt_=0,yol=2;const D={I,kez:0};
  const uz=()=>{S=new Float32Array(L.length);for(let k=1;k<L.length;k++)S[k]=S[k-1]+Math.hypot(L[k][0]-L[k-1][0],L[k][1]-L[k-1][1])},
