@@ -589,7 +589,7 @@ const ADLAR={xwedi:'Qasim',sivan:'Şivan Keleş',kal:'Apo Silêman',jin:'Zerê',
 // meydanda oynayan cocuklar: KT'ye girer, koylu dongusunden hemen sonra kendi dongusuyle yurur
 const MEY=meydanKur({sc,H,KT,P,E,gun,nor,golgede,soyle,cam,ses:()=>ses,acik:()=>oyun&&!uy}),hvlGun=HVL.gun;HVL.gun=dt=>{MEY.gun(dt,evU[0]);HLF.gun(dt);DKN.gun(dt,goz);GOLC.gun(dt,evU[1]);hvlGun.call(HVL,dt)};
 // Halef: koyun girisinde, yolun saginda. hikaye: tutunle donuste esek ustunde koye girilen an
-ADLAR.halef='Xelef';const HLF=(()=>{const q=yer(RT[1],13,2.4),g=yer(RT[1],3);return halefKur({sc,H,KT,P,gun,nor,golgede,soyle,cam,acik:()=>oyun&&!uy,hikaye:()=>!ilk&&erk===3&&P.bin,x:q.x,z:q.z,a:Math.atan2(g.x-q.x,g.z-q.z),E,zemin,balVar,ag:()=>YOL&&YOL.I,
+ADLAR.halef='Xelef';const HLF=(()=>{const q=yer(RT[1],13,2.4),g=yer(RT[1],3);return halefKur({sc,H,suY,KT,P,gun,nor,golgede,soyle,cam,acik:()=>oyun&&!uy,hikaye:()=>!ilk&&erk===3&&P.bin,x:q.x,z:q.z,a:Math.atan2(g.x-q.x,g.z-q.z),E,zemin,balVar,ag:()=>YOL&&YOL.I,
  // kameradan gorunur mu: acinin icinde, arada tepe ya da duvar yok
  gorur:(x,y,z)=>{const c=cam.position,dx=x-c.x,dz=z-c.z,u=Math.hypot(dx,dz);if(u<14)return true;if(Math.abs(acf(Math.atan2(dx,dz)-Math.atan2(-cam.matrixWorld.elements[8],-cam.matrixWorld.elements[10])))>1.05)return false;for(let i=1;i<40;i++){const t=i/40,X=c.x+dx*t,Z=c.z+dz*t,Y=c.y+(y-c.y)*t;if(H(X,Z)>Y||eDv(X,Z,Y))return false}return true},
  // ziyaret icin uygun an: disarida, bos, gorevin tam basinda degil
