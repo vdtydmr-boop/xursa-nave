@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {hatKur,ortak,kabart} from 'grafik';
+import {evNet} from './evnet.js';import {hatKur,ortak,kabart} from 'grafik';
 import {kur} from 'b-dunya';
 import {kur as kurV} from 'a-dunya';
 import {insanYap,insanKur,poz,bohcaYap,sepetYap,golgeYap,cixareTak,tutunMat,binikKur,desteYap,desteW,salikDok,isciKur} from 'b-insan';
@@ -676,7 +676,9 @@ const golgeTasi=(x,z)=>{gX=x;gZ=z;if(!ren.shadowMap.enabled){hepsi();return}/* z
 const isit=()=>{const F=[],G=[];sc.traverse(o=>{if(!o.isMesh)return;if(o.frustumCulled){F.push(o);o.frustumCulled=false}if(!o.visible&&o.count!==0){G.push(o);o.visible=true}});ciz();F.forEach(o=>o.frustumCulled=true);G.forEach(o=>o.visible=false)};
 // ---------------- hazirla
 {const w=Math.round(veri.maske[2]*veri.M*1.4);$('hrt').style.backgroundSize=`${w}px auto`}
-await kabart(sc,D.TX,n=>window.VARLIK?window.VARLIK[n]:'v/'+n);boy();addEventListener('resize',()=>{boy();hemen=true;tav=1;dnm=null;ol=[];olT=0;bek=performance.now()+600});const sikN=arg.has('ham')?0:await sikistir(ren,sc);
+await kabart(sc,D.TX,n=>window.VARLIK?window.VARLIK[n]:'v/'+n);
+/* evin yuzeyleri yakindan net: renk ve desen ayni */{const s=n=>D.TX[n].source,t=AV.tex;evNet({sc,AV,ek:new Map([[AV.ahsM,[.30,0,1]]]),tur:new Map([[s('kesme.jpg'),[.24,1.5]],[s('moloz.jpg'),[.24,1.5]],[s('siva.jpg'),[.20,1.2]],[s('kuru.jpg'),[.22,1.3]],[t.KRP.source,[.065,1.0]],[t.PIR.source,[.24,1.6]],[AV.briT.source,[.11,1.4]],[t.TVN.source,[.24,0,1]],[t.tT.source,[.24,0,1]],[t.tn.source,[.08,0]]])})}
+boy();addEventListener('resize',()=>{boy();hemen=true;tav=1;dnm=null;ol=[];olT=0;bek=performance.now()+600});const sikN=arg.has('ham')?0:await sikistir(ren,sc);
 hafiflet(sc);if(window.GEC)await GEC.hazir({sc,cam,rt1});O.goster(true);yakinla(P.x,P.z);esekDuz(1);kamera(0);poz.dur(O,0);O.uygula(1,50);O.kok.position.set(P.x,P.y,P.z);O.kok.rotation.y=P.yon;sc.updateMatrixWorld(true);isitHep();dokuYukle();golgeTasi(gx+3,gz+14);$('bar').style.width='96%';await new Promise(r=>setTimeout(r,30));hepsi();ciz();erkY();
 $('bar').style.width='100%';if(!window.GEC){$('yuk').hidden=true;$('menu').hidden=false}
 // ---------------- karakter ve para. panel: dukkan ya da dolap acikken oyun bekler

@@ -88,7 +88,7 @@ const git=()=>{const p=es((parseFloat(b.style.width)||0)/100);if(p<=v)return;v=p
 (()=>{const DOSYA=`a-dunya ag arazi arkadas b-dunya b-insan b-oyun b-ses carsi baglama bati buyukkaya can degirmen dikan dogu dovus
   dokun ev gok gol gopal grafik halef harita hayvan hesap hesap-ayar heval ilerleme kaya kisi kopek kurt mal kurt-ag meydan muzik rota selmagara sesler silah
   seyrek sikisci sikistir sis su tutun uzak yilan yetenek yonet yurus zevi zaman zerre kemik kara kisayol cirok cirok-agil cirok-gece cirok-yer agil mesale kucik sohbet mevsim fer
-  hafiflet notcu ogret nexse batiyol kucikbak karakter para axaftin notyol taybet menu boyun koyyol uyku rehber`.split(/\s+/),
+  hafiflet notcu ogret nexse batiyol kucikbak karakter para axaftin notyol taybet menu boyun koyyol uyku rehber evnet`.split(/\s+/),
  KISA='grafik a-dunya b-dunya b-insan kisi b-ses b-oyun gok kaya su ev hayvan'.split(' '),v=/^https?:/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname)?'?v='+Date.parse(document.lastModified)/1000:'',I={three:'./three.js'};
  for(const d of DOSYA){I['./'+d+'.js']='./'+d+'.js'+v;if(KISA.includes(d))I[d]='./'+d+'.js'+v}
  const e=document.createElement('script');e.type='importmap';e.textContent=JSON.stringify({imports:I});document.currentScript.after(e)})();
