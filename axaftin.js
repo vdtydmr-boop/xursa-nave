@@ -31,7 +31,7 @@ export const axaftinKur=({L,ag,acik,P,uyari,ses,dokun})=>{
  const mikAc=async()=>{clearTimeout(kapT);if(iz&&iz.readyState==='live'){iz.enabled=true;return true}const n=++isT;tur('play-and-record');let s;try{s=await navigator.mediaDevices.getUserMedia({audio:SES})}catch(e){tur('playback');uyari(e.name==='NotAllowedError'?'Destûra mîkrofonê tune: di mîhengên gerokê de veke':'Mîkrofon nehat dîtin');return false}
   if(n!==isT||!kip){s.getTracks().forEach(t=>t.stop());if(!akis)tur('playback');return false}akis=s;iz=s.getAudioTracks()[0];iz.onended=()=>{if(kip===1)kipKoy(2);mikKapa()};for(const k of K.values())ver(k,L.get(k.id));
   const S=ses();if(S){try{S.C.resume();an=S.C.createMediaStreamSource(s);anD=anD||S.C.createAnalyser();anD.fftSize=1024;an.connect(anD)}catch{an=null}}return true};
- const duyur=()=>ag.ek(kip?{r:kip===1&&iz?1:2}:{}),kipKoy=v=>{if(!kip&&v)oz++;kip=v;if(iz)iz.enabled=v===1;duyur();if(v&&FR)FR.dersBit(256);if(v===2){/* susunca mikrofon az sonra tamamen birakilir: isigi soner, muzik eski guzelligine doner */clearTimeout(kapT);kapT=setTimeout(mikKapa,12000)}if(!v){isT++;for(const id of [...K.keys()])birak(id);mikKapa();const s=ses();s&&s.konus&&s.konus(false)}yaz()};
+ const duyur=()=>ag.ek(kip?{r:kip===1&&iz?1:2}:{}),kipKoy=v=>{if(!kip&&v)oz++;kip=v;if(iz)iz.enabled=v===1;duyur();if(v&&FR)FR.dersBit(32768);if(v===2){/* susunca mikrofon az sonra tamamen birakilir: isigi soner, muzik eski guzelligine doner */clearTimeout(kapT);kapT=setTimeout(mikKapa,12000)}if(!v){isT++;for(const id of [...K.keys()])birak(id);mikKapa();const s=ses();s&&s.konus&&s.konus(false)}yaz()};
  const ac=async()=>{if(acan)return;acan=1;try{if(!anahtar){const c=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);anahtar={g:c.privateKey,a:b64(await crypto.subtle.exportKey('raw',c.publicKey))}}const ilk=!kip;kipKoy(1);if(!await mikAc()){if(kip===1)kipKoy(2)}else{duyur();if(ilk&&acik())uyari(L.size?'Mîkrofon vekirî ye: hevalên nêzîk te dibihîzin':'Mîkrofon vekirî ye, hîn kes li vir tune')}}catch{kipKoy(0)}acan=0},bas=()=>kip===1?kipKoy(2):ac();
  D.addEventListener('pointerdown',e=>e.stopPropagation());/* iPhone izin icin tam dokunus ister: click */D.addEventListener('click',v=>{v.stopPropagation();bas()});M.addEventListener('click',()=>kip?kipKoy(0):ac());
  addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&acik()&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||''))bas()});addEventListener('pagehide',()=>{if(kip)kipKoy(0)});
@@ -63,7 +63,7 @@ export const axaftinKur=({L,ag,acik,P,uyari,ses,dokun})=>{
 
  let soz=0,lsay=-1;yaz();
  const S_={get kip(){return kip},K,SUS,ac,bas,kipKoy,
-  ders(F){FR=F;F.dersKoy({b:256,v:()=>acik()&&!kip&&yanda(),t:()=>dokun()?mik.replace('<path class="cz" d="M4 4l16 16"/>',''):'L',y:()=>dokun()?'Li mîkrofonê bixe':'Pêl L bike',a:()=>'Bi hevalên nêzîk re bi deng biaxive'})},
+  ders(F){FR=F;F.dersKoy({b:32768,v:()=>acik()&&!kip&&yanda(),t:()=>dokun()?mik.replace('<path class="cz" d="M4 4l16 16"/>',''):'L',y:()=>dokun()?'Li mîkrofonê bixe':'Pêl L bike',a:()=>'Bi hevalên nêzîk re bi deng biaxive'})},
   // saniyede dort kez, oyun menudeyken de
   gun(){const t=simdi();let kon=false,im=L.size*8+kip;for(const [id,a] of L){im=im*31+(a.r||0)|0;const k=K.get(id);
     // arkadas konusmaya hazir, biz degiliz: bir kez haber ver
