@@ -30,9 +30,14 @@ export const sesKur=()=>{const sz=calar(),TEL=matchMedia('(pointer:coarse)').mat
  // muzik kendi yolundan gider: buyuk vuruslarda oteki sesleri bastirmaz. Ikisi menuden ayri ayri kapanir
  const mz=C.createGain();mz.gain.value=MZ;mz.connect(C.destination);S.muzik=muzikKur(C,mz);seslerKur(S,C,ana);
  const A=S.ayar={muzik:true,deng:true};try{Object.assign(A,JSON.parse(localStorage.getItem('xursa-ses')||'{}'))}catch{}
- let sus=false,kon=false;const uy=()=>{const t=C.currentTime;ana.gain.setTargetAtTime(sus||!A.deng?0:kon?.55:.9,t,.06);mz.gain.setTargetAtTime(sus||!A.muzik?0:kon?MZ*.3:MZ,t,sus?.12:.3)};uy();
+ let sus=false,kon=false;
+ // derece: 0-1 kaydirma, kulaga esit gelsin diye karesi. on: menude ayarlarken kisa sure duyulan kanal
+ let on='',onT=0;const der=k=>{const g=A[k+'G'];return g>=0&&g<=1?g*g:1};S.der=der;
+ const uy=()=>{const t=C.currentTime,s=k=>sus&&on!==k||!A[k];ana.gain.setTargetAtTime(s('deng')?0:(kon?.55:.9)*der('deng'),t,.06);mz.gain.setTargetAtTime(s('muzik')?0:(kon&&!on?MZ*.3:MZ)*der('muzik'),t,sus?.12:.3)};uy();
+ S.duyur=k=>{on=k;uy();clearTimeout(onT);onT=setTimeout(()=>{on='';uy()},1800)};
+
  /* arkadas konusurken (axaftin.js) muzik ve sesler kisilir */S.konus=v=>{if(kon!==v){kon=v;uy()}};
  // arama, kilit ekrani ya da baska uygulama sesi durdurunca (iPhone 'interrupted') ilk dokunusta yeniden acilir
  const uyandir=()=>{if(sus||document.hidden)return;if(C.state!=='running'){const p=C.resume();p&&p.catch&&p.catch(()=>{})}if(sz&&sz.paused){const p=sz.play();p&&p.catch&&p.catch(()=>{})}};
  for(const o of ['touchend','click','keydown'])addEventListener(o,uyandir,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)sz&&sz.pause();else uyandir()});
- S.sus=k=>{sus=k;uy();if(k)sz&&sz.pause();else uyandir()};S.ayarla=(k,v)=>{A[k]=v;try{localStorage.setItem('xursa-ses',JSON.stringify(A))}catch{}uy()};return S};
+ S.sus=k=>{sus=k;on='';uy();if(k)sz&&sz.pause();else uyandir()};S.ayarla=(k,v)=>{A[k]=v;try{localStorage.setItem('xursa-ses',JSON.stringify(A))}catch{}uy()};return S};
