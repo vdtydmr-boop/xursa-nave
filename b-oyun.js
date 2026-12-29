@@ -16,7 +16,7 @@ import {kisaYolKur} from './kisayol.js';
 import {karakterKur} from './karakter.js';
 import {taybetCocuk} from './taybet.js';
 import {paraKur} from './para.js';
-import {yetenekKur} from './yetenek.js';import {ferKur} from './fer.js';import {nexseKur} from './nexse.js';import {batiYolKur} from './batiyol.js';import {kucikBakKur} from './kucikbak.js';import {ogretKur,kavgaOgretKur} from './ogret.js';import {carsiKur} from './carsi.js';import {zeviKur} from './zevi.js';import {malKur,CIRA} from './mal.js';
+import {yetenekKur} from './yetenek.js';import {ferKur} from './fer.js';import {nexseKur} from './nexse.js';import {batiYolKur} from './batiyol.js';import {kucikBakKur} from './kucikbak.js';import {ogretKur,kavgaOgretKur} from './ogret.js';import {carsiKur} from './carsi.js';import {zeviKur} from './zevi.js';import {menuKur} from './menu.js';import {malKur,CIRA} from './mal.js';
 import {sikistir} from './sikistir.js';import {seyrekKur} from './seyrek.js';import {kadinB,oturB} from './bati.js';
 import {giysiYap} from './degirmen.js';
 import {ilerlemeKur} from './ilerleme.js';import {dovusKur} from './dovus.js';
@@ -688,6 +688,7 @@ KYL=kisaYolKur({P,E,H,hedef:()=>hedef(),rota:()=>RO,uygun:()=>{if(!oyun||uy||P.k
 /* kopegin bakimi ve oyuncunun haritasi */BAK=kucikBakKur({KUC,ILR,PARA,P,ISL,uyari,ses:()=>ses,panel,oyun:()=>oyun&&!uy,kavga:()=>DVS.kavga||!!P.kov||KRT.var,hikaye:()=>!!(CRK.var&&CRK.el())});
 {const N=[['Mala me',...AV.W(3,7),'ev'],['Dikana Xalo Mahsun',DKN.kapi[0],DKN.kapi[1],'dk'],['Zeviyên titûnê',-384.1,-247.9,'bx'],['Odeya titûnê',...AV.W(3.75,13.1),'bx'],['Mizgeft',veri.minare[0][0],veri.minare[0][1]],['Dibistan',ok[0][0],ok[0][1]],['Cihê masiyan',4,346],['Aşê kevn',62,99],['Gol û şelale',gx+2.6,gz+13],['Elîpaşa',95,452],['Pir',-300,-268]],kn=(a,ad)=>{const n=kisi(a);return [ad,n.x>4e3?n.x-5e3:n.x,n.z]};
  NXS=nexseKur({P,H,ILR,ZV,CRS,KUC,BAK,HVL,CRK:()=>CRK,yerler:()=>[...N,kn('sivan','Şivan Keleş'),kn('kal','Apo Silêman'),...(ILR.esya('cirok')>=4?[['Axil',AGL.x,AGL.z]]:[])],panel,oyun:()=>oyun&&!uy&&!P.kov&&!P.bay&&!CRK.Y.karanlik&&!(OGR&&OGR.hedef),serbest:()=>gorevKod()==='son',anaHedef:()=>gorH(),anaYazi:()=>($('erk').lastChild&&$('erk').lastChild.textContent||''),rota:()=>RO,uyari,ses:()=>ses,FRB,gecer:kurtGec,yaz:()=>erkY(),sinir})}
+menuKur({basla,geri,harita:()=>NXS&&NXS.ac()});
 window.OYUN={get YTN(){return YTN},get FRB(){return FRB},get OGR(){return OGR},get KVO(){return KVO},get NXS(){return NXS},get BAK(){return BAK},yolB:()=>YOL,GP,get PARA(){return PARA},get ZV(){return ZV},get MAL(){return MAL},get CRS(){return CRS},get KRK(){return KRK},ISL,/* karakter kurulurken durulan yer: gol kiyisi */krkYer(x=gx+2.6,z=gz+13){P.x=x;P.z=z;P.y=H(P.x,P.z);P.yon=0;yX=1e9;yakinla(P.x,P.z);golgeTasi(P.x,P.z)},get KYL(){return KYL},get CRK(){return CRK},AGL,MSL,KUC,zil:()=>ses,PVP,KRT,DVS,ILR,SLH,uzk:()=>UZK,hvl:HVL,/* yonetici: giysi ve sopa */giyDeg:()=>giyDeg(),sort:()=>sortlu,sopaVer:()=>{P.gopal=true;GP.gz()},KPK,CAN,bayil,rb:{cit,DL,DLk,avluda,evIci,engel:D.engel,yakinla,YN,yol2,AV,KM2},
  MEY,HLF,DKN,GOLC,yer,gopal:GP,MGS,/* deneme: yalniz yurume adimi */adim1:dt=>{yakinla(P.x,P.z);P.bin?(binek(dt),esekDuz(dt)):yaya(dt)},duvarda,DL,DLk,cit,eDv,TAS,tasY,eGetir,cagir,vv,BK:DV.BK,
  // telefon: ekran kartina gonderilen goruntu ve sabit sekillerin bellekteki kopyasi birakilir
