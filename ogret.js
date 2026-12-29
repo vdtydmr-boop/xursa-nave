@@ -48,7 +48,7 @@ export const kavgaOgretKur=({P,FRB,DVS,GP,ses,tek})=>{
  const k=document.createElement('div'),H=document.createElement('div');k.id='kvO';H.id='kvH';k.hidden=H.hidden=true;k.setAttribute('role','status');k.innerHTML='<b></b><p></p>';H.innerHTML='<i></i>';h.append(H,k);const [bs,ac]=k.children;
  const AD=[
   {b:256,e:'gpV',y:'Lê bixe!',a:()=>dok()?'Li nîşana gopal bixe':'<kbd>Mişka çepê</kbd> yan <kbd>G</kbd>',ol:()=>!!GP.v},
-  {b:512,e:'dkB',y:'Xwe biparêze!',a:()=>(dok()?'Mertal bigire û bernede':'<kbd>Mişka rastê</kbd> yan <kbd>Q</kbd> bigire')+'. Xeta şîn bêhna te ye',ol:()=>DVS.savun},
+  {b:512,e:'dkB',y:'Xwe biparêze!',a:()=>(dok()?'Mertal bigire û bernede':'<kbd>Mişka rastê</kbd> yan <kbd>'+(window.HARF&&HARF('KeyQ')||'Q')+'</kbd> bigire')+'. Xeta şîn bêhna te ye',ol:()=>DVS.savun},
   {b:1024,e:'dkB',s:1,y:'Xwe bide alî!',a:()=>dok()?'Tiliya xwe ji mertal ber bi aliyekî ve bikişîne':'Pêl <kbd>X</kbd> bike',ol:()=>DVS.kac}];
  let q=null,t=0,ok=0,bek=.5;
  const yakin=()=>{let m=99;for(const f of DVS.dus)for(const d of f())m=Math.min(m,Math.hypot(d.x-P.x,d.z-P.z));return m},
