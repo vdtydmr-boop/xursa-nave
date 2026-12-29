@@ -2,7 +2,7 @@
 // Sapani Sivan Keles ogretir: uc hedef tasi devrilince senin olur, tas daha uzaga ve sert gider
 import * as T from 'three';import {poz} from 'kisi';
 const kis=(v,a,b)=>v<a?a:v>b?b:v,acf=a=>Math.atan2(Math.sin(a),Math.cos(a)),TAU=Math.PI*2,V=(...a)=>new T.Vector3(...a),EN=10,G=12;
-export const silahKur=({sc,P,O,GP,ses,soyle,uyari,H,zemin,dolu,suY,dalga,ZR,KT,E,SR,cam,bakY,bakX,DVS,ILR,KRT,KPK,yiginlar,kisi,oyun,serbest,canlar})=>{
+export const silahKur=({sc,P,O,GP,ses,soyle,uyari,H,zemin,dolu,suY,dalga,ZR,KT,E,SR,cam,bakY,bakX,DVS,ILR,KRT,KPK,yiginlar,kisi,oyun,serbest,canlar,isaret=()=>{},sozVar=()=>false})=>{/* yarim kalan ders: Sivan donunce kendisi seslenir */let yarim=0,yT=0;
  const m1=new T.Matrix4(),q1=new T.Quaternion(),q2=new T.Quaternion(),v1=V(),v2=V(),v3=V(),bir=V(1,1,1),YE=V(0,1,0);let t=99,sur=.7,sap=false,at=null,zm=0,soyT=-9,hd=null;
  // ---------------- sekiller: yumru taslar tek cizimde (yiginlar, havadaki ve yerdeki taslar, hedefler)
  const tg=new T.IcosahedronGeometry(1,1);{const p=tg.attributes.position;for(let i=0;i<p.count;i++){v1.fromBufferAttribute(p,i);const k=1+.16*Math.sin(v1.x*3.1+v1.y*2.3)+.10*Math.sin(v1.z*5.2-v1.y*3.7);p.setXYZ(i,v1.x*k,v1.y*k*.74,v1.z*k)}tg.computeVertexNormals()}
@@ -28,7 +28,7 @@ export const silahKur=({sc,P,O,GP,ses,soyle,uyari,H,zemin,dolu,suY,dalga,ZR,KT,E
   get yon(){return at&&t<sur*.9?at.a:null},
   // ogrenme: Sivan'in yaninda uc hedef
   dersVar(){const n=kisi('sivan');return !hd&&!ILR.esya('sapan')&&serbest()&&n&&n.k.kok.visible&&Math.hypot(n.x-P.x,n.z-P.z)<2.8&&uygun()},
-  ders(){const n=kisi('sivan'),b=Math.atan2(P.x-n.x,P.z-n.z);let A=null;for(let i=0;i<24&&!A;i++){const a=b+(i%2?1:-1)*Math.ceil(i/2)*.27,L=[-.22,0,.22].map((o,j)=>{const r=11+j*1.6,x=n.x+Math.sin(a+o)*r,z=n.z+Math.cos(a+o)*r;return {x,z,y:zemin(x,z,H(x,z)+.5)}});if(L.every(q=>!dolu(q.x,q.z,q.y+.1)&&Math.abs(q.y-n.y)<2.6))A=L}if(!A)A=[-.22,0,.22].map((o,j)=>{const x=n.x+Math.sin(b+o)*(9+j),z=n.z+Math.cos(b+o)*(9+j);return {x,z,y:H(x,z)}});hd=A.map(q=>({...q,ad:'hedef',dus:0,t:0}));hedY();n.el=9;koyS(EN);soyle(P,'Şivano, ka vê berkaniyê nîşanî min bide.',3);soyle(n,'Kevirekî têxe nav, bizivirîne û berde!',3.6,3.2);soyle(n,'Ka wan her sê keviran bixe.',3.2,7)},
+  ders(){yarim=0;const n=kisi('sivan'),b=Math.atan2(P.x-n.x,P.z-n.z);let A=null;for(let i=0;i<24&&!A;i++){const a=b+(i%2?1:-1)*Math.ceil(i/2)*.27,L=[-.22,0,.22].map((o,j)=>{const r=11+j*1.6,x=n.x+Math.sin(a+o)*r,z=n.z+Math.cos(a+o)*r;return {x,z,y:zemin(x,z,H(x,z)+.5)}});if(L.every(q=>!dolu(q.x,q.z,q.y+.1)&&Math.abs(q.y-n.y)<2.6))A=L}if(!A)A=[-.22,0,.22].map((o,j)=>{const x=n.x+Math.sin(b+o)*(9+j),z=n.z+Math.cos(b+o)*(9+j);return {x,z,y:H(x,z)}});hd=A.map(q=>({...q,ad:'hedef',dus:0,t:0}));hedY();n.el=9;koyS(EN);soyle(P,'Şivano, ka vê berkaniyê nîşanî min bide.',3);soyle(n,'Kevirekî têxe nav, bizivirîne û berde!',3.6,3.2);soyle(n,'Ka wan her sê keviran bixe.',3.2,7)},
   get ders_(){return hd},birak(){if(hd)hedB()},
   poz(dt){zm+=dt;t+=dt;if(t<sur)poz.tasAt(O(),t/sur,sap,t*15)},
   // el yerine oturduktan sonra: birakma ani, ucus, sapan
@@ -45,8 +45,9 @@ export const silahKur=({sc,P,O,GP,ses,soyle,uyari,H,zemin,dolu,suY,dalga,ZR,KT,E
      else if(!u.yer&&u.t>.06&&dolu(u.x,u.z,u.y)){s&&s.tok(.6);ZR.duman(u.x,u.y,u.z,0,.2,0,.35,3);u.vx*=-.22;u.vz*=-.22;u.x+=u.vx*h*3;u.z+=u.vz*h*3}
      if(u.t>5&&!u.yer){u.yer=u.t}}
     if(u.t>=0)koy(h0+i,u.x,u.y,u.z,.046,u.t*7,u.yer?0:u.t*9)});
-   if(hd){let b=0;for(const d of hd)if(d.dus&&d.t<1.2){d.t+=dt;b=1}if(b){hedY();dg=true}if(Math.hypot(hd[1].x-P.x,hd[1].z-P.z)>45){hedB();uyari('Ders nîvco ma. Dîsa vegere ba Şivan')}else if(!say()&&t>3&&U.every(u=>u.t<0||u.yer)){koyS(6);const n=kisi('sivan');n.el=3;soyle(n,'Bi lez neke. Ha ji te re çend kevirên din.',3)}}
+   if(hd){let b=0;for(const d of hd)if(d.dus&&d.t<1.2){d.t+=dt;b=1}if(b){hedY();dg=true}if(Math.hypot(hd[1].x-P.x,hd[1].z-P.z)>45){hedB();yarim=1;yT=0;uyari('Ders nîvco ma. Dîsa vegere ba Şivan');const n=kisi('sivan');isaret(n.x,n.z,1)}else if(!say()&&t>3&&U.every(u=>u.t<0||u.yer)){koyS(6);const n=kisi('sivan');n.el=3;soyle(n,'Bi lez neke. Ha ji te re çend kevirên din.',3)}}
    if(dg)tas.instanceMatrix.needsUpdate=true;
+   if(yarim&&!hd&&oyun()&&(yT-=dt)<0){yT=1;const n=kisi('sivan'),u=Math.hypot(n.x-P.x,n.z-P.z);if(ILR.esya('sapan'))yarim=0;else{isaret(n.x,n.z);if(u<7&&serbest()&&!sozVar()){yT=14;n.el=Math.max(n.el||0,4);soyle(n,P.bin?'Ji kerî peya be, em dersê biqedînin!':'Ders nîvco ma. Were, em dîsa dest pê bikin!',3.4)}}}
    // bosalan yigin zamanla dolar (gozden uzakta)
    Y.forEach((y,j)=>{if(y.n<YB&&zm-y.t>150&&Math.hypot(y.x-P.x,y.z-P.z)>30){y.n=YB;yigYaz(j)}})}};
  const m_=V();
