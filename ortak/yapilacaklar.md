@@ -12,10 +12,11 @@ Bu bir not listesidir. Depo sahibi "basla" demeden hicbirine baslanmaz.
 6. **Halef gorunmuyor.** Bazen ismi gorunuyor ama kendisi yok.
 7. **Halef herkeste ayni yerde.** Birlikte oynayanlar onu ayni yerde gorsun.
 8. **Esege inip binme.** Hareket daha gercekci olsun.
+9. **Mengene ve tutun dograma.** Once internetten gercegine bakilacak, sonra dograma sekli ona gore daha gercekci yapilacak.
 
 ## Bekleyenler
 
-9. **Yazildi, denenmedi, yayinda degil:** kopek gorevi ve beceri dersi, cocuklarin kaymasi, yolun koyun icinden gecmesi, boyunlar, bitis yazisi, rehber, kucuk odada kiyafet, uc yerde yatma, yatma dersi.
-10. **Bahce.** Binik toplama, ilk tutun toplama goreviyle ayni olsun; sonra ot, serik, qalem. Sulamaya dokunulmaz, onu depo sahibi yapacak.
-11. **Oyunu hafifletme ve guzellestirme.**
-12. **10 yan gorev** (onaylandi, baslanmadi).
+10. **Yazildi, denenmedi, yayinda degil:** kopek gorevi ve beceri dersi, cocuklarin kaymasi, yolun koyun icinden gecmesi, boyunlar, bitis yazisi, rehber, kucuk odada kiyafet, uc yerde yatma, yatma dersi.
+11. **Bahce.** Binik toplama, ilk tutun toplama goreviyle ayni olsun; sonra ot, serik, qalem. Sulamaya dokunulmaz, onu depo sahibi yapacak.
+12. **Oyunu hafifletme ve guzellestirme.**
+13. **10 yan gorev** (onaylandi, baslanmadi).
