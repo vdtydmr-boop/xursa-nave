@@ -34,7 +34,7 @@ Yapma:
 | Hayvanlar | `hayvan.js` `kopek.js` `kurt.js` `yilan.js` |
 | Köy, evler, dükkân | `mal.js` `b-dunya.js` `ev.js` `evnet.js` `bati.js` `dogu.js` `dikan.js` `baglama.js` |
 | Vadi, göl, değirmen, mağara | `a-dunya.js` `arazi.js` `degirmen.js` `selmagara.js` `buyukkaya.js` `kaya.js` |
-| Tütün işi, bostan | `tutun.js` `sis.js` `zevi.js` |
+| Tütün işi, bostan | `tutun.js` `sis.js` `zevi.js` `hasat.js` |
 | Su, gök, görüntü | `su.js` `gok.js` `grafik.js` `zerre.js` `sikistir.js` `sikisci.js` `seyrek.js` `uzak.js` `hafiflet.js` `kemik.js` `kara.js` |
 | Harita, görev seçimi ve yol tarifi | `nexse.js` `harita.js` `rota.js` `batiyol.js` `kisayol.js` |
 | Can, seviye, dövüş, eşyalar | `can.js` `ilerleme.js` `dovus.js` `yetenek.js` `fer.js` `gopal.js` `silah.js` |

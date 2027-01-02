@@ -79,7 +79,7 @@ export const isciKur=({H,tutL,yG,poz})=>{const L=tutL.L,acf=a=>Math.atan2(Math.s
 export const desteW=p=>yum(.04,.34,p);
 // ---------------- binik
 // her fidenin dibinde 3 binik; oyuncuya yakin fideler ayri cizilir, kirilan yaprak eksilir
-export const binikKur=({sc,tutL,H,N=150})=>{const HD=[.115,.075,.150],A=[0,2.2,4.25],yG=(()=>{const o=kap();yaprakEk(o,(t,s)=>{const L=.66,b=1.45,e0=.62,e=e0-b*t,x=.012+L*(Math.sin(e0)-Math.sin(e))/b,y=L*(Math.cos(e)-Math.cos(e0))/b;return [x-Math.sin(e)*.035*s*s,y+.030*Math.abs(s)*Math.cos(e)*(1-t)+.012*Math.sin(t*9+s*2)*Math.abs(s),s*L*.29*(1-.06*t)]},7,.62,.98);return bitir(o)})();
+export const binikKur=({sc,tutL,H,N=150})=>{const HD=[.115,.075,.150],A=[0,2.2,4.25],yG=binikKur.yG();
  // binigi alinmis govde: en alttaki uc yaprak yok
  const fG=(()=>{const g=tutunG(15,4,2,1,5),n=3*4*2*6,o=new T.BufferGeometry();for(const a of ['position','normal','uv','color']){const q=g.attributes[a];o.setAttribute(a,new T.BufferAttribute(q.array.slice(n*q.itemSize),q.itemSize))}return o})();
  const m=YM,kur=(g,n,gl)=>{const e=new T.InstancedMesh(g,m,n);e.count=0;e.frustumCulled=false;e.castShadow=gl;e.receiveShadow=true;e.renderOrder=2;e.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);sc.add(e);return e},F=kur(fG,N,false),Y=kur(yG,N*3,false),D=new Map(),q=new T.Object3D(),C=new T.Color(),c0=new T.Color();
@@ -93,3 +93,5 @@ export const binikKur=({sc,tutL,H,N=150})=>{const HD=[.115,.075,.150],A=[0,2.2,4
   // oyuncunun uzanabilecegi binik: onundeki en yakin fidenin oyuncuya en yakin yapragi
   sec(x,z,fx,fz){let b=null,m=1.25;for(const [k,d] of D){if(d.al===7)continue;const v=tutL.L[k],dx=v[0]-x,dz=v[2]-z,u=Math.hypot(dx,dz);if(u>1.7)continue;const s=u-.5*(dx*fx+dz*fz)/Math.max(.2,u);if(s<m){m=s;b=k}}if(b===null)return null;const v=tutL.L[b];let j=-1,e=9;for(let i=0;i<3;i++){if(D.get(b).al&1<<i)continue;const a=yer(b,i),u=Math.hypot(v[0]+Math.cos(a)*.35-x,v[2]+Math.sin(a)*.35-z);if(u<e){e=u;j=i}}return {k:b,j,x:v[0],z:v[2],y:v[1]+HD[j]*v[3]}},
   al(k,j){const d=D.get(k);if(d){d.al|=1<<j;yaz()}}}};
+// dipteki tek binik yapragi (hasat.js de kullanir)
+let BYG=null;binikKur.yG=()=>BYG||(BYG=(()=>{const o=kap();yaprakEk(o,(t,s)=>{const L=.66,b=1.45,e0=.62,e=e0-b*t,x=.012+L*(Math.sin(e0)-Math.sin(e))/b,y=L*(Math.cos(e)-Math.cos(e0))/b;return [x-Math.sin(e)*.035*s*s,y+.030*Math.abs(s)*Math.cos(e)*(1-t)+.012*Math.sin(t*9+s*2)*Math.abs(s),s*L*.29*(1-.06*t)]},7,.62,.98);return bitir(o)})());
