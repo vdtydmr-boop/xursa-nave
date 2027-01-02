@@ -207,6 +207,8 @@ export const poz={
  // binik kirma: egilir; sag el dipteki yapraga uzanir, kirar ve sol koltugun altina sokar. p: 0-1
  binik(k,p,f=0,y=0){/* y: kirilan yapragin yuksekligi, 0 dip, 1 tepe */const H=sifir(k,'binik'),d=1-.88*y,s=k.ol.s,u=yum(0,.32,p)*(1-yum(.50,.84,p)),c=Math.sin(Math.PI*kis((p-.32)/.16,0,1)),L=(a,b)=>a+(b-a)*u;H[1]=(-.20-.10*u)*s*d;H[0]=(.28+.12*u)*d;H[2]=(.34+.32*u)*d;H[4]=.12-.12*u;H[3]=.10*u+.10*(1-u);for(let i=0;i<2;i++)bacakIK(k,i,i?.20:-.16,k.ol.ab+k.yy[i],(i?1:-1)*.14,0);
   kolD(k,f);elIK(k,0,L(-.27-.02*f,-.03),L(-.215,-.25+.05*c+.06*y)*s,L(.30,.60-.06*c-.06*y)*s);H[6]=dongu(H[6]);H[32]=L(.7,.55+.5*c);H[28]=.15*u;H[30]=.1},
+ // havan basinda: sag diz sandigin tahtasinda, sol ayak yerde, govde one egik. b: bicagin kalkikligi 0-1, g: yapragin surulmesi 0-1
+ havan(k,b,g){const H=sifir(k,'havan'),s=k.ol.s;H[1]=-.34*s;H[49]=.15*s;H[0]=.38;H[2]=.94-.22*b;H[4]=-.22;H[3]=.05;bacakIK(k,1,.20,k.ol.ab+k.yy[1],.27,0);H[12]=-1.02-H[0];H[14]=1.95;H[19]=.7;H[42]=-.02;elIK(k,0,.05,-.42*s,.34*s);H[6]=dongu(H[6]);elIK(k,1,.10,-.44*s,(.30+.03*g)*s);H[8]=dongu(H[8]);H[32]=H[33]=.5},
  // sapi iki elle kavrayip ceker. p: 0-1, k_: 1 sap koptu, yana savurur, y: savurma yani
  cek(k,p,k_=0,y=1){const H=sifir(k,'cek'),s=k.ol.s,g=k_?0:Math.sin(Math.PI*kis(p*1.15,0,1)),a=k_?yum(0,.24,p):0,w=k_?yum(.40,.66,p)*(1-yum(.78,1,p)):0,b=k_?yum(.78,1,p):0;H[1]=-(.20+.05*g)*(1-a*.8)*s;H[0]=(.20-.16*g)*(1-a);H[2]=(.52-.34*g)*(1-a)-.06*a*(1-w);H[4]=-.05+.12*g;H[3]=y*.75*w;for(let i=0;i<2;i++)bacakIK(k,i,i?.24:-.16,k.ol.ab+k.yy[i],(i?1:-1)*.15,0);
   for(let i=0;i<2;i++){const e=i?1:-1,Y=-.36-.02*g+(i?.09:0)+.20*a*(1-b),Z=(.48-.09*g)*(1-.25*a)-.12*b;elIK(k,i,-e*.10*(1-b)+y*.22*w,Y*s,Z*s);H[6+i*2]=dongu(H[6+i*2]);H[32+i]=.95*(1-w);H[28+i]=-.1}},
