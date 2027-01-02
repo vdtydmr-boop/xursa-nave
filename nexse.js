@@ -60,7 +60,7 @@ export const nexseKur=({P,H,ILR,ZV,CRS,KUC,BAK,HVL,CRK,yerler,panel,oyun,serbest
   /* isaretin yeri; yoksa null */get nisan(){return nis?[nis.x,H(nis.x,nis.z)+1.6,nis.z]:null},
   // gorev kutusu: '' ise kutu gizlenir
   yazi(){if(nis)return ['Rê',nis.ad];if(!serbest())return null;const c=CRK();if(sec==='cr'){const y=c&&c.yazi();return y||['','']}if(sec==='bx')return ['Titûn',ZV.satir()];return ['','']},
-  basladi(){if(serbest())secKoy('cr')},bitti(){if(sec==='cr')secKoy(null);uyari('Çîrok paşê dom dike')},hazir(ad){yeni=1;uyari(`Li nexşeyê karekî nû heye: ${ad}`)},
+  basladi(){if(serbest())secKoy('cr')},/* bolum bitince hikaye secili kalir; yalniz son bolumden sonra birakilir */bitti(){if(sec==='cr'&&CRK().bitti())secKoy(null)},hazir(ad){if(sec==='cr')return yaz();yeni=1;uyari(`Li nexşeyê karekî nû heye: ${ad}`)},
   isaret(x,z,ad='Nîşana te'){nis={x,z,ad,yer:0};yaz()},sil(){nis=null;yaz()},secKoy,nok:()=>nokL,
   ac(){if(acik||!oyun()||!hr())return;acik=true;yeni=0;B.hidden=true;FRB&&FRB.dersBit(16);panel(true);k.hidden=false;/* harita ekrani kaplar: arkada sahne cizilmez */window.CIZME=1;V.x=P.x;V.z=P.z;V.s=1.1;sc=null;mars=0;lst.scrollTop=0;olc();tazele();k.querySelector('[data-x]').focus({preventScroll:true})},kapat,
   gun(dt){if((bt-=dt)>0)return;bt=.5;if(nis&&Math.hypot(nis.x-P.x,nis.z-P.z)<(nis.yer?5:3.5)){nis=null;uyari('Tu gihîştî');yaz()}

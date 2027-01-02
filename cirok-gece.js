@@ -10,7 +10,7 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
     // bir yere takilirsa sonraki noktaya gecer
     if(yur&&KUC.hiz<.6?(s.dT+=dt)>2.5:(s.dT=0)){s.dT=0;KUC.x=q[0];KUC.z=q[1]}
     if((s.hT=(s.hT||1)-dt)<0){s.hT=1.6+Math.random()*2;KUC.havla(.9)}return v&&u<7},cik(){KUC.hedef=null}},
-  {kisi:'sivan',yazi:'Bi Şivan re biaxive',don:0,gir(){KUC.koy(1)},soz:[[1,'Şivano, çêlik ber bi çiyê ve direye.'],[0,'Bêhna guran hatiye wî. Ew nêzîk in.'],[0,'Aferîn jê re! Îşev bila li cem te be.']]}],son(){Y.geri(xoce())}};
+  {kisi:'sivan',yazi:'Bi Şivan re biaxive',don:0,gir(){KUC.koy(1)},soz:[[1,'Şivano, çêlik ber bi çiyê ve direye.'],[0,'Bêhna guran hatiye wî. Ew nêzîk in.'],[0,'Aferîn jê re! Îşev bila li cem te be.']]}],son(){}};
  const s5=()=>Y.ileri();
  // ---------------- 6. kurt gecesi: uc dalga. Kurt duvara gelir, hirlar, atlarsa suru urker. Pay bitince suru dagilir, dalga yeniden baslar
  const G={d:0,pay:100,ara:0,az:0},PEZ=()=>SR,DAL=[[2,1.35],[3,1.75],[5,1.55]],yanik=()=>AGL.ates.filter(f=>f.yan).length;
@@ -52,5 +52,5 @@ export const geceBolum=Y=>{const {o,uz,nok,basi,kis}=Y,{P,E,H,SR,kisi,soyle,uyar
   {yazi:'Li ber êgir rûne',don:0,saat:[6.4,9.5],gir(){Y.meclis()},hedef:()=>nok(...Y.otYer,1),el:()=>uz(...Y.otYer)<1.9?['Li ber êgir rûne',()=>{Y.oturt();Y.ileri()}]:null},
   {yazi:'Guh bide çîroka xwe',don:0,saat:[6.4,10],gir(s){Y.meclis();if(!P.otur)Y.oturt();s.b=Y.konus([[0,'kal','Vê carê ez çîrokeke kevn nabêjim.',3],[0,'kal','Ev çîroka te ye, Qawreş.',3]],.6)},hedef:()=>null,el:()=>Y.yerine(),
    gun(dt,s){if(s.t<s.b)return false;const m=ses()&&ses().muzik;if(!s.c){s.c=1;s.g=0;m&&m.vur('a1')}s.g+=dt;if(s.g>9.4&&!s.c2){s.c2=1;m&&m.vur('g1')}if(s.g>22.7&&!s.c3){s.c3=1;m&&m.vur('a2')}if(s.g>32.2&&!s.c4){s.c4=1;m&&m.vur('g2')}let i=-1;while(i+1<TU.length&&TU[i+1][0]<=s.g)i++;Y.sozY(i>=0?TU[i].slice(1):null);if(s.g>43.500&&!s.c6){s.c6=1;s.bt=Y.konus([[0,'sivan','Bijî, Qawreş!',2],[0,'g1','Bijî {parêzvanê|parêzvana} gund!',2.4],[0,'sor','Xwedê te ji me re bihêle!',3]],.2);s.g0=s.g}return s.c6&&s.g>s.g0+s.bt},cik(){Y.sozY(null);if(P.otur&&P.otur.kev)o.kalk()}}],
-  son(){ILR.esyaKoy('parez',1);Y.geriHepsi();AGL.atesKoy(0,1);uyari(o.adla('Êdî tu {parêzvanê|parêzvana} Xursa Navê yî! Kûçikê te jî her roj mezintir dibe'))}};
+  son(){ILR.esyaKoy('parez',1);AGL.atesKoy(0,1);uyari(o.adla('Êdî tu {parêzvanê|parêzvana} Xursa Navê yî! Kûçikê te jî her roj mezintir dibe'))}};
  return [B5,B6,B7,B8]};

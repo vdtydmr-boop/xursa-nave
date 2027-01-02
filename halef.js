@@ -107,7 +107,7 @@ const HY=['Jiyan wek avê ye, dostî. Tu bisekinî jî, ew diherike.','Her kes l
  SR=[['Tu li çi difikirî, Xelef?',HY],['Tu çima xemgîn î, Xelef?',DU],['Gundî te fam nakin, ne?',CH],['Tu her tim dimeşî. Tu diçî ku?',['Ez nizanim. Yê ku her tim dizane diçe ku, rê nabîne.']],['Qala jiyanê bike, Xelef.',HY],['Çima kes guh nade te?',CH]];
 // ---------------- oyundaki yeri ve davranisi. hikaye(): tutunden donulen an mi; acik(): oyun akiyor mu
 // Gezgin: her bolgede yasar. Birkac dakikada bir, gorunmeyen bir yerden yola cikar, oyuncunun yanindan gecer, durup bir soz soyler, baska yone yurur gider
-export const halefKur=({sc,H,KT,P,nor,golgede,gun,soyle,cam,acik,hikaye,x,z,a,ag,zemin,gorur,uygun,yerK,mesgul,balVar,E,suY})=>{const k=halefYap(sc),y=H(x,z),b=1.03,yv=new T.Vector3(),YK=new T.Vector3(0,1,0),n={k,x,z,y,a,a0:a,b:k.boy*b/1.77,olc:b,ad:'halef',soz:null,selam:false,t:2,el:0,nor:new T.Vector3(),bk:new T.Vector3(),oy:1,sl:0,gt:0,g:1};k.kok.position.set(x,y,z);k.kok.rotation.y=a;k.kok.scale.setScalar(b);KT.push(n);nor(x,z,n.nor);let gz=0,sT=0;
+export const halefKur=({sc,H,KT,P,nor,golgede,gun,soyle,cam,acik,hikaye,x,z,a,ag,zemin,gorur,uygun,cekil=()=>false,yerK,mesgul,balVar,E,suY})=>{const k=halefYap(sc),y=H(x,z),b=1.03,yv=new T.Vector3(),YK=new T.Vector3(0,1,0),n={k,x,z,y,a,a0:a,b:k.boy*b/1.77,olc:b,ad:'halef',soz:null,selam:false,t:2,el:0,nor:new T.Vector3(),bk:new T.Vector3(),oy:1,sl:0,gt:0,g:1};k.kok.position.set(x,y,z);k.kok.rotation.y=a;k.kok.scale.setScalar(b);KT.push(n);nor(x,z,n.nor);let gz=0,sT=0;
  const TR=new Map(),karis=L=>{const q=[...L];for(let i=q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}return q},al=L=>{let q=TR.get(L);if(!q||!q.length)TR.set(L,q=karis(L));return q.pop()},sure=y=>2.3+y.length*.052;let sI=0,tn=0;const gY=new Set();
  const yeniSoz=()=>{const [s,L]=SR[sI++%SR.length];n.soz=[[1,s],[0,al(L)]]};yeniSoz();
  // mod: ev (koy girisinde bekler), yok (gorunmez), gel, dur, git
@@ -129,15 +129,16 @@ export const halefKur=({sc,H,KT,P,nor,golgede,gun,soyle,cam,acik,hikaye,x,z,a,ag
   uzaklas=()=>{// geldigi yerden baska yone
    const s=[];if(A)for(let i=0;i<90;i++){const q=A.sec();if(!q)break;const d=Math.hypot(q.x-n.x,q.z-n.z);if(d<34)continue;const u=d*.2-q.m*.10-1.3*Math.cos(Math.atan2(q.x-n.x,q.z-n.z)-(n.gA??n.a))*8;if(!islak(q.x,q.z))s.push([u,q])}const w=s.length&&enKuru(s);if(w)w.reverse();if(w){let b=0,r=1e9;w.forEach((q,i)=>{const d=Math.hypot(q[0]-n.x,q[1]-n.z);if(d<r&&i<60){r=d;b=i}});yola('git',w.slice(b));A=null}else{A=null;mod='ev';mt=0}},
   de=()=>{const y=yerK();let s;if(!tn){tn=1;soyle(n,'Roj baş, dostî! Ez Xelef im. Ez digerim û difikirim.',3.8,0,1);n.sl=1.8;const s=al(HY);soyle(n,s,sure(s),4.1);ds=12;return}if(!gY.has(y)&&YR[y]){gY.add(y);s=YR[y]}else s=al([CH,DU,HY,CH,DU][Math.random()*5|0]);soyle(n,s,sure(s),0,1);ds=sure(s)+3};
- const sakla=()=>{if(gz)return;gz=1;k.goster(false,-1);for(const m of k.es)m.visible=false;k.golge(yv,YK,gun,0)};
+ const sakla=()=>{/* gizliyken adi da gorunmesin */if(mod==='yok')n.y=-99;if(gz)return;gz=1;k.goster(false,-1);for(const m of k.es)m.visible=false;k.golge(yv,YK,gun,0)};
  return {n,durum:()=>({mod,bek,x:n.x,z:n.z,mt}),cagir(){bek=0;tn=1},/* karsilama yeniden soylensin */sifirla(){n.karsi=0},gun(dt){const c=cam.position,A_=acik(),h=hikaye(),d=Math.hypot(P.x-n.x,P.z-n.z);mt+=dt;
   // tutunle donus: koy girisinde bekler
   if(h&&!n.karsi&&mod!=='ev'){mod='ev';A=null;n.x=x;n.z=z;n.y=y;n.a=n.a0=a}
   if(dt>0){if(mod==='ev'){v=0;if(A_&&!h&&(d>60||mt>25&&n.karsi&&d>35)&&!gorur(n.x,n.y+1.3,n.z)){mod='yok';bek=Math.min(bek,70)}}
    else if(mod==='yok'){if(A_&&!h)ara(dt)}
+   else if((mod==='gel'||mod==='dur')&&cekil()){if(gorur(n.x,n.y+1.3,n.z))uzaklas();else{mod='yok';A=null;bek=120}}
    else if(mod==='gel'){if(!yuru(dt)||mt>130){uzaklas()}else if(d<4.4&&Math.abs(P.y-n.y)<1.8&&A_){if(P.bin||P.hiz>3.6){if(!n.dedi){n.dedi=1;n.sl=1.9;if(!balVar())soyle(n,'Bi xêr, dostî!',2,0,1)}}else if(!balVar()&&!mesgul()){n.gA=n.a;mod='dur';mt=0;n.dedi=0;de()}else if(d<3.4&&mesgul()){/* oyuncu is basinda: el edip gecer */n.sl=1.6;n.gA=n.a;uzaklas()}}else if(d>95){A=null;mod='yok';bek=45}}
    else if(mod==='dur'){v*=Math.max(0,1-dt*7);if(n.selam&&!n.ko){/* oyuncu sordu */n.ko=1;ds=Math.max(ds,mt+sure(n.soz[1][1])+3.5)}else if(n.ko&&!(n.el>0)){n.ko=0;n.selam=false;yeniSoz()}if(d<3.2&&mt>ds-1.5&&mt<40)ds=mt+1.5;if(mt>ds&&!(n.el>0)||d>9||P.kov){if(n.sorT&&A_&&!balVar()&&d<9)soyle(n,'Bi xatirê te, dostî.',2,0,1);n.sorT=0;uzaklas()}if(n.selam)n.sorT=1}
-   else if(mod==='git'){if(!yuru(dt)||d>62&&!gorur(n.x,n.y+1.3,n.z)||d>100){mod='yok';A=null;n.dedi=0;bek=150+Math.random()*90}}}
+   else if(mod==='git'){if(!yuru(dt)||d>62&&!gorur(n.x,n.y+1.3,n.z)||d>100){mod='yok';A=null;n.dedi=0;bek=260+Math.random()*160}}}
   const uk=Math.hypot(c.x-n.x,c.z-n.z);if(uk>115||mod==='yok')return sakla();gz=0;n.t+=dt;n.el=Math.max(0,n.el-dt);n.sl=Math.max(0,n.sl-dt);
   if(!h)n.karsi=n.karsi&&mod==='ev'?1:0;else if(A_&&!n.karsi&&d<11.5){n.karsi=n.dedi=1;tn=1;n.sl=3.3;n.el=0;sT=11.5;mt=0;soyle(n,'Dostî! Çawa yî, dostî?',3.1);soyle(P,'Baş im, dostî! Tu çawa yî?',2.9,3.2);soyle(n,'Ez jî baş im. Titûnê bibe malê, Imo li benda te ye.',4.8,6.2)}
   if(mod==='ev'&&A_&&!n.dedi&&d<5.5&&!(n.el>0)){n.dedi=1;n.sl=1.9;tn=1;soyle(n,'Roj baş, dostî!',2.2,0,1)}else if(mod==='ev'&&d>15)n.dedi=0;sT=Math.max(0,sT-dt);if(mod==='ev'&&n.selam&&!(n.el>0)){n.selam=false;yeniSoz()}

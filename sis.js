@@ -111,7 +111,7 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
    else if(f==='kir'){if(ft>.62)yeni()}
    else if(f==='bos'){if(ft>.45&&c){c=0;IST.count=0;ben++;sisDol(1)}if(ft>.85)yeni()}},
   // kamera: otururken goz hizasindan ellerin onune gecer. w 0-1 yumusak
-  kam(pos,bak,dt){const h=S_.aktif()?1:0;W=kis(W+(h?1:-1)*dt/.75,0,1);const w=W*W*(3-2*W);G.visible=w>.55;ov.hidden=!h||W<.6;if(w<=0)return 0;const a=YON+AY.sap,ce=Math.cos(AY.egim),R0=pos.distanceTo(bak);v1.copy(OT).addScaledVector(ILR,AY.goz[0]);v1.y+=AY.goz[1]-.10;v2.set(Math.sin(a)*ce,Math.sin(AY.egim),Math.cos(a)*ce);v3.copy(v1).addScaledVector(v2,R0);pos.lerp(v1,w);bak.lerp(v3,w);
+  kam(pos,bak,dt){/* eldeki dar kameranin dibine gelince gorunmez: yapraklar ekrani kapatiyordu */if(DAR&&DAR.p){const u=kis(v1.subVectors(pos,DAR.p).dot(DAR.X),-.95,.95);DAR.visible=!!kay||v2.copy(DAR.p).addScaledVector(DAR.X,u).distanceTo(pos)>1}const h=S_.aktif()?1:0;W=kis(W+(h?1:-1)*dt/.75,0,1);const w=W*W*(3-2*W);G.visible=w>.55;ov.hidden=!h||W<.6;if(w<=0)return 0;const a=YON+AY.sap,ce=Math.cos(AY.egim),R0=pos.distanceTo(bak);v1.copy(OT).addScaledVector(ILR,AY.goz[0]);v1.y+=AY.goz[1]-.10;v2.set(Math.sin(a)*ce,Math.sin(AY.egim),Math.cos(a)*ce);v3.copy(v1).addScaledVector(v2,R0);pos.lerp(v1,w);bak.lerp(v3,w);
    if(G.visible){G.position.copy(v1);M1.lookAt(v1,v3,UP);G.quaternion.setFromRotationMatrix(M1)}return w},
   // yaprak ve sisin kamera onundeki yeri; halka ekranda damarin ustunde durur
   ciz(dt_=0){if(!HA.gen||(HA.sy=(HA.sy||0)+1)%40===0)HA.gen=HA.clientWidth||300;const [dx,dy,dz]=AY.dir,dar=cam.aspect<1,D=v1.set(dar?dx*.55:dx,dy,dz).normalize(),in_=f==='bos'?yum(0,.4,ft)*(1-yum(.5,.85,ft)):0;SG.position.set(ax,ay-in_*.42,-AY.zk+.010-(vur>0?.012:0));/* y ekseni sis boyunca, uca dogru */v2.copy(D).negate();v3.set(-.15,.75,.65);v3.addScaledVector(v2,-v3.dot(v2)).normalize();M1.makeBasis(V().crossVectors(v2,v3),v2,v3);SG.quaternion.setFromRotationMatrix(M1);
@@ -132,7 +132,7 @@ export const sisKur=B=>{const {sc,AV,P,tus,cam}=B,YE=yapMat(),W3=(u,v,h=0)=>{con
    const a=y(.12,-.46,.44).add(M),b=V().copy(uc).addScaledVector(t,.05-.16*w).addScaledVector(UP,.03),h=a.lerp(b,1-u);kavra(k,5,p,t,y(.30,.05,.95),y(-.7,-.7,-.1),AY.kR,1);kistir(k,17,h,y(-.7,-.55,.45),y(-.2,.3,-.93),y(.8,-.6,-.1),AY.kL,1);IL.position.copy(h).y-=.028;IL.rotation.set(0,n.a+.6,0);IL.visible=q>.30&&q<.93},
   // ---------------- sopa tasima
   al(n){const D=S[n];if(DAR||!D)return;DAR=D;dU=0;dA=[D.p,D.X,D.Y];kay=null;B.yaz()},
-  koy(n){if(!DAR)return;kay=[MYR[n].clone(),EU.clone(),UP.clone()];dU=0;dA=[DAR.p,DAR.X,DAR.Y]},
+  koy(n){if(!DAR)return;kay=[MYR[n].clone(),EU.clone(),UP.clone()];DAR.visible=true;dU=0;dA=[DAR.p,DAR.X,DAR.Y]},
   gun(dt){if(yO!==yH){const f_=yH-yO;yO=Math.abs(f_)<.004?yH:yO+f_*Math.min(1,dt*2.4)}const n=Math.round(YN*yO);if(n!==yS){yS=n;say(YG,n*YV);YG.scale.set(.80+.20*yO,.62+.38*yO,.80+.20*yO);YG.updateMatrix()}if(!S_.aktif()&&Y&&d<3&&dT<=0){/* oyuncu ayaktayken Imo yavasca surer */imo(dt*.35)}},
   asili(n){for(let i=0;i<n;i++)S[i].koy(MYR[i].clone(),EU.clone(),UP.clone())},
   // test
