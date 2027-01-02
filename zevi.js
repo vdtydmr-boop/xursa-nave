@@ -6,7 +6,7 @@ import * as T from 'three';
 import {yaprakM,tutunG} from 'grafik';
 import {yapMat} from './tutun.js';
 import {sopaG} from './sis.js';
-import {mevsim,HABER} from './mevsim.js';
+import {mevsim,HABER,SURE} from './mevsim.js';
 import {hasatKur,sapG} from './hasat.js';
 const TAU=Math.PI*2,kis=(v,a,b)=>v<a?a:v>b?b:v,yum=(a,b,x)=>{const t=kis((x-a)/(b-a),0,1);return t*t*(3-2*t)},hs=(i,j=0)=>{const q=Math.sin(i*127.1+j*311.7)*43758.5453;return q-Math.floor(q)};
 // tarla olculeri (s,q): s patika boyunca, q patikadan yamaca. Alti parca: s'de iki sira, q'da uc parca [orta s, orta q, yarim boy, yarim en]
@@ -92,7 +92,9 @@ export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,
  const ustalik=()=>ILR.usta('cift');
  // tarladaki is: E ile baslar, siralarin arasinda yurudukce cevredeki fidelere yapilir; parcanin cogu bitince parca biter. Ayni is oburu parcalarda da surer
  const AD={ek:'Tovê titûnê bireşîne',ot:'Giyayê nav şitlan paqij bike',b0:'Binikan biqetîne',b1:'Serikan biqetîne',kk:'Kokan hilkişîne'};
- const isi=b=>{const y=Y(b),e=D[y+1];if(!e)return mevsim().i<2&&D[1]>YR.filter((j,i)=>i!==b&&j&&j.k==='ek').length?'ek':null;return e===3?'ot':olgun(b)&&!(D[TRB]>>b&1&&D[y+3]<2)?D[y+3]>1?'kk':'b'+D[y+3]:null};
+ // kok sokme toplamanin hemen ardindan gelmez: saplar yazi tarlada gecirir, is sonbaharda cikar. kokK: kalan saniye
+ const kokK=b=>{const m=mevsim(),k=ARA-(su()-D[Y(b)+2]);return Math.max(k,m.i===1?m.bahar-2*SURE:0)};
+ const isi=b=>{const y=Y(b),e=D[y+1];if(!e)return mevsim().i<2&&D[1]>YR.filter((j,i)=>i!==b&&j&&j.k==='ek').length?'ek':null;return e===3?'ot':olgun(b)&&!(D[TRB]>>b&1&&D[y+3]<2)?D[y+3]>1?kokK(b)>0?null:'kk':'b'+D[y+3]:null};
  let is_=null;const isBas=k=>{is_={k,dis:0,bos:0,bit:0,ses:0,x:P.x,z:P.z};kt2.hidden=false;document.getElementById('hud').classList.add('trw');cpa.visible=k==='ot';bcK.visible=false;for(let b=0;b<TN;b++)if(YR[b]&&YR[b].k!==k)YR[b]=null;kir=true},isBit=()=>{if(!is_)return;is_=null;kt2.hidden=true;document.getElementById('hud').classList.remove('trw');cpa.visible=bcK.visible=false;yaz()};
  const bitti=(b,k)=>{const y=Y(b);if(k==='ek'){if(D[1]<1)return;D[1]--;D[y]=1;D[y+1]=2;D[y+2]=su();D[y+3]=0;D[y+4]=48+2*ustalik();ILR.calis('cift',3)}
   else if(k==='ot'){const g=su()-D[y+2];/* vaktinde temizlenen fide iyi urun verir */D[y+4]+=g<1800?26:g<7200?18:9;D[y+1]=4;D[y+2]=su();ILR.calis('cift',4)}
@@ -142,7 +144,7 @@ export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,
   const dene=(u,v,a,k,uz,f)=>{const d=Math.hypot(Math.max(0,Math.abs(pu-u)-a),Math.max(0,Math.abs(pv-v)-k));if(d>uz)return;const [x,z]=O_(u,v),s=d+.55*(1-Math.cos(Math.atan2(x-P.x,z-P.z)-P.yon));if(s<m){const q=f();if(q){m=s;b=q}}};
   dene(...MN,.35,.7,1.3,elM);dene(...KT_,.3,.3,1.4,elK);return T1(b)};
  // ---------------- siradaki is: gorev kutusundaki satir ve hedef
- const dk_=s=>s>90?Math.ceil(s/60)+' deqe':Math.max(1,Math.ceil(s))+' sanî',kalan=()=>{const n=su(),L=[],ek_=(t,y)=>{if(t>0)L.push([t,y])};for(const i of TP){const y=Y(i),e=D[y+1];if(e===2||e===4)ek_(BUY[e===2?0:1]-(n-D[y+2]),e===2?'Şitil mezin dibin':'Titûn mezin dibe');if(e===5&&!olgun(i))ek_(ARA-(n-D[y+2]),'Serik digihîjin')}for(const i of T_){if(D[S_(i)]===1)ek_(KURU-(n-D[S_(i)+1]),'Li ser banî hişk dibe');if(D[S_(i)]===2)ek_(NERM-(n-D[S_(i)+1]),'Nerm dibe')}if(D[8])ek_(KALIP-(n-D[XK]),'Denk xwe digire');return L.sort((a,b)=>a[0]-b[0])[0]||null};
+ const dk_=s=>s>90?Math.ceil(s/60)+' deqe':Math.max(1,Math.ceil(s))+' sanî',kalan=()=>{const n=su(),L=[],ek_=(t,y)=>{if(t>0)L.push([t,y])};for(const i of TP){const y=Y(i),e=D[y+1];if(e===2||e===4)ek_(BUY[e===2?0:1]-(n-D[y+2]),e===2?'Şitil mezin dibin':'Titûn mezin dibe');if(e===5&&!olgun(i))ek_(ARA-(n-D[y+2]),'Serik digihîjin');if(e===5&&D[y+3]>1)ek_(kokK(i),'Kok li zeviyê dimînin')}for(const i of T_){if(D[S_(i)]===1)ek_(KURU-(n-D[S_(i)+1]),'Li ser banî hişk dibe');if(D[S_(i)]===2)ek_(NERM-(n-D[S_(i)+1]),'Nerm dibe')}if(D[8])ek_(KALIP-(n-D[XK]),'Denk xwe digire');return L.sort((a,b)=>a[0]-b[0])[0]||null};
  // [yazi, yer]: yer dunyada bir nokta verir; null ise dukkan
  const oda_=q=>()=>{const [x,z]=O_(...(odada()||uzO(...KP)<1.3?q:KP));return [x,H(x,z)+1.5,z]},/* mag damdadir: yerdeyken isaret merdivenin dibini gosterir */mag=()=>{if(P.y>AV.Y0+2)return [MO.x,MO.y-.6,MO.z];const [x,z]=O_(10.63,9.5);return [x,AV.Y0+1.6,z]},hasir=()=>[SIS.otYer.x,AV.Y0+1.1,SIS.otYer.z],parca=b=>()=>{const [x,z]=W(...YT[b]);return [x,H(x,z)+1.5,z]};
  const isler=()=>{const yk=tarlada(6),esekY=()=>{const e=esek();return [e.x,e.y+1.9,e.z]},uE=Math.hypot(esek().x-P.x,esek().z-P.z),dok_=()=>{const [x,z]=O_(2.65,8.6);return [x,AV.Y0+1,z]},ev=()=>{if(T_.some(nerm))return ['Pelên nerm daxîne, li ser banî',mag];if(D[EY])return evde_()&&uE<22?['Şalikê ji kerî hilgire',esekY]:['Titûnê bi kerî bibe malê',P.bin?dok_:esekY];if(sop()&&!sisO)return ['Darê hilgire, bibe ser banî',()=>{const y=SIS.darYer(sop()-1);return [y.x,y.y+1.1,y.z]}];if(D[4])return ['Pelan bi şîşan ve bike, li ser hesîrê',hasir];if(T_.some(i=>D[S_(i)]===1&&kuruyor(i)>=1))return ['Avê li pelên hişk bireşîne, li ser banî',mag];if(D[6])return ['Titûnê têxe mengeneyê, li odeya titûnê',oda_(MN)];if(kalip())return ['Titûnê hûr bike, li odeya titûnê',oda_(KT_)];return null},
@@ -153,7 +155,7 @@ export const zeviKur=({sc,H,AV,TX,P,O,ILR,PARA,kisi,soyle,uyari,ses,yaz,serbest,
   return (yk?tarla()||ev():ev())||(D[XK+1]||D[10]+D[11]?['Berhemê bifiroşe Xalo Mahsun',null]:null)||tarla()};
  let sonY='',hdf=null,bt_=0,ct=0;const satirY=()=>{if(!D[0]||D[XK+3]<2)return 'Imo li te digere';const q=isler(),m=mevsim(),b=m.ad+' · ';hdf=q;if(q)return b+q[0];const k=kalan();if(k)return b+k[1]+' · '+dk_(k[0]);return b+(m.i>1?'bihar piştî '+dk_(m.bahar):'Tovê titûnê li dikanê heye')};let mv_=-1;
  // ---------------- baslangic: Imo tarlalari ve sirayi anlatir. Hikayede asilan titun coktan kurumustur, ilk satis cabuk olur
- const baslat=()=>{const n=kisi('imo');if(!n||Math.hypot(n.x-P.x,n.z-P.z)>5||P.bin)return;const ilk=!D[0];D[0]=1;D[XK+3]=2;if(ilk){D[1]=6;D[6]=9;D[7]=450}n.el=8;soyle(n,'Kurê min, şeş parçe zeviyên me li jor in, li wî aliyê pirê, li serê kaşê. Tovê titûnê li wir bireşîne.',5.2,.2);soyle(n,'Giyayê nav şitlan paqij bike. Paşê pêşî binikan biqetîne, dû re serikan, dawî jî kokan hilkişîne.',5.2,5.8);soyle(n,'Li malê bi şîşan ve bike, li ser banî hişk bike, li odeya titûnê jî hûr bike.',4.8,11.4);if(ilk)soyle(n,'Hinek titûna hişk û şeş tov jî ji te re danîn.',3.4,16.6);koy();yaz();uyari('Karê titûnê: zevî û odeya titûnê')};
+ const baslat=()=>{const n=kisi('imo');if(!n||Math.hypot(n.x-P.x,n.z-P.z)>5||P.bin)return;const ilk=!D[0];D[0]=1;D[XK+3]=2;if(ilk){D[1]=6;D[6]=9;D[7]=450}n.el=8;soyle(n,'Kurê min, şeş parçe zeviyên me li jor in, li wî aliyê pirê, li serê kaşê. Tovê titûnê li wir bireşîne.',5.2,.2);soyle(n,'Giyayê nav şitlan paqij bike. Paşê pêşî binikan biqetîne, dû re serikan. Kokan di payîzê de hilkişîne.',5.2,5.8);soyle(n,'Li malê bi şîşan ve bike, li ser banî hişk bike, li odeya titûnê jî hûr bike.',4.8,11.4);if(ilk)soyle(n,'Hinek titûna hişk û şeş tov jî ji te re danîn.',3.4,16.6);koy();yaz();uyari('Karê titûnê: zevî û odeya titûnê')};
  ILR.dinle(oku);
  PARA.sat({ad:'Titûna hûrkirî',not:()=>`Kalîte %${Math.round(D[XK+2]/Math.max(1,D[XK+1]))}`,fiyat:()=>Math.round(20+.32*D[XK+2]/Math.max(1,D[XK+1])),adet:()=>D[XK+1],sat(){D[XK+1]=D[XK+2]=0;koy();yaz();ILR.ver(6)}});
  PARA.sat({ad:'Bacan',fiyat:4,adet:()=>D[10],sat(){D[10]=0;koy();yaz()}});PARA.sat({ad:'Îsot',fiyat:4,adet:()=>D[11],sat(){D[11]=0;koy();yaz()}});
